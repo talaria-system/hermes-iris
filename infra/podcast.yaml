@@ -1,0 +1,262 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Hermes & Íris: bucket S3 privado, CloudFront com controle de acesso de origem (OAC),
+  certificado do ACM validado por DNS e função IAM para o GitHub Actions via OIDC.
+  Crie a pilha em us-east-1. Passo a passo em docs/infra.md.
+
+# Quem copiar o projeto muda só os parâmetros.
+Parameters:
+  Dominio:
+    Type: String
+    Default: hermes-iris.talariasystems.com.br
+    Description: Endereço do podcast. O certificado e a distribuição usam este nome.
+    AllowedPattern: "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$"
+    ConstraintDescription: nome de domínio em minúsculas, sem https:// e sem barra.
+  RepositorioGitHub:
+    Type: String
+    Default: hivan-moreira-talaria/hermes-iris
+    Description: Repositório no formato dono/nome. Só o ambiente producao dele assume a função IAM.
+    AllowedPattern: "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+    ConstraintDescription: use dono/nome, como no endereço do GitHub.
+  ProvedorOidcExistente:
+    Type: String
+    Default: ""
+    Description: >-
+      ARN do provedor OIDC do GitHub que já existe na conta. Vazio cria um novo.
+      Confira com: aws iam list-open-id-connect-providers
+    AllowedPattern: "^(arn:aws:iam::[0-9]{12}:oidc-provider/token\\.actions\\.githubusercontent\\.com)?$"
+    ConstraintDescription: vazio ou o ARN do provedor token.actions.githubusercontent.com.
+
+Rules:
+  SoEmUsEast1:
+    Assertions:
+      - Assert: !Equals [!Ref "AWS::Region", us-east-1]
+        AssertDescription: O CloudFront só aceita certificados do ACM criados em us-east-1. Crie a pilha nessa região.
+
+Conditions:
+  CriarProvedorOidc: !Equals [!Ref ProvedorOidcExistente, ""]
+
+Resources:
+  # Arquivos do podcast. Ninguém lê direto: só o CloudFront, pela política abaixo.
+  # A pilha não apaga o bucket ao ser removida, para não perder episódios por engano.
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          # Arquivo substituído ou retirado do ar fica recuperável por 30 dias.
+          - Id: versoes-antigas-por-30-dias
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+            ExpiredObjectDeleteMarker: true
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  PoliticaDoBucket:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: SoHttps
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt Bucket.Arn
+              - !Sub "${Bucket.Arn}/*"
+            Condition:
+              Bool:
+                "aws:SecureTransport": "false"
+          - Sid: LeituraSoPeloCloudFront
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${Bucket.Arn}/*"
+            Condition:
+              StringEquals:
+                "AWS:SourceArn": !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribuicao}"
+          # As vinhetas ficam em recursos/ só para a automação. Os direitos da música estão
+          # pendentes, então o CloudFront nunca as lê, nem com o caminho codificado.
+          - Sid: RecursosNuncaPeloCloudFront
+            Effect: Deny
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${Bucket.Arn}/recursos/*"
+
+  ControleDeAcesso:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-bucket"
+        Description: Hermes & Íris - leitura do bucket pelo CloudFront
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Viewer-request: /AAAA-MM-DD/ vira /AAAA-MM-DD/index.html, /AAAA-MM-DD redireciona para
+  # /AAAA-MM-DD/ (assim os links relativos da página continuam certos) e /recursos/ responde 404.
+  FuncaoDeCaminhos:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub "${AWS::StackName}-caminhos"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Hermes & Íris - página de cada episódio e bloqueio de /recursos/
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          var caminho;
+          try {
+            caminho = decodeURIComponent(uri);
+          } catch (e) {
+            return { statusCode: 400, statusDescription: 'Bad Request' };
+          }
+          caminho = caminho.replace(/\/+/g, '/').toLowerCase();
+          if (caminho === '/recursos' || caminho.indexOf('/recursos/') === 0) {
+            return { statusCode: 404, statusDescription: 'Not Found' };
+          }
+          var dia = uri.match(/^\/(\d{4}-\d{2}-\d{2})(\/?)$/);
+          if (dia) {
+            if (dia[2] === '') {
+              return {
+                statusCode: 301,
+                statusDescription: 'Moved Permanently',
+                headers: { location: { value: '/' + dia[1] + '/' } }
+              };
+            }
+            request.uri = '/' + dia[1] + '/index.html';
+          }
+          return request;
+        }
+
+  # Fica aguardando até o CNAME de validação ser criado na HostGator (docs/infra.md).
+  Certificado:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref Dominio
+      ValidationMethod: DNS
+
+  Distribuicao:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: Hermes & Íris
+        Enabled: true
+        Aliases:
+          - !Ref Dominio
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: bucket
+            DomainName: !GetAtt Bucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt ControleDeAcesso.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: bucket
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          # Gerenciada CachingOptimized: o Cache-Control de cada objeto manda
+          # (áudio por um ano; páginas, índice e feed por 60 segundos).
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          # Gerenciada SecurityHeadersPolicy: HSTS, nosniff, X-Frame-Options e Referrer-Policy.
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt FuncaoDeCaminhos.FunctionARN
+        ViewerCertificate:
+          AcmCertificateArn: !Ref Certificado
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+
+  # Uma conta só pode ter um provedor para token.actions.githubusercontent.com.
+  # Se já existir, passe o ARN dele em ProvedorOidcExistente. Ele vale para a conta inteira,
+  # então fica mesmo que a pilha seja removida: outras funções podem depender dele.
+  ProvedorOidc:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CriarProvedorOidc
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  # Credencial temporária para o GitHub Actions, sem chave guardada. Só o ambiente
+  # producao do repositório assume esta função, e ela só mexe nos objetos deste bucket.
+  FuncaoDoGitHub:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Hermes & Íris - publicação pelo GitHub Actions, ambiente producao
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [CriarProvedorOidc, !Ref ProvedorOidc, !Ref ProvedorOidcExistente]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "token.actions.githubusercontent.com:aud": sts.amazonaws.com
+                "token.actions.githubusercontent.com:sub": !Sub "repo:${RepositorioGitHub}:environment:producao"
+      Policies:
+        - PolicyName: bucket-do-podcast
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ObjetosDoPodcast
+                Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub "${Bucket.Arn}/*"
+              - Sid: ListaDoPodcast
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Bucket.Arn
+
+Outputs:
+  NomeDoBucket:
+    Description: Variável BUCKET do ambiente producao no GitHub.
+    Value: !Ref Bucket
+  IdDaDistribuicao:
+    Description: Distribuição do CloudFront.
+    Value: !Ref Distribuicao
+  DominioDaDistribuicao:
+    Description: Destino do CNAME do endereço na HostGator.
+    Value: !GetAtt Distribuicao.DomainName
+  ArnDaFuncaoDoGitHub:
+    Description: Variável AWS_ROLE_ARN do ambiente producao no GitHub.
+    Value: !GetAtt FuncaoDoGitHub.Arn
+  ArnDoCertificado:
+    Description: Certificado do ACM do endereço.
+    Value: !Ref Certificado
