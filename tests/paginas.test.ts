@@ -92,10 +92,26 @@ test("metadados de prévia usam endereço absoluto", () => {
   assert.ok(!/<script/i.test(html));
 });
 
-test("página inicial lista do mais novo ao mais antigo", () => {
-  const html = paginaInicial([pub({ data: "2026-01-14", titulo: "Antigo" }), pub({ data: "2026-01-16", titulo: "Novo" })], config);
-  assert.ok(html.indexOf("Novo") < html.indexOf("Antigo"));
-  assert.ok(html.includes('href="/2026-01-16/"'));
+test("página inicial destaca o mais recente e lista só os anteriores", () => {
+  const html = paginaInicial([pub({ data: "2026-01-14", titulo: "Antigo" }), pub({ data: "2026-01-16", titulo: "Novo" }), pub({ data: "2026-01-15", titulo: "Meio" })], config);
+  const destaque = html.match(/<article class="destaque"[\s\S]*?<\/article>/)?.[0] ?? "";
+  assert.ok(destaque.includes("Novo") && destaque.includes("Ouvir o episódio") && destaque.includes('href="/2026-01-16/"') && destaque.includes("21 min"));
+  assert.ok(!destaque.includes("Antigo") && !destaque.includes("Meio"));
+  const anteriores = html.match(/<ol class="episodios"[\s\S]*?<\/ol>/)?.[0] ?? "";
+  assert.ok(anteriores.includes("Meio") && anteriores.includes("Antigo") && !anteriores.includes("Novo"));
+  assert.ok(anteriores.indexOf("Meio") < anteriores.indexOf("Antigo"));
+});
+
+test("página inicial com um só episódio não mostra a lista de anteriores", () => {
+  const html = paginaInicial([pub()], config);
+  assert.ok(html.includes('<article class="destaque"') && !html.includes("<ol") && !html.includes("Episódios anteriores"));
+});
+
+test("ícone leve no cabeçalho e no favicon; capa só na prévia", () => {
+  const html = paginaInicial([pub()], config);
+  assert.ok(html.includes('<link rel="icon" href="/icone.png" type="image/png">'));
+  assert.ok(html.includes('<img src="/icone.png"'));
+  assert.ok(!html.includes('src="/capa.png"') && !html.includes('href="/capa.png"'));
 });
 
 test("página inicial sem episódios mostra um aviso e continua válida", () => {

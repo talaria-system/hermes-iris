@@ -54,6 +54,11 @@ main { padding-block: 2rem 3rem; }
 .player audio { display: block; width: 100%; margin-bottom: .75rem; }
 .player p { margin: 0; }
 
+.destaque { margin-top: 2rem; padding: 1.5rem; background: var(--painel); border: 1px solid rgba(179, 146, 240, .3); border-radius: .85rem; }
+.destaque h2 { margin: 0 0 .75rem; padding: 0; border: 0; font-size: .95rem; color: var(--ambar); text-transform: uppercase; letter-spacing: .06em; }
+.destaque h3 { margin: 0 0 .75rem; font-size: 1.4rem; color: var(--texto); }
+.destaque h3 a { color: var(--texto); }
+.destaque p:last-child { margin-bottom: 0; }
 .episodios { list-style: none; padding: 0; margin: 0; }
 .episodio { padding: 1.25rem 0; border-top: 1px solid var(--linha); }
 .episodio h3 { margin: 0 0 .5rem; color: var(--texto); }

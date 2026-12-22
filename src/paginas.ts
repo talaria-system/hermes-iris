@@ -52,7 +52,7 @@ function documento(config: Config, p: Pagina): string {
 <meta name="description" content="${esc(p.descricao)}">
 ${config.publico ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="canonical" href="${esc(url)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.nome)}" href="/feed.xml">
-<link rel="icon" href="/capa.png" type="image/png">
+<link rel="icon" href="/icone.png" type="image/png">
 <meta name="theme-color" content="#151022">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(config.nome)}">
@@ -69,7 +69,7 @@ ${config.publico ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<li
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
 <div class="miolo topo-miolo">
-<a class="marca" href="/"><img src="/capa.png" alt="" width="40" height="40"><span>${esc(config.nome)}</span></a>
+<a class="marca" href="/"><img src="/icone.png" alt="" width="40" height="40"><span>${esc(config.nome)}</span></a>
 <nav aria-label="Principal"><ul class="menu">
 <li><a href="/">Episódios</a></li>
 <li><a href="/feed.xml">Feed RSS</a></li>
@@ -152,23 +152,38 @@ ${transcricao(ep)}
   return documento(config, { titulo: `${ep.titulo} | ${config.nome}`, descricao: pub.resumo || ep.resumo, caminho: `/${pub.data}/`, corpo });
 }
 
+function resumoEpisodio(p: Publicado): string {
+  return `<p class="data"><time datetime="${esc(p.data)}">${esc(dataLonga(p.data))}</time> · ${esc(minutos(p.segundos))}</p>`;
+}
+
 export function paginaInicial(lista: Publicado[], config: Config): string {
-  const itens = maisNovoPrimeiro(lista).map((p) => `<li class="episodio">
-<p class="data"><time datetime="${esc(p.data)}">${esc(dataLonga(p.data))}</time> · ${esc(minutos(p.segundos))}</p>
+  const [recente, ...anteriores] = maisNovoPrimeiro(lista);
+  const destaque = recente ? `<article class="destaque" aria-labelledby="g-recente">
+<h2 id="g-recente">Episódio mais recente</h2>
+${resumoEpisodio(recente)}
+<h3><a href="/${esc(recente.data)}/">${esc(recente.titulo)}</a></h3>
+<p>${esc(recente.resumo)}</p>
+<p><a class="botao" href="/${esc(recente.data)}/">Ouvir o episódio</a></p>
+</article>` : '<section aria-labelledby="g-episodios">\n<h2 id="g-episodios">Episódios</h2>\n<p class="vazio">Ainda não há episódios. O primeiro aparece aqui assim que for publicado.</p>\n</section>';
+  const itens = anteriores.map((p) => `<li class="episodio">
+${resumoEpisodio(p)}
 <h3><a href="/${esc(p.data)}/">${esc(p.titulo)}</a></h3>
 <p>${esc(p.resumo)}</p>
 </li>`).join("\n");
-  const lista_ = itens ? `<ol class="episodios" aria-labelledby="g-episodios">\n${itens}\n</ol>` : '<p class="vazio">Ainda não há episódios. O primeiro aparece aqui assim que for publicado.</p>';
+  const lista_ = anteriores.length === 0 ? "" : `
+<section aria-labelledby="g-anteriores">
+<h2 id="g-anteriores">Episódios anteriores</h2>
+<ol class="episodios">
+${itens}
+</ol>
+</section>`;
   const corpo = `<div class="miolo">
 <section class="apresentacao">
 <h1>${esc(config.nome)}</h1>
 <p class="resumo">${esc(config.descricao)}</p>
 <p><a class="botao" href="/feed.xml">Assinar pelo feed RSS</a></p>
 </section>
-<section aria-labelledby="g-episodios">
-<h2 id="g-episodios">Episódios</h2>
-${lista_}
-</section>
+${destaque}${lista_}
 </div>`;
   return documento(config, { titulo: config.nome, descricao: config.descricao, caminho: "/", corpo });
 }
