@@ -4,6 +4,7 @@ Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o p
 
 ## Situação
 
+- **Identidade visual e acesso pela Talaria, 22/12/2026.** Hivan aprovou a maquete e pediu a publicação. A página inicial e a edição de 22/12 do Hermes & Íris usam a assinatura, a arte orbital e as fontes locais da Talaria. O botão “Ouvir o giro de IA” está nas 10 páginas da Talaria, com traduções nos quatro idiomas. Fonte da Talaria em `content/link-hermes-iris`, commit `412e580`, e publicação `cf9fd4e`. Conferimos os dois domínios por HTTPS, o player e a transcrição por teclado em larguras de 390 e 1440 px. O link já está público. A indexação e a inclusão em diretórios seguem a configuração do ensaio (`publico: false`).
 - **No ar:** o episódio de 22/12/2026 foi publicado pela automação em https://hermes-iris.talariasystems.com.br/2026-12-22/. A branch `episodio/2026-12-22` passou pelo `receber`, e o `publicar` gerou as vozes, montou o MP3 e publicou em 2 min 55 s. Depois gravou o episódio na `main` e apagou a branch.
 - **Repositório público:** `talaria-system/hermes-iris`, transferido da conta pessoal do Hivan em 22/12/2026. Licença Apache 2.0.
 - **Na `main`, com testes passando:** Tarefas 3 a 10. São o contrato, a validação, a voz e o MP3, as páginas e o feed, publicar e retirar, a infraestrutura (`infra/podcast.yaml`, `docs/infra.md`), os workflows `receber`, `publicar`, `retirar` e `vigia` e a rotina diária.

@@ -41,7 +41,8 @@ test("página traz player, resumo, por que importa, fontes, transcrição e avis
   assert.match(html, /<a href="https:\/\/example\.com\/nimbo\/modelo-claro" rel="noopener noreferrer"/);
   assert.ok(html.includes("Transcrição"));
   assert.ok(html.includes("Bom dia! Hoje é quinta-feira"));
-  assert.ok(html.includes("Texto e vozes gerados por inteligência artificial. Confira as fontes."));
+  assert.equal(html.match(/Texto e vozes gerados por inteligência artificial\. Confira as fontes\./g)?.length, 1);
+  assert.match(html, /<header class="miolo cabecalho">\s*<a class="voltar" href="\/">/);
   assert.ok(html.includes("quinta-feira, 15 de janeiro de 2026"));
   assert.ok(html.includes("21 min"));
   assert.ok(html.includes('href="/feed.xml"') && html.includes('href="/"'));
@@ -96,6 +97,9 @@ test("página inicial destaca o mais recente e lista só os anteriores", () => {
   const html = paginaInicial([pub({ data: "2026-01-14", titulo: "Antigo" }), pub({ data: "2026-01-16", titulo: "Novo" }), pub({ data: "2026-01-15", titulo: "Meio" })], config);
   const destaque = html.match(/<article class="destaque"[\s\S]*?<\/article>/)?.[0] ?? "";
   assert.ok(destaque.includes("Novo") && destaque.includes("Ouvir o episódio") && destaque.includes('href="/2026-01-16/"') && destaque.includes("21 min"));
+  assert.match(html, /href="\/2026-01-16\/">[\s\S]*?Ouvir a última edição<\/a>/);
+  assert.ok(html.includes("Notícias em áudio"));
+  assert.ok(html.includes('src="/talaria-trajetorias.webp" alt=""'));
   assert.ok(!destaque.includes("Antigo") && !destaque.includes("Meio"));
   const anteriores = html.match(/<ol class="episodios"[\s\S]*?<\/ol>/)?.[0] ?? "";
   assert.ok(anteriores.includes("Meio") && anteriores.includes("Antigo") && !anteriores.includes("Novo"));
@@ -107,16 +111,18 @@ test("página inicial com um só episódio não mostra a lista de anteriores", (
   assert.ok(html.includes('<article class="destaque"') && !html.includes("<ol") && !html.includes("Episódios anteriores"));
 });
 
-test("ícone leve no cabeçalho e no favicon; capa só na prévia", () => {
+test("assinatura da Talaria leva ao site da marca e o ícone continua no favicon", () => {
   const html = paginaInicial([pub()], config);
   assert.ok(html.includes('<link rel="icon" href="/icone.png" type="image/png">'));
-  assert.ok(html.includes('<img src="/icone.png"'));
+  assert.match(html, /<a class="marca" href="https:\/\/talariasystems\.com\.br" aria-label="Talaria Systems, página inicial"><img src="\/talaria-assinatura-fundo-escuro\.svg" alt=""/);
   assert.ok(!html.includes('src="/capa.png"') && !html.includes('href="/capa.png"'));
 });
 
 test("página inicial sem episódios mostra um aviso e continua válida", () => {
   const html = paginaInicial([], config);
   assert.ok(html.includes("Ainda não há episódios"));
+  assert.ok(!html.includes("Ouvir a última edição"));
+  assert.ok(html.includes("Assinar pelo RSS"));
   assert.match(html, /^<!doctype html>/);
   assert.ok(html.includes("</html>") && html.includes('<main id="conteudo"'));
 });

@@ -43,6 +43,10 @@ type Pagina = { titulo: string; descricao: string; caminho: string; corpo: strin
 function documento(config: Config, p: Pagina): string {
   const url = config.enderecoBase + p.caminho;
   const previa = `${config.enderecoBase}/previa.png`;
+  const inicial = p.caminho === "/";
+  const marca = config.autor === "Talaria Systems"
+    ? `<a class="marca" href="${esc(config.site)}" aria-label="Talaria Systems, página inicial"><img src="/talaria-assinatura-fundo-escuro.svg" alt="" width="618" height="157" class="assinatura"></a>`
+    : `<a class="marca" href="/"><img src="/icone.png" alt="" width="40" height="40"><span>${esc(config.nome)}</span></a>`;
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -68,21 +72,21 @@ ${config.publico ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<li
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-<div class="miolo topo-miolo">
-<a class="marca" href="/"><img src="/icone.png" alt="" width="40" height="40"><span>${esc(config.nome)}</span></a>
+<div class="largura topo-miolo">
+${marca}
 <nav aria-label="Principal"><ul class="menu">
-<li><a href="/">Episódios</a></li>
+<li><a href="/"${inicial ? ' aria-current="page"' : ""}>Episódios</a></li>
 <li><a href="/feed.xml">Feed RSS</a></li>
 </ul></nav>
 </div>
 </header>
-<main id="conteudo" tabindex="-1">
+<main id="conteudo" class="conteudo" tabindex="-1">
 ${p.corpo}
 </main>
 <footer class="rodape">
-<div class="miolo">
-<p class="aviso">${esc(AVISO_IA)}</p>
-<p>${esc(config.nome)} é um projeto de <a href="${esc(config.site)}" rel="noopener noreferrer">${esc(config.autor)}</a>. <a href="/">Todos os episódios</a> · <a href="/feed.xml">Feed RSS</a></p>
+<div class="largura">
+${inicial ? `<p class="aviso">${esc(AVISO_IA)}</p>\n` : ""}<p>${esc(config.nome)} · Uma produção de <a href="${esc(config.site)}" rel="noopener noreferrer">${esc(config.autor)}</a></p>
+<a href="/feed.xml">Feed RSS</a>
 </div>
 </footer>
 </body>
@@ -123,13 +127,16 @@ ${ep.fontesIndisponiveis.map((f) => `<li><strong>${esc(f.nome)}</strong>: ${esc(
 </section>
 `;
   const audio = "/" + pub.audio;
-  const corpo = `<div class="miolo">
-<article>
-<header class="cabecalho">
+  const corpo = `<article>
+<div class="cabecalho-faixa">
+<header class="miolo cabecalho">
+<a class="voltar" href="/">&larr; Todos os episódios</a>
 <p class="data"><time datetime="${esc(pub.data)}">${esc(dataLonga(pub.data))}</time> · ${esc(minutos(pub.segundos))}</p>
 <h1>${esc(ep.titulo)}</h1>
 <p class="resumo">${esc(ep.resumo)}</p>
 </header>
+</div>
+<div class="miolo artigo-miolo">
 <section class="player" aria-label="Ouvir o episódio">
 <audio controls preload="none" src="${esc(audio)}">Seu navegador não toca áudio. <a href="${esc(audio)}" download>Baixe o episódio</a>.</audio>
 <p><a href="${esc(audio)}" download>Baixar o MP3</a> · <a href="/feed.xml">Assinar pelo feed RSS</a></p>
@@ -146,9 +153,8 @@ ${transcricao(ep)}
 </details>
 </section>
 <p class="aviso">${esc(AVISO_IA)}</p>
-<p><a href="/">&larr; Todos os episódios</a></p>
-</article>
-</div>`;
+</div>
+</article>`;
   return documento(config, { titulo: `${ep.titulo} | ${config.nome}`, descricao: pub.resumo || ep.resumo, caminho: `/${pub.data}/`, corpo });
 }
 
@@ -171,18 +177,26 @@ ${resumoEpisodio(p)}
 <p>${esc(p.resumo)}</p>
 </li>`).join("\n");
   const lista_ = anteriores.length === 0 ? "" : `
-<section aria-labelledby="g-anteriores">
+<section class="arquivo" aria-labelledby="g-anteriores">
 <h2 id="g-anteriores">Episódios anteriores</h2>
 <ol class="episodios">
 ${itens}
 </ol>
 </section>`;
-  const corpo = `<div class="miolo">
-<section class="apresentacao">
-<h1>${esc(config.nome)}</h1>
+  const nome = esc(config.nome).replace(/ &amp; (.+)$/, " <span>&amp; $1</span>");
+  const ouvir = recente ? `<a class="botao" href="/${esc(recente.data)}/"><span aria-hidden="true">&#9656;</span> Ouvir a última edição</a>` : "";
+  const corpo = `<section class="apresentacao" aria-labelledby="programa">
+<img class="orbital" src="/talaria-trajetorias.webp" alt="" width="1536" height="1024" fetchpriority="high">
+<div class="largura apresentacao-miolo">
+<div class="apresentacao-texto">
+<p class="sobretitulo">Notícias em áudio</p>
+<h1 id="programa">${nome}</h1>
 <p class="resumo">${esc(config.descricao)}</p>
-<p><a class="botao" href="/feed.xml">Assinar pelo feed RSS</a></p>
+<p class="acoes">${ouvir}<a class="botao botao-secundario" href="/feed.xml">Assinar pelo RSS</a></p>
+</div>
+</div>
 </section>
+<div class="miolo area-episodios">
 ${destaque}${lista_}
 </div>`;
   return documento(config, { titulo: config.nome, descricao: config.descricao, caminho: "/", corpo });

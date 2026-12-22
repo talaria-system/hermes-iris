@@ -68,6 +68,10 @@ test("tipos e cache de cada arquivo", async () => {
   assert.equal(de("indice.json").tipo, "application/json; charset=utf-8");
   assert.equal(de("index.html").tipo, "text/html; charset=utf-8");
   assert.equal(de("estilo.css").tipo, "text/css; charset=utf-8");
+  assert.equal(de("fontes/dm-sans.woff2").tipo, "font/woff2");
+  assert.equal(de("fontes/michroma.woff2").tipo, "font/woff2");
+  assert.equal(de("talaria-assinatura-fundo-escuro.svg").tipo, "image/svg+xml");
+  assert.equal(de("talaria-trajetorias.webp").tipo, "image/webp");
   assert.equal(de("capa.png").tipo, "image/png");
   assert.equal(de("capa.png").cache, "public, max-age=60");
 });
@@ -77,6 +81,7 @@ test("o áudio é enviado antes da página e o feed por último", async () => {
   const { publicado } = await publicar(episodio(), deps(m.a));
   const data = publicado.data;
   assert.deepEqual(m.log, [
+    "fontes/dm-sans.woff2", "fontes/michroma.woff2", "talaria-assinatura-fundo-escuro.svg", "talaria-trajetorias.webp",
     "estilo.css", "icone.png", "capa.png", "previa.png", publicado.audio, `${data}/index.html`, "indice.json", "index.html", "feed.xml",
   ].map((c) => `enviar ${c}`));
 });

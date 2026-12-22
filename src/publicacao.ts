@@ -33,6 +33,10 @@ const CACHE_AUDIO = "public, max-age=31536000, immutable";
 const CACHE_CURTO = "public, max-age=60";
 const HTML = "text/html; charset=utf-8";
 const ESTATICOS = [
+  ["fontes/dm-sans.woff2", "font/woff2"],
+  ["fontes/michroma.woff2", "font/woff2"],
+  ["talaria-assinatura-fundo-escuro.svg", "image/svg+xml"],
+  ["talaria-trajetorias.webp", "image/webp"],
   ["estilo.css", "text/css; charset=utf-8"],
   ["icone.png", "image/png"],
   ["capa.png", "image/png"],

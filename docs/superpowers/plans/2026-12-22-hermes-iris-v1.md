@@ -314,8 +314,8 @@ export function paginaInicial(lista: Publicado[], config: Config): string;
 export function gerarFeed(lista: Publicado[], config: Config): string;
 ```
 
-- [ ] **Passo 1:** montar uma maquete estática da página inicial e da página do episódio, com o episódio fictício. Referência visual: manual da Talaria em `../../Site/docs/identidade-visual/` e `../../Site/styles.css`, somente para leitura.
-- [ ] **Passo 2 [Hivan]:** aprovar a maquete no celular e no computador. Registrar em `docs/decisoes/2026-12-visual.md`.
+- [x] **Passo 1:** montar uma maquete estática da página inicial e da página do episódio, com o episódio fictício. Referência visual: manual da Talaria em `../../Site/docs/identidade-visual/` e `../../Site/styles.css`, somente para leitura.
+- [x] **Passo 2 [Hivan]:** aprovar a maquete no celular e no computador. Registrar em `docs/decisoes/2026-12-visual.md`.
 - [x] **Passo 3: escrever os testes que falham**
 
 ```ts
@@ -334,7 +334,7 @@ test("feed vazio é XML válido", () => {});
 
 - [x] **Passo 4:** rodar `npm test`. Esperado: falha por módulo ausente.
 - [x] **Passo 5:** implementar com funções de texto e uma única função de escape usada em todo valor externo. Incluir `lang="pt-BR"`, metadados de prévia e links externos com `rel="noopener"`.
-- [ ] **Passo 6:** rodar `npm test`. Esperado: tudo passa. Conferir a página no celular e só com o teclado.
+- [x] **Passo 6:** rodar `npm test`. Esperado: tudo passa. Conferir a página no celular e só com o teclado.
 - [x] **Passo 7:** commit `feat: cria as páginas e o feed`.
 
 ---
@@ -482,5 +482,5 @@ Parâmetros: `Dominio`, `RepositorioGitHub` e `ProvedorOidcExistente` (vazio cri
 - [ ] **Passo 3:** escrever o README para quem chega de fora: o que é, contas necessárias, como gerar o episódio fictício sem gastar, como trocar fontes e vozes, custos e limites. Pedir que alguém siga só o README.
 - [ ] **Passo 4:** revisar o histórico do Git em busca de segredos e dados pessoais.
 - [ ] **Passo 5 [Hivan]:** aprovar a abertura. Mudar para `"publico": true` e republicar os episódios.
-- [ ] **Passo 6 [Hivan]:** autorizar o link no site da Talaria, seguindo as regras do projeto do site e juntando a outra publicação para poupar créditos da Netlify.
+- [x] **Passo 6 [Hivan]:** autorizar o link no site da Talaria. Hivan antecipou a publicação do botão em 22/12/2026. A Netlify recebeu um único deploy.
 - [ ] **Passo 7:** conferir um a um os critérios da seção 11 da spec e marcar a versão `v1.0.0`.
