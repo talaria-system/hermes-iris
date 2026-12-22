@@ -15,20 +15,21 @@ Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o p
   - função para o GitHub por OIDC. O GitHub da `talaria-system` usa o sujeito imutável, por isso a confiança é só `repo:talaria-system@345479514/hermes-iris@1506734184:environment:producao` (parâmetro `SujeitoOidc`);
   - as vinhetas ficam em `recursos/vinhetas/` no bucket, fora do Git, e o CloudFront responde 404 nesse caminho.
 - **DNS na HostGator:** estão criados o CNAME de validação do certificado e o CNAME `hermes-iris` → `d2dlahvvis3czp.cloudfront.net`.
-- **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`. O `vigia` avisa às 5h30 se a branch do dia não chegou, e às 6h30 se o episódio não foi publicado.
+- **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`. O `vigia` avisa às 5h59 se a branch do dia não chegou, e às 6h30 se o episódio não foi publicado.
 - **Claude:** o GitHub está ligado à organização Team "Talaria Systems" do claude.ai. O Claude Code deste computador agora entra por ela.
 - **Tarefa 2 concluída:** a tarefa agendada clona o repositório, dá push e, no ambiente `hermes-iris` (rede total), abre as matérias e os feeds. O resultado está em `docs/decisoes/2026-12-tarefa-agendada.md`.
-- **Rotina diária criada:** "Hermes & Íris — episódio do dia", em dias úteis às 4h17 de São Paulo. Roda com Opus 5.6, sem conectores, no ambiente `hermes-iris`, e segue `rotina/diaria.md`. A primeira execução é em 23/12/2026.
+- **Rotina diária criada:** "Hermes & Íris — episódio do dia", em dias úteis às 4h17 de São Paulo, a passar para 5h30 (ver as decisões abaixo). Roda com Opus 5.6, sem conectores, no ambiente `hermes-iris`, e segue `rotina/diaria.md`. A primeira execução é em 23/12/2026.
 - A tarefa "Roteiro diário Hermes & Íris", do app do Claude (4h15, só roteiro), foi desativada a pedido do Hivan.
 
 ## Próximo passo
 
-1. Acompanhar a primeira execução da rotina, em 23/12. É o Passo 4 da Tarefa 10: medir quanto tempo leva e conferir se o episódio sai até as 6h. O `vigia` avisa às 5h30 e às 6h30 se algo falhar.
+1. Acompanhar a primeira execução da rotina, em 23/12. É o Passo 4 da Tarefa 10: medir quanto tempo leva e conferir se o episódio sai às 5h59. O `vigia` avisa às 5h59 e às 6h30 se algo falhar.
 2. **Tarefa 11:** ensaio de 5 dias úteis com `"publico": false`, anotando cada dia em `docs/decisoes/ensaio.md`.
 3. Revisão final de todo o código (Superpowers), com a lista de pequenos ajustes adiados que está no registro da execução.
 
 ## Decisões tomadas em 22/12/2026
 
+- **Horário fixo: geração às 5h30, publicação às 5h59.** O Hivan decidiu que a rotina começa às 5h30, e não às 4h17, e que o episódio vai ao ar às 5h59 de São Paulo, mesmo pronto antes. O `publicar` gera a voz e monta tudo assim que a branch chega, espera as 5h59 (`node src/cli.ts esperar`) e então envia, reaproveitando a voz do cache. A montagem com a voz pronta leva cerca de 30 segundos. Episódio que chega depois das 5h59, ou de data passada, sai na hora; se faltar mais de 90 minutos, o `publicar` falha antes de gastar com voz. A primeira conferência do `vigia` passou de 5h30 para 5h59. Isso substitui o "~4h20" e o "até 6h" da spec e do plano.
 - **Agentes em paralelo:** o Hivan pediu para dividir as tarefas entre agentes. Cada tarefa passa por um implementador, uma revisão e, se preciso, uma rodada de correção antes de entrar na `main`.
 - **Episódio fictício:** fica só como dado de teste. As provas reais usam o episódio de 22/12.
 - **Vinhetas atuais:** o Hivan decidiu publicar com elas e assumir o risco dos direitos por enquanto. Ficam só no bucket.

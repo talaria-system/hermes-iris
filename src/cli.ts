@@ -1,15 +1,16 @@
-// Linha de comando usada pelos workflows: validar, publicar e retirar.
+// Linha de comando usada pelos workflows: validar, esperar, publicar e retirar.
 import fs from "node:fs";
 import path from "node:path";
 import { emPasta, emS3 } from "./armazenamento.ts";
 import { lerConfig } from "./config.ts";
 import { lerEpisodio } from "./episodio.ts";
+import { esperaAtePublicar, horaDePublicar } from "./horario.ts";
 import { ErroDePublicacao, publicar, retirar, type Dependencias } from "./publicacao.ts";
 import { validar, verificarLink, type Relatorio } from "./validacao.ts";
 import { comCache, criarSintetizador, type Sintetizar } from "./voz.ts";
 
 const RAIZ = new URL("../", import.meta.url);
-const USO = "uso: node src/cli.ts validar <arquivo> [--sem-rede] | publicar <arquivo> [--forcar] [--pasta <dir>] [--vinhetas <dir>] [--cache-voz <dir>] | retirar <data> [--pasta <dir>]";
+const USO = "uso: node src/cli.ts validar <arquivo> [--sem-rede] | esperar <data> [--conferir] | publicar <arquivo> [--forcar] [--pasta <dir>] [--vinhetas <dir>] [--cache-voz <dir>] | retirar <data> [--pasta <dir>]";
 
 function argumentos(lista: string[], comValor: string[], booleanas: string[]) {
   const posicionais: string[] = [];
@@ -125,9 +126,23 @@ async function comandoRetirar(args: string[]): Promise<void> {
   console.log(`episódio de ${posicionais[0]} retirado`);
 }
 
+/** Espera a hora de publicar o episódio da data. Com --conferir, só diz quanto falta. */
+async function comandoEsperar(args: string[]): Promise<void> {
+  const { posicionais, opcoes } = argumentos(args, [], ["--conferir"]);
+  if (posicionais.length !== 1) throw new ErroDePublicacao(USO);
+  const espera = esperaAtePublicar(posicionais[0], new Date());
+  if (espera === 0) {
+    console.log(`já são ${horaDePublicar()} em São Paulo ou mais: publica agora`);
+    return;
+  }
+  console.log(`publica às ${horaDePublicar()} de São Paulo, daqui a ${Math.ceil(espera / 60_000)} min`);
+  if (!opcoes.has("--conferir")) await new Promise((fim) => setTimeout(fim, espera));
+}
+
 const [comando, ...resto] = process.argv.slice(2);
 try {
   if (comando === "validar") await comandoValidar(resto);
+  else if (comando === "esperar") await comandoEsperar(resto);
   else if (comando === "publicar") await comandoPublicar(resto);
   else if (comando === "retirar") await comandoRetirar(resto);
   else throw new ErroDePublicacao(USO);

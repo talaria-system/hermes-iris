@@ -251,9 +251,9 @@ Abra também a página no celular e no computador e ouça o começo do áudio.
 | Arquivo | Dispara | Faz |
 |---|---|---|
 | `receber.yml` | push em `episodio/**` | Sem segredos. Falha se a branch não se chamar `episodio/AAAA-MM-DD`, se mudar algo além de `episodios/<data>/episodio.json`, se o campo `data` não bater com a branch ou se o formato não passar em `validar --sem-rede`. |
-| `publicar.yml` | `receber` concluído com sucesso, por push deste repositório | Com o código da `main`, pega só o `episodio.json` do commit conferido, valida com a checagem real dos links, baixa as vinhetas, publica, grava `episodio.json` e `validacao.json` na `main` e apaga a branch. |
+| `publicar.yml` | `receber` concluído com sucesso, por push deste repositório | Com o código da `main`, pega só o `episodio.json` do commit conferido, valida com a checagem real dos links, baixa as vinhetas, gera a voz e monta o episódio numa pasta local, espera até as 5h59 de São Paulo, publica reaproveitando a voz do cache, grava `episodio.json` e `validacao.json` na `main` e apaga a branch. Episódio de data passada ou que chega depois das 5h59 sai na hora. Se faltar mais de 90 minutos para as 5h59, falha antes de gerar a voz. |
 | `retirar.yml` | manual, com `data` e `acao` | `retirar` tira do ar. `republicar` publica de novo, com `--forcar`, a versão que está na `main`. |
-| `vigia.yml` | dias úteis, 8h30 UTC (5h30 em São Paulo) e 9h30 UTC (6h30) | Às 8h30, falha se não houver a branch do dia nem o episódio do dia na `main`. Às 9h30, falha se `episodios/<data>/episodio.json` não estiver na `main`, o que prova que o `publicar` terminou. Na execução manual, a entrada `verificacao` escolhe a regra: `existe` (a das 8h30) ou `publicado` (a das 9h30, o padrão). A data é a de São Paulo. |
+| `vigia.yml` | dias úteis, 8h59 UTC (5h59 em São Paulo) e 9h30 UTC (6h30) | Às 8h59, falha se não houver a branch do dia nem o episódio do dia na `main`. Às 9h30, falha se `episodios/<data>/episodio.json` não estiver na `main`, o que prova que o `publicar` terminou. Na execução manual, a entrada `verificacao` escolhe a regra: `existe` (a das 8h59) ou `publicado` (a das 9h30, o padrão). A data é a de São Paulo. |
 | `testes.yml` | push e pull request | `npm test` e `npm run tipos`. |
 
 **Por que dois passos para publicar:** a rotina do Claude lê páginas de terceiros, então o que ela grava não merece confiança. O `receber` roda na branch, sem segredos. O `publicar` dispara por `workflow_run`, que sempre usa o arquivo da `main`, e faz checkout da `main`. Da branch, ele só lê o episódio, como dado.
@@ -262,9 +262,9 @@ Abra também a página no celular e no computador e ouça o começo do áudio.
 
 - Nome da branch, commit e campos do `retirar` passam por `env:` e por uma regex antes de qualquer uso. Nenhum `${{ }}` vindo de fora aparece dentro de `run:`.
 - O `publicar` refaz a conferência do `receber` com o código da `main`, porque uma branch pode alterar o próprio `receber.yml`. Também recusa a branch que andou depois da conferência.
-- O checkout não guarda credencial no `.git`. Só o último passo do `publicar` recebe o token, para gravar na `main` e apagar a branch. A chave do Gemini só chega ao passo que gera a voz.
+- O checkout não guarda credencial no `.git`. Só o último passo do `publicar` recebe o token, para gravar na `main` e apagar a branch. A chave do Gemini só chega aos passos que geram a voz: o preparo e a publicação, que normalmente só usa o cache.
 - `npm ci --omit=dev --ignore-scripts`: nenhum script de instalação de dependência roda onde há segredos.
-- Ações de terceiros fixadas por commit. `publicar` e `retirar` dividem `concurrency: publicacao`, sem cancelar quem está rodando. O GitHub guarda só uma execução na fila por grupo: se uma terceira chegar, a que esperava é cancelada. Não dispare várias retiradas seguidas.
+- Ações de terceiros fixadas por commit. `publicar` e `retirar` dividem `concurrency: publicacao`, sem cancelar quem está rodando. O GitHub guarda só uma execução na fila por grupo: se uma terceira chegar, a que esperava é cancelada. Não dispare várias retiradas seguidas. Um `retirar` pedido enquanto o `publicar` espera as 5h59 só roda depois da publicação.
 - O ambiente `producao` só aceita a `main`, e a função IAM só aceita o ambiente `producao`. Um workflow de outra branch não recebe a chave do Gemini nem a credencial da AWS.
 
 **Limites conhecidos:**
@@ -359,7 +359,7 @@ Esperado: `receber` e `publicar` passam; a `main` ganha um commit de `github-act
 git push origin "$(cat ../commit-do-teste.txt):refs/heads/episodio/2026-01-15"
 ```
 
-Esperado: `receber` e `publicar` passam; o log do passo **Publica** mostra que a voz não foi gerada de novo; o uso no AI Studio não muda; a página continua igual; a branch some. A `main` ganha no máximo um commit com o `validacao.json` novo.
+Esperado: `receber` e `publicar` passam; os logs dos passos **Prepara o episódio** e **Publica** mostram que a voz não foi gerada de novo; o uso no AI Studio não muda; a página continua igual; a branch some. A `main` ganha no máximo um commit com o `validacao.json` novo.
 
 **D. Branch que altera `src/`.**
 
@@ -375,9 +375,9 @@ Esperado: `receber` falha em **Confere que a branch só traz o episódio** e lis
 
 **F. Republicar.** O mesmo, com a ação `republicar`. Esperado: o episódio volta ao ar.
 
-**G. Vigia sem episódio.** Num dia sem branch nem episódio, em **Actions > vigia > Run workflow**. Com `verificacao` = `existe`, esperado: falha com "Não há episódio de AAAA-MM-DD" e o e-mail chega. Com `publicado`, falha com "O episódio de AAAA-MM-DD não está na main". No dia útil seguinte, confira que as execuções das 5h30 e das 6h30 aconteceram.
+**G. Vigia sem episódio.** Num dia sem branch nem episódio, em **Actions > vigia > Run workflow**. Com `verificacao` = `existe`, esperado: falha com "Não há episódio de AAAA-MM-DD" e o e-mail chega. Com `publicado`, falha com "O episódio de AAAA-MM-DD não está na main". No dia útil seguinte, confira que as execuções das 5h59 e das 6h30 aconteceram.
 
-**H. Falha de publicação chega a quem precisa.** Na primeira execução real da rotina do Claude, abra a execução do `receber` em **Actions** e veja quem a disparou. Se for um app (o esperado), os avisos do `receber` e do `publicar` vão para o app e não chegam ao Hivan. Quem avisa o Hivan é o `vigia`: a execução das 5h30 passa com a branch, mas a das 6h30 exige o episódio na `main`. Para provar, rode o passo A (o `publicar` falha) e em **Actions > vigia > Run workflow** escolha `verificacao` = `publicado` na data da branch: falha com "O episódio de AAAA-MM-DD não está na main" e o e-mail chega ao Hivan. Com `existe`, a mesma execução passa, porque a branch está lá.
+**H. Falha de publicação chega a quem precisa.** Na primeira execução real da rotina do Claude, abra a execução do `receber` em **Actions** e veja quem a disparou. Se for um app (o esperado), os avisos do `receber` e do `publicar` vão para o app e não chegam ao Hivan. Quem avisa o Hivan é o `vigia`: a execução das 5h59 passa com a branch, mas a das 6h30 exige o episódio na `main`. Para provar, rode o passo A (o `publicar` falha) e em **Actions > vigia > Run workflow** escolha `verificacao` = `publicado` na data da branch: falha com "O episódio de AAAA-MM-DD não está na main" e o e-mail chega ao Hivan. Com `existe`, a mesma execução passa, porque a branch está lá.
 
 **I. Limpeza.** Retire `2026-01-15` de novo (passo E) e apague o episódio de teste da `main`:
 

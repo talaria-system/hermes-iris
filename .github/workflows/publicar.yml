@@ -26,7 +26,8 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       startsWith(github.event.workflow_run.head_branch, 'episodio/')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Até 90 min de espera pela hora de publicar (src/horario.ts), mais a voz, a montagem e o envio.
+    timeout-minutes: 120
     environment: producao
     # Uma publicação ou retirada por vez, sem cancelar a que está rodando. Fica no job, e não no
     # workflow: assim, só entra no grupo quem passou do if, e uma execução do receber que
@@ -116,6 +117,12 @@ jobs:
           ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
         run: node src/cli.ts validar "$ARQUIVO"
 
+      # O episódio vai ao ar às 5h59 de São Paulo. Falha aqui, sem gastar com voz, se faltar mais de 90 min.
+      - name: Confere a hora de publicar
+        env:
+          DATA: ${{ steps.ramo.outputs.data }}
+        run: node src/cli.ts esperar "$DATA" --conferir
+
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
@@ -133,12 +140,47 @@ jobs:
             exit 1
           fi
 
+      # Gera a voz e monta tudo numa pasta local, sem enviar nada. A voz fica no cache, e o envio
+      # das 5h59 só remonta o MP3. Se a voz falhar, falha agora, e não na hora de publicar.
+      # O índice do bucket vem antes: com ele, o preparo reconhece um episódio já publicado com o
+      # mesmo conteúdo e não gera a voz de novo.
+      - name: Prepara o episódio
+        env:
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+          BUCKET: ${{ vars.BUCKET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p preparo
+          set +e
+          aws s3 ls "s3://$BUCKET/indice.json" > /dev/null
+          achou=$?
+          set -e
+          if [ "$achou" -eq 0 ]; then
+            aws s3 cp "s3://$BUCKET/indice.json" preparo/indice.json --only-show-errors
+          elif [ "$achou" -ne 1 ]; then
+            echo "::error::Não consegui consultar o indice.json do bucket."
+            exit 1
+          fi
+          node src/cli.ts publicar "$ARQUIVO" --pasta preparo --vinhetas vinhetas --cache-voz cache-voz
+
+      - name: Espera a hora de publicar
+        env:
+          DATA: ${{ steps.ramo.outputs.data }}
+        run: node src/cli.ts esperar "$DATA"
+
+      # A credencial do primeiro pedido vale 1 h e pode ter vencido durante a espera.
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
       - name: Publica
         env:
           ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
           BUCKET: ${{ vars.BUCKET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node src/cli.ts publicar "$ARQUIVO" --vinhetas vinhetas
+        run: node src/cli.ts publicar "$ARQUIVO" --vinhetas vinhetas --cache-voz cache-voz
 
       - name: Grava o episódio na main e apaga a branch
         env:

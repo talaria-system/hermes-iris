@@ -1,13 +1,13 @@
 name: vigia
 
 # Dias úteis, duas execuções. O GitHub avisa por e-mail quando elas falham.
-# - 8h30 UTC (5h30 em São Paulo): falha se a rotina do Claude não gravou a branch do dia
+# - 8h59 UTC (5h59 em São Paulo, a hora de publicar): falha se a rotina do Claude não gravou a branch do dia
 #   e o episódio do dia também não está na main.
 # - 9h30 UTC (6h30 em São Paulo): falha se o episódio do dia não está na main. Isso prova que
 #   o publicar terminou, e cobre a falha dele, cujo aviso vai para quem fez o push (o app do Claude).
 on:
   schedule:
-    - cron: "30 8 * * 1-5"
+    - cron: "59 8 * * 1-5"
     - cron: "30 9 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -51,11 +51,11 @@ jobs:
         run: |
           set -euo pipefail
           # Agenda das 9h30 UTC e escolha "publicado" exigem o episódio na main.
-          # Agenda das 8h30 UTC e escolha "existe" aceitam também a branch do dia.
+          # Agenda das 8h59 UTC e escolha "existe" aceitam também a branch do dia.
           if [[ -n "$AGENDA" ]]; then
             if [[ "$AGENDA" == "30 9 * * 1-5" ]]; then
               regra=publicado
-            elif [[ "$AGENDA" == "30 8 * * 1-5" ]]; then
+            elif [[ "$AGENDA" == "59 8 * * 1-5" ]]; then
               regra=existe
             else
               echo "::error::Agenda desconhecida."

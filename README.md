@@ -14,16 +14,18 @@ Um projeto da [Talaria Systems](https://talariasystems.com.br/).
 ## Como funciona
 
 ```
-4h17   Rotina agendada no Claude   pesquisa as fontes, abre cada matéria, escreve o roteiro
+5h30   Rotina agendada no Claude   pesquisa as fontes, abre cada matéria, escreve o roteiro
                                    e grava episodios/AAAA-MM-DD/episodio.json em uma branch
        GitHub Actions: receber     valida o arquivo
-       GitHub Actions: publicar    gera as vozes no Gemini, monta o MP3, as páginas e o feed,
-                                   envia para a AWS e grava o episódio na main
-até 6h S3 + CloudFront             episódio no ar
+       GitHub Actions: publicar    gera as vozes no Gemini e monta o MP3, as páginas e o feed;
+                                   espera as 5h59
+5h59   GitHub Actions: publicar    envia para a AWS e grava o episódio na main
+       S3 + CloudFront             episódio no ar em menos de 1 minuto
 ```
 
 - Toda notícia precisa de fonte com link e data. A validação tira do episódio a notícia com link quebrado ou data fora da janela, e não publica se sobrar pouco.
-- O workflow `vigia` avisa às 5h30 se o episódio do dia não chegou e às 6h30 se não foi publicado.
+- Se a rotina atrasar e o episódio ficar pronto depois das 5h59, ele sai na hora.
+- O workflow `vigia` avisa às 5h59 se o episódio do dia não chegou e às 6h30 se não foi publicado.
 - O workflow `retirar` tira um episódio do ar ou o publica de novo.
 
 ## Estrutura
