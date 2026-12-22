@@ -215,7 +215,7 @@ Esperado: `404` nas duas.
 
 ## 8. Conferir
 
-Com um episódio publicado, troque `AAAA-MM-DD` pela data dele:
+Com um episódio publicado (o passo B do roteiro de verificação, mais abaixo, publica um), troque `AAAA-MM-DD` pela data dele:
 
 | O que | Comando | Esperado |
 |---|---|---|
@@ -232,11 +232,152 @@ Com um episódio publicado, troque `AAAA-MM-DD` pela data dele:
 
 Abra também a página no celular e no computador e ouça o começo do áudio.
 
+## Automação do GitHub
+
+| Arquivo | Dispara | Faz |
+|---|---|---|
+| `receber.yml` | push em `episodio/**` | Sem segredos. Falha se a branch não se chamar `episodio/AAAA-MM-DD`, se mudar algo além de `episodios/<data>/episodio.json`, se o campo `data` não bater com a branch ou se o formato não passar em `validar --sem-rede`. |
+| `publicar.yml` | `receber` concluído com sucesso, por push deste repositório | Com o código da `main`, pega só o `episodio.json` do commit conferido, valida com a checagem real dos links, baixa as vinhetas, publica, grava `episodio.json` e `validacao.json` na `main` e apaga a branch. |
+| `retirar.yml` | manual, com `data` e `acao` | `retirar` tira do ar. `republicar` publica de novo, com `--forcar`, a versão que está na `main`. |
+| `vigia.yml` | dias úteis, 8h30 UTC (5h30 em São Paulo) | Falha se não houver a branch do dia nem o episódio do dia na `main`. A data é a de São Paulo. |
+| `testes.yml` | push e pull request | `npm test` e `npm run tipos`. |
+
+**Por que dois passos para publicar:** a rotina do Claude lê páginas de terceiros, então o que ela grava não merece confiança. O `receber` roda na branch, sem segredos. O `publicar` dispara por `workflow_run`, que sempre usa o arquivo da `main`, e faz checkout da `main`. Da branch, ele só lê o episódio, como dado.
+
+**Proteções:**
+
+- Nome da branch, commit e campos do `retirar` passam por `env:` e por uma regex antes de qualquer uso. Nenhum `${{ }}` vindo de fora aparece dentro de `run:`.
+- O `publicar` refaz a conferência do `receber` com o código da `main`, porque uma branch pode alterar o próprio `receber.yml`. Também recusa a branch que andou depois da conferência.
+- O checkout não guarda credencial no `.git`. Só o último passo do `publicar` recebe o token, para gravar na `main` e apagar a branch. A chave do Gemini só chega ao passo que gera a voz.
+- `npm ci --omit=dev --ignore-scripts`: nenhum script de instalação de dependência roda onde há segredos.
+- Ações de terceiros fixadas por commit. `publicar` e `retirar` dividem `concurrency: publicacao`, sem cancelar quem está rodando. O GitHub guarda só uma execução na fila por grupo: se uma terceira chegar, a que esperava é cancelada. Não dispare várias retiradas seguidas.
+- O ambiente `producao` só aceita a `main`, e a função IAM só aceita o ambiente `producao`. Um workflow de outra branch não recebe a chave do Gemini nem a credencial da AWS.
+
+**Limites conhecidos:**
+
+- A função IAM não pode invalidar o cache do CloudFront. Ao retirar um episódio, página, página inicial e feed saem em até 60 segundos, mas o áudio (cache de um ano) pode continuar nos servidores do CloudFront para quem já tem o link. Para tirar na hora, rode com a sua credencial: `aws cloudfront create-invalidation --distribution-id <IdDaDistribuicao> --paths "/AAAA-MM-DD/*"`.
+- Quem tem acesso de escrita ao repositório, inclusive a tarefa do Claude, consegue gravar direto na `main`. Uma regra de proteção da `main` fecharia essa porta, desde que continue permitindo o commit do `publicar`.
+- `retirar` com `republicar` não grava na `main` o `validacao.json` novo.
+
+### [Hivan] Ambiente `producao`
+
+Com a pilha criada, em **Settings > Environments > New environment**:
+
+1. Nome: `producao`.
+2. **Deployment branches and tags:** `Selected branches and tags`, com a regra `main`. Sem isso, um workflow de qualquer branch receberia a chave.
+3. Não ative **Required reviewers**: a publicação das 6h precisa rodar sozinha.
+4. **Environment secrets:** `GEMINI_API_KEY`, com uma chave criada só para o GitHub, para poder revogá-la sem afetar o protótipo.
+5. **Environment variables:** `AWS_ROLE_ARN` com a saída `ArnDaFuncaoDoGitHub` e `BUCKET` com a saída `NomeDoBucket`.
+
+Nunca crie esse segredo nem essas variáveis no nível do repositório: lá, qualquer branch lê.
+
+Em **Settings > Actions > General > Workflow permissions**, deixe `Read repository contents and packages permissions`. Cada workflow pede só o que precisa.
+
+Pela linha de comando, com o `gh` autenticado, o mesmo fica assim:
+
+```sh
+REPO=hivan-moreira-talaria/hermes-iris
+echo '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' \
+  | gh api -X PUT "repos/$REPO/environments/producao" --input -
+gh api -X POST "repos/$REPO/environments/producao/deployment-branch-policies" -f name=main -f type=branch
+gh secret set GEMINI_API_KEY --env producao --repo "$REPO"
+gh variable set AWS_ROLE_ARN --env producao --repo "$REPO" --body "<ArnDaFuncaoDoGitHub>"
+gh variable set BUCKET --env producao --repo "$REPO" --body "<NomeDoBucket>"
+```
+
+`gh secret set` pede a chave sem mostrá-la e sem gravá-la no histórico do terminal.
+
+### [Hivan] Créditos do Gemini
+
+No projeto do Google AI Studio que gerou a chave, conforme a [página de cobrança](https://aistudio.google.com/docs/billing):
+
+1. Compre o mínimo de créditos.
+2. Deixe a recarga automática desligada.
+3. Defina o limite mensal de US$ 15 no projeto.
+
+Sem crédito, a voz falha e nada é publicado pela metade.
+
+### [Hivan] Avisos por e-mail
+
+Os avisos são as notificações de falha do próprio GitHub. Em [github.com/settings/notifications](https://github.com/settings/notifications), em **System > Actions**, marque **Email** e **Only notify for failed workflows**.
+
+Quem recebe cada aviso:
+
+- `vigia`, que roda por agenda: quem alterou por último a linha `cron` do `vigia.yml`. Faça o push desse arquivo com a sua conta. Se o workflow for desativado e reativado, quem reativou passa a receber.
+- `receber` e `publicar`: quem fez o push da branch do episódio. Se a tarefa do Claude gravar com outra identidade, a falha do `publicar` pode não chegar ao seu e-mail. O roteiro abaixo confere isso.
+
+O GitHub desativa workflows agendados de repositórios públicos depois de 60 dias sem atividade. Se o programa parar por esse tempo, reative o `vigia` em **Actions**.
+
+## Roteiro de verificação da automação
+
+Para fazer uma vez, depois da pilha, dos CNAMEs, das vinhetas, do ambiente `producao`, dos créditos e dos avisos, com os workflows já na `main`. Cada push e o gasto com voz dependem de autorização do Hivan.
+
+**Sobre o episódio fictício:** os links dele (`https://example.com/...`) respondem 404. A checagem real de links do `publicar` remove todas as notícias, e o episódio não vai ao ar. Isso serve para provar a recusa (passo A). Para os caminhos que precisam de um episódio no ar, use uma cópia com os links trocados pela raiz `https://example.com/`, que responde 200.
+
+Os comandos rodam na raiz do repositório, no Git Bash. Antes, guarde o nome do bucket na variável `BUCKET`, como no passo 7.
+
+**A. Episódio recusado, sem gasto.**
+
+```sh
+git fetch origin && git switch -c episodio/2026-01-15 origin/main
+mkdir -p episodios/2026-01-15 && cp exemplos/episodio-ficticio.json episodios/2026-01-15/episodio.json
+git add episodios/2026-01-15/episodio.json && git commit -m "teste: episódio fictício recusado"
+git push origin episodio/2026-01-15
+```
+
+Esperado: `receber` passa; `publicar` falha no passo **Valida o episódio**; `aws s3 ls "s3://$BUCKET/2026-01-15/"` não lista nada; a `main` não muda; o e-mail de falha chega. Depois: `git switch main && git branch -D episodio/2026-01-15 && git push origin --delete episodio/2026-01-15`.
+
+**B. Branch correta: o episódio vai ao ar e para a `main`.** Gasta voz de um episódio curto.
+
+```sh
+git fetch origin && git switch -c episodio/2026-01-15 origin/main
+node -e "const fs=require('fs');const e=JSON.parse(fs.readFileSync('exemplos/episodio-ficticio.json','utf8'));for(const n of e.noticias)for(const f of n.fontes)f.url='https://example.com/';fs.mkdirSync('episodios/2026-01-15',{recursive:true});fs.writeFileSync('episodios/2026-01-15/episodio.json',JSON.stringify(e,null,2)+'\n')"
+git add episodios/2026-01-15/episodio.json && git commit -m "teste: episódio fictício"
+git rev-parse HEAD > ../commit-do-teste.txt
+git push origin episodio/2026-01-15
+```
+
+Esperado: `receber` e `publicar` passam; a `main` ganha um commit de `github-actions[bot]` com `episodios/2026-01-15/episodio.json` e `validacao.json`; a branch some. Faça a tabela de **Conferir** (passo 8) com a data `2026-01-15`.
+
+**C. Segunda execução: nenhuma chamada ao Gemini.** Recrie a branch no mesmo commit:
+
+```sh
+git push origin "$(cat ../commit-do-teste.txt):refs/heads/episodio/2026-01-15"
+```
+
+Esperado: `receber` e `publicar` passam; o log do passo **Publica** mostra que a voz não foi gerada de novo; o uso no AI Studio não muda; a página continua igual; a branch some. A `main` ganha no máximo um commit com o `validacao.json` novo.
+
+**D. Branch que altera `src/`.**
+
+```sh
+git switch main && git pull && git switch -c episodio/2026-01-15
+echo "// teste" >> src/cli.ts
+git commit -am "teste: branch que altera o código" && git push origin episodio/2026-01-15
+```
+
+Esperado: `receber` falha em **Confere que a branch só traz o episódio** e lista `src/cli.ts`; o `publicar` aparece como pulado ou nem aparece; nada muda no bucket. Para ir além, altere também o `.github/workflows/receber.yml` da branch para que ele sempre passe: o `publicar` roda e falha em **Pega só o episódio da branch**, sem publicar. Depois: `git switch main && git branch -D episodio/2026-01-15 && git push origin --delete episodio/2026-01-15`.
+
+**E. Retirar pelo celular.** No app do GitHub ou no navegador do celular: repositório, **Actions**, **retirar**, **Run workflow**, branch `main`, data `2026-01-15`, ação `retirar`. Marque o tempo. Esperado em até 2 minutos: a página inicial e o feed não listam mais o episódio e `/2026-01-15/` não responde 200. Lembre do limite do cache do áudio, acima.
+
+**F. Republicar.** O mesmo, com a ação `republicar`. Esperado: o episódio volta ao ar.
+
+**G. Vigia sem episódio.** Num dia sem branch nem episódio, em **Actions > vigia > Run workflow**. Esperado: falha com "Não há episódio de AAAA-MM-DD" e o e-mail chega. No dia útil seguinte, confira que a execução das 5h30 aconteceu.
+
+**H. Falha de publicação chega a quem precisa.** Na primeira execução real da rotina do Claude, abra a execução do `receber` em **Actions** e veja quem a disparou. Se for a conta do Hivan, as falhas do `receber` e do `publicar` chegam a ele por e-mail. Se for outra identidade (um app ou um bot), esses avisos não chegam, e o `vigia` não percebe, porque a branch existe. Nesse caso, acrescente outro aviso, por exemplo uma segunda execução do `vigia`, mais tarde, que exija o episódio na `main`.
+
+**I. Limpeza.** Retire `2026-01-15` de novo (passo E) e apague o episódio de teste da `main`:
+
+```sh
+git switch main && git pull
+git rm -r episodios/2026-01-15 && git commit -m "chore: remove o episódio de teste" && git push
+rm ../commit-do-teste.txt
+```
+
 ## Remover
 
 Na ordem:
 
-1. Pare tudo o que publica no bucket, para nada ir ao ar no meio da remoção.
+1. Desative as automações, para nada publicar no meio da remoção: no GitHub, em **Actions**, desative `publicar`, `retirar` e `vigia`. Apague também o ambiente `producao` em **Settings > Environments**.
 2. **[Hivan]** Apague na HostGator o CNAME `hermes-iris`.
 3. Apague a pilha. O CloudFormation desativa e remove a distribuição, a CloudFront Function, o certificado e a função IAM.
 

@@ -1,0 +1,119 @@
+name: retirar
+
+# Manual, e funciona pelo app do GitHub no celular: Actions > retirar > Run workflow.
+# retirar tira o episódio do ar; republicar publica de novo, com --forcar, a versão da main.
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: Data do episódio (AAAA-MM-DD)
+        required: true
+        type: string
+      acao:
+        description: retirar ou republicar
+        required: true
+        type: choice
+        default: retirar
+        options:
+          - retirar
+          - republicar
+
+permissions: {}
+
+# Uma publicação ou retirada por vez, sem cancelar a que está rodando.
+concurrency:
+  group: publicacao
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  retirar:
+    name: Retira ou republica o episódio
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: producao
+    permissions:
+      contents: read
+      id-token: write # credencial temporária da AWS, por OIDC
+    steps:
+      # Os campos vêm de quem disparou: passam por env e pela regex antes de qualquer uso.
+      # Os passos seguintes recebem só os valores já conferidos, pelas saídas deste.
+      - name: Confere o pedido
+        id: pedido
+        env:
+          DATA: ${{ inputs.data }}
+          ACAO: ${{ inputs.acao }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Rode a partir da main."
+            exit 1
+          fi
+          if [[ ! "$DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::Use a data no formato AAAA-MM-DD."
+            exit 1
+          fi
+          if [[ ! "$ACAO" =~ ^(retirar|republicar)$ ]]; then
+            echo "::error::A ação precisa ser retirar ou republicar."
+            exit 1
+          fi
+          {
+            echo "data=$DATA"
+            echo "acao=$ACAO"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instala o ffmpeg
+        if: steps.pedido.outputs.acao == 'republicar'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instala as dependências
+        run: npm ci --omit=dev --ignore-scripts
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Retira do ar
+        if: steps.pedido.outputs.acao == 'retirar'
+        env:
+          DATA: ${{ steps.pedido.outputs.data }}
+          BUCKET: ${{ vars.BUCKET }}
+        run: node src/cli.ts retirar "$DATA"
+
+      - name: Baixa as vinhetas
+        if: steps.pedido.outputs.acao == 'republicar'
+        env:
+          DATA: ${{ steps.pedido.outputs.data }}
+          BUCKET: ${{ vars.BUCKET }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "episodios/$DATA/episodio.json" ]; then
+            echo "::error::A main não tem episodios/$DATA/episodio.json."
+            exit 1
+          fi
+          aws s3 cp "s3://$BUCKET/recursos/vinhetas/" vinhetas/ --recursive --only-show-errors
+          if [ -z "$(ls -A vinhetas 2>/dev/null)" ]; then
+            echo "::error::Não há vinhetas em s3://$BUCKET/recursos/vinhetas/. Envie conforme docs/infra.md."
+            exit 1
+          fi
+
+      - name: Publica de novo a versão da main
+        if: steps.pedido.outputs.acao == 'republicar'
+        env:
+          DATA: ${{ steps.pedido.outputs.data }}
+          BUCKET: ${{ vars.BUCKET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node src/cli.ts publicar "episodios/$DATA/episodio.json" --forcar --vinhetas vinhetas

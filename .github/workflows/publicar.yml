@@ -1,0 +1,188 @@
+name: publicar
+
+# Dispara quando o receber termina. O workflow_run usa sempre este arquivo como está na main,
+# e o checkout é da main: nada gravado na branch do episódio muda o código que publica.
+# Da branch, só se lê episodios/<data>/episodio.json, como dado.
+# O zizmor aponta todo workflow_run como perigoso. Aqui é o desenho escolhido: nenhum código
+# da branch roda, e o conteúdo dela só entra pelo passo "Pega só o episódio da branch".
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [receber]
+    types: [completed]
+
+permissions: {}
+
+# Uma publicação ou retirada por vez, sem cancelar a que está rodando.
+concurrency:
+  group: publicacao
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publicar:
+    name: Publica o episódio
+    # Só o receber que deu certo, disparado por push neste repositório (nunca de um fork).
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'episodio/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: producao
+    permissions:
+      contents: write # grava o episódio na main e apaga a branch
+      id-token: write # credencial temporária da AWS, por OIDC
+    steps:
+      # Branch e commit vêm de quem fez o push: passam por env e pela regex antes de qualquer uso.
+      # Os passos seguintes recebem só os valores já conferidos, pelas saídas deste.
+      - name: Confere a branch e o commit
+        id: ramo
+        env:
+          RAMO: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [[ ! "$RAMO" =~ ^episodio/[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::A branch precisa se chamar episodio/AAAA-MM-DD."
+            exit 1
+          fi
+          if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::O commit conferido pelo receber não é um SHA válido."
+            exit 1
+          fi
+          data="${RAMO#episodio/}"
+          {
+            echo "ramo=$RAMO"
+            echo "sha=$SHA"
+            echo "data=$data"
+            echo "arquivo=episodios/$data/episodio.json"
+          } >> "$GITHUB_OUTPUT"
+
+      # Sem credencial guardada no .git: nenhum passo consegue gravar no repositório,
+      # só o último, que recebe o token por env.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Pega só o episódio da branch
+        env:
+          RAMO: ${{ steps.ramo.outputs.ramo }}
+          SHA: ${{ steps.ramo.outputs.sha }}
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+        run: |
+          set -euo pipefail
+          if ! atual=$(git rev-parse --verify --quiet "refs/remotes/origin/$RAMO"); then
+            echo "::error::A branch $RAMO não existe mais."
+            exit 1
+          fi
+          if [ "$atual" != "$SHA" ]; then
+            echo "::error::A branch $RAMO mudou depois da conferência. A execução do commit mais novo cuida dela."
+            exit 1
+          fi
+          # A mesma regra do receber, de novo, com o código da main: a branch pode ter mudado o receber.yml.
+          base=$(git merge-base origin/main "$SHA")
+          mudou=$(git diff --name-only --no-renames "$base" "$SHA")
+          if [ "$mudou" != "$ARQUIVO" ]; then
+            echo "::error::A branch só pode mudar $ARQUIVO. Nada foi publicado."
+            exit 1
+          fi
+          if [ "$(git ls-tree "$SHA" -- "$ARQUIVO" | cut -c1-6)" != "100644" ]; then
+            echo "::error::$ARQUIVO precisa ser um arquivo comum."
+            exit 1
+          fi
+          mkdir -p "$(dirname "$ARQUIVO")"
+          git show "origin/$RAMO:$ARQUIVO" > "$ARQUIVO"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instala o ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instala as dependências
+        run: npm ci --omit=dev --ignore-scripts
+
+      # Confere fontes, datas e tamanho antes de pedir a credencial da AWS e de gastar com voz.
+      - name: Valida o episódio
+        env:
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+        run: node src/cli.ts validar "$ARQUIVO"
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      # As vinhetas ficam fora do Git, em recursos/vinhetas/ no bucket (docs/infra.md).
+      - name: Baixa as vinhetas
+        env:
+          BUCKET: ${{ vars.BUCKET }}
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$BUCKET/recursos/vinhetas/" vinhetas/ --recursive --only-show-errors
+          if [ -z "$(ls -A vinhetas 2>/dev/null)" ]; then
+            echo "::error::Não há vinhetas em s3://$BUCKET/recursos/vinhetas/. Envie conforme docs/infra.md."
+            exit 1
+          fi
+
+      - name: Publica
+        env:
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+          BUCKET: ${{ vars.BUCKET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node src/cli.ts publicar "$ARQUIVO" --vinhetas vinhetas
+
+      - name: Grava o episódio na main e apaga a branch
+        env:
+          RAMO: ${{ steps.ramo.outputs.ramo }}
+          SHA: ${{ steps.ramo.outputs.sha }}
+          DATA: ${{ steps.ramo.outputs.data }}
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          basico=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$basico"
+          autenticado() {
+            git -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic $basico" "$@"
+          }
+
+          validacao="$(dirname "$ARQUIVO")/validacao.json"
+          if [ ! -f "$validacao" ]; then
+            echo "::error::O publicar não gravou $validacao."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$ARQUIVO" "$validacao"
+          if git diff --cached --quiet; then
+            echo "A main já tem esta versão do episódio."
+          else
+            git commit -q -m "chore: publica o episódio de $DATA"
+            gravou=""
+            for tentativa in 1 2 3; do
+              if autenticado push -q origin HEAD:refs/heads/main; then
+                gravou="sim"
+                break
+              fi
+              echo "::warning::A main mudou durante a publicação (tentativa $tentativa de 3)."
+              autenticado fetch -q origin "+refs/heads/main:refs/remotes/origin/main"
+              git rebase -q origin/main
+            done
+            if [ -z "$gravou" ]; then
+              echo "::error::O episódio está no ar, mas não consegui gravá-lo na main."
+              exit 1
+            fi
+          fi
+          # Só apaga se a branch ainda estiver no commit publicado.
+          if ! autenticado push -q --force-with-lease="refs/heads/$RAMO:$SHA" origin ":refs/heads/$RAMO"; then
+            echo "::error::O episódio está no ar e na main, mas a branch $RAMO recebeu outro commit e não foi apagada."
+            exit 1
+          fi

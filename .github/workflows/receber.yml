@@ -1,0 +1,90 @@
+name: receber
+
+# Roda na branch do episódio, sem segredos e sem ambiente. Só confere o que chegou.
+# Quem publica é o publicar.yml, sempre com o código da main.
+on:
+  push:
+    branches:
+      - "episodio/**"
+
+permissions:
+  contents: read
+
+# Um push novo na mesma branch cancela a conferência anterior; o publicar só roda
+# para a conferência que terminou com sucesso.
+concurrency:
+  group: receber-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  receber:
+    name: Confere a branch do episódio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # O nome da branch vem de quem fez o push: passa por env e pela regex antes de qualquer uso.
+      - name: Confere o nome da branch
+        id: ramo
+        env:
+          RAMO: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$RAMO" =~ ^episodio/[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::A branch precisa se chamar episodio/AAAA-MM-DD."
+            exit 1
+          fi
+          data="${RAMO#episodio/}"
+          {
+            echo "data=$data"
+            echo "arquivo=episodios/$data/episodio.json"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Confere que a branch só traz o episódio
+        env:
+          DATA: ${{ steps.ramo.outputs.data }}
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+        run: |
+          set -euo pipefail
+          base=$(git merge-base origin/main HEAD)
+          # Sem detecção de renomeação: renomear src/x.ts para o episódio mostraria só o destino.
+          mudou=$(git diff --name-only --no-renames "$base" HEAD)
+          if [ "$mudou" != "$ARQUIVO" ]; then
+            echo "::error::A branch só pode mudar $ARQUIVO."
+            echo "Arquivos mudados em relação à main:"
+            printf '%s\n' "$mudou" | sed 's/^/  - /'
+            exit 1
+          fi
+          if [ "$(git ls-tree HEAD -- "$ARQUIVO" | cut -c1-6)" != "100644" ]; then
+            echo "::error::$ARQUIVO precisa ser um arquivo comum."
+            exit 1
+          fi
+          if ! data_do_arquivo=$(jq -er '.data' "$ARQUIVO"); then
+            echo "::error::$ARQUIVO não é um JSON com o campo data."
+            exit 1
+          fi
+          if [ "$data_do_arquivo" != "$DATA" ]; then
+            echo "::error::O campo data de $ARQUIVO não bate com a branch episodio/$DATA."
+            exit 1
+          fi
+
+      # Daqui em diante o código é o da main: a conferência acima garante que a branch não o mudou.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instala as dependências
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: Confere o formato, as datas e o tamanho
+        env:
+          ARQUIVO: ${{ steps.ramo.outputs.arquivo }}
+        run: node src/cli.ts validar "$ARQUIVO" --sem-rede

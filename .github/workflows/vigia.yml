@@ -1,0 +1,47 @@
+name: vigia
+
+# Dias úteis, 8h30 UTC (5h30 em São Paulo). Falha, e o GitHub avisa por e-mail, se a rotina
+# do Claude não gravou a branch do dia e o episódio do dia também não está na main.
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigia
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  vigia:
+    name: Confere se o episódio do dia chegou
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # fetch-depth 0 traz também as branches, para conferir a do dia.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Confere o episódio de hoje
+        env:
+          TZ: America/Sao_Paulo
+        run: |
+          set -euo pipefail
+          data=$(date +%F)
+          if git rev-parse --verify --quiet "refs/remotes/origin/episodio/$data" > /dev/null; then
+            echo "A branch episodio/$data chegou."
+          elif [ -f "episodios/$data/episodio.json" ]; then
+            echo "O episódio de $data está publicado."
+          else
+            echo "::error::Não há episódio de $data: a rotina do Claude não gravou a branch episodio/$data e a main não tem episodios/$data/episodio.json."
+            exit 1
+          fi
