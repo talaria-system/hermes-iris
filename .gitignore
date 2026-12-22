@@ -11,3 +11,4 @@ saida/
 # Na automação, as vinhetas vêm do bucket.
 prototipo/musica/
 .claude/worktrees/
+.cache/
