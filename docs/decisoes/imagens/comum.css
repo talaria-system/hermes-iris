@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 80% 15%,#3a2060 0,#151022 55%,#111114 100%);color:#f0eaff;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;position:relative}
+.asa{position:absolute;opacity:.16}
+h1{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1 span{color:#f4b860}
+p{color:#c0bcc8}
+.linha{height:6px;width:120px;background:linear-gradient(90deg,#f4b860,#b392f0);border-radius:3px}
+img.logo{display:block}
