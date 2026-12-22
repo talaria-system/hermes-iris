@@ -46,5 +46,5 @@ Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o p
 
 - **Direitos da música:** o Google não reivindica a propriedade, mas não achamos página que autorize claramente o uso comercial. O Hivan decidiu publicar assim por enquanto.
 - **Alerta de gasto de US$ 5 por mês na AWS:** falta o Hivan dizer para qual e-mail.
-- **Créditos do Gemini (Tarefa 9, Passo 2, do Hivan):** comprar o mínimo, deixar a recarga automática desligada e limitar a US$ 15 por mês. Sem isso, a voz depende do nível gratuito.
+- **Créditos do Gemini (Tarefa 9, Passo 2, do Hivan):** o Hivan comprou R$ 30 em créditos em 22/12/2026, no projeto da chave que a automação usa. Falta confirmar que a recarga automática está desligada e que o limite mensal é de US$ 15. Pela estimativa da spec (US$ 5,94 a 7,92 por mês), o crédito dura cerca de três semanas. Quando acabar, a voz falha, nada é publicado e o `vigia` avisa às 5h30 e às 6h30.
 - **Hermes Agent** já existe como agente de IA. Usar sempre "Hermes & Íris" completo.
