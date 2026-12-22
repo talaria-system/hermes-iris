@@ -10,3 +10,4 @@ saida/
 # Música e vinhetas ficam fora do Git até resolver os direitos (docs/estado.md).
 # Na automação, as vinhetas vêm do bucket.
 prototipo/musica/
+.claude/worktrees/
