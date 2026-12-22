@@ -4,18 +4,23 @@ Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o p
 
 ## Situação
 
+- **No ar:** o episódio de 22/12/2026 foi publicado pela automação em https://hermes-iris.talariasystems.com.br/2026-12-22/. A branch `episodio/2026-12-22` passou pelo `receber`, e o `publicar` gerou as vozes, montou o MP3 e publicou em 2 min 55 s. Depois gravou o episódio na `main` e apagou a branch.
 - **Repositório público:** `talaria-system/hermes-iris`, transferido da conta pessoal do Hivan em 22/12/2026. Licença Apache 2.0.
-- **Na `main`, com testes passando:** contrato e configuração (Tarefa 3), validação (4), voz e MP3 (5), páginas e feed (6), publicar e retirar (7) e rotina diária (10). O episódio de 22/12/2026 já está em `episodios/2026-12-22/episodio.json`, convertido do piloto.
-- **Em revisão:** modelo da AWS (`infra/podcast.yaml`), `docs/infra.md` e os workflows `receber`, `publicar`, `retirar` e `vigia` (Tarefas 8 e 9).
-- **AWS (conta 583928386677, us-east-1):** a pilha `hermes-iris` está criada. Bucket privado, CloudFront com certificado emitido, função para o GitHub por OIDC, confiando só em `repo:talaria-system/hermes-iris:environment:producao`. As vinhetas estão em `recursos/vinhetas/` no bucket, fora do Git, e o CloudFront responde 404 nesse caminho.
-- **DNS na HostGator:** o CNAME de validação do certificado e o CNAME `hermes-iris` → `d2dlahvvis3czp.cloudfront.net` estão criados. `https://hermes-iris.talariasystems.com.br` responde 403 enquanto o bucket estiver vazio.
-- **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`.
-- **Ensaio local (22/12/2026):** o episódio de 22/12 foi montado com as vozes já geradas. Saíram 708 s, 8,5 MB, −16,4 LUFS, MP3 mono a 96 kbps.
+- **Na `main`, com testes passando:** Tarefas 3 a 10. São o contrato, a validação, a voz e o MP3, as páginas e o feed, publicar e retirar, a infraestrutura (`infra/podcast.yaml`, `docs/infra.md`), os workflows `receber`, `publicar`, `retirar` e `vigia` e a rotina diária.
+- **AWS (conta 583928386677, us-east-1):** a pilha `hermes-iris` está criada:
+  - bucket privado e CloudFront com certificado emitido;
+  - função para o GitHub por OIDC. O GitHub da `talaria-system` usa o sujeito imutável, por isso a confiança é só `repo:talaria-system@345479514/hermes-iris@1506734184:environment:producao` (parâmetro `SujeitoOidc`);
+  - as vinhetas ficam em `recursos/vinhetas/` no bucket, fora do Git, e o CloudFront responde 404 nesse caminho.
+- **DNS na HostGator:** estão criados o CNAME de validação do certificado e o CNAME `hermes-iris` → `d2dlahvvis3czp.cloudfront.net`.
+- **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`. O `vigia` avisa às 5h30 se a branch do dia não chegou, e às 6h30 se o episódio não foi publicado.
+- **Claude:** o GitHub está ligado à organização Team "Talaria Systems" do claude.ai. O Claude Code deste computador agora entra por ela.
+- **Tarefa 2 (prova da tarefa agendada), 22/12/2026:** a tarefa rodou em 38 s, clonou o repositório e deu push numa branch fora de `claude/`. A busca na web funcionou. Mas o ambiente "Default" bloqueia os sites, então nenhuma matéria nem feed abriu. A rotina precisa de um ambiente próprio com rede total.
 
 ## Próximo passo
 
-1. Concluir a revisão das Tarefas 8 e 9, levar os workflows para a `main` e publicar o episódio de 22/12 pela automação: enviar a branch `episodio/2026-12-22` só com o arquivo do episódio.
-2. **Tarefa 2, bloqueada:** criar a tarefa agendada de prova e a rotina diária. O agendador do Claude recusa com `github_token_missing`: falta ligar o GitHub ao Claude Code na web (Claude GitHub App no repositório e autorização em claude.ai/code). O conector do GitHub que aparece em Plugins não conta.
+1. **[Hivan]** Criar em claude.ai/code o ambiente `hermes-iris`, com acesso total à rede: em Scheduled, editar a tarefa de prova, ir em Cloud environment e escolher New environment.
+2. Repetir a prova nesse ambiente e registrar em `docs/decisoes/2026-12-tarefa-agendada.md`.
+3. Criar a rotina diária: dias úteis às 4h17 em São Paulo, com Opus, sem conectores, no ambiente `hermes-iris`. Acompanhar a primeira execução, em 23/12.
 
 ## Decisões tomadas em 22/12/2026
 
