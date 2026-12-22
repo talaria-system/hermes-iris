@@ -14,13 +14,15 @@ Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o p
 - **DNS na HostGator:** estão criados o CNAME de validação do certificado e o CNAME `hermes-iris` → `d2dlahvvis3czp.cloudfront.net`.
 - **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`. O `vigia` avisa às 5h30 se a branch do dia não chegou, e às 6h30 se o episódio não foi publicado.
 - **Claude:** o GitHub está ligado à organização Team "Talaria Systems" do claude.ai. O Claude Code deste computador agora entra por ela.
-- **Tarefa 2 (prova da tarefa agendada), 22/12/2026:** a tarefa rodou em 38 s, clonou o repositório e deu push numa branch fora de `claude/`. A busca na web funcionou. Mas o ambiente "Default" bloqueia os sites, então nenhuma matéria nem feed abriu. A rotina precisa de um ambiente próprio com rede total.
+- **Tarefa 2 concluída:** a tarefa agendada clona o repositório, dá push e, no ambiente `hermes-iris` (rede total), abre as matérias e os feeds. O resultado está em `docs/decisoes/2026-12-tarefa-agendada.md`.
+- **Rotina diária criada:** "Hermes & Íris — episódio do dia", em dias úteis às 4h17 de São Paulo. Roda com Opus 5.6, sem conectores, no ambiente `hermes-iris`, e segue `rotina/diaria.md`. A primeira execução é em 23/12/2026.
+- A tarefa "Roteiro diário Hermes & Íris", do app do Claude (4h15, só roteiro), foi desativada a pedido do Hivan.
 
 ## Próximo passo
 
-1. **[Hivan]** Criar em claude.ai/code o ambiente `hermes-iris`, com acesso total à rede: em Scheduled, editar a tarefa de prova, ir em Cloud environment e escolher New environment.
-2. Repetir a prova nesse ambiente e registrar em `docs/decisoes/2026-12-tarefa-agendada.md`.
-3. Criar a rotina diária: dias úteis às 4h17 em São Paulo, com Opus, sem conectores, no ambiente `hermes-iris`. Acompanhar a primeira execução, em 23/12.
+1. Acompanhar a primeira execução da rotina, em 23/12. É o Passo 4 da Tarefa 10: medir quanto tempo leva e conferir se o episódio sai até as 6h. O `vigia` avisa às 5h30 e às 6h30 se algo falhar.
+2. **Tarefa 11:** ensaio de 5 dias úteis com `"publico": false`, anotando cada dia em `docs/decisoes/ensaio.md`.
+3. Revisão final de todo o código (Superpowers), com a lista de pequenos ajustes adiados que está no registro da execução.
 
 ## Decisões tomadas em 22/12/2026
 

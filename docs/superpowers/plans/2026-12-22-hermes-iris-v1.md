@@ -72,9 +72,9 @@ tests/                          um arquivo de teste por módulo
 
 - [ ] **Passo 1 [Hivan]:** entrar no Google AI Studio e seguir `docs/teste-de-voz.md` no nível gratuito.
 - [ ] **Passo 2 [Hivan]:** ouvir pelo menos 3 pares de vozes e preencher a ficha do roteiro.
-- [ ] **Passo 3 [Hivan]:** com o par favorito, ouvir o trecho e depois o episódio inteiro com `prototipo/ouvir.mjs`, conforme `prototipo/LEIAME.md`. Avaliar também as vinhetas.
+- [x] **Passo 3 [Hivan]:** com o par favorito, ouvir o trecho e depois o episódio inteiro com `prototipo/ouvir.mjs`, conforme `prototipo/LEIAME.md`. Avaliar também as vinhetas.
 - [ ] **Passo 4:** se nenhum par servir, repetir com `gemini-3.8-flash-tts`. Ele custa 50% a mais: de US$ 9 a 12 por mês em 22 episódios.
-- [ ] **Passo 5:** registrar em `docs/decisoes/2026-12-voz.md` o modelo, as vozes, as palavras mal pronunciadas e como escrevê-las no roteiro.
+- [x] **Passo 5:** registrar em `docs/decisoes/2026-12-voz.md` o modelo, as vozes, as palavras mal pronunciadas e como escrevê-las no roteiro.
 
 **Critério para seguir:** Hivan ouviria essa voz por 15 minutos. Se a resposta for não, parar e rever o provedor de voz.
 
@@ -87,10 +87,10 @@ tests/                          um arquivo de teste por módulo
 
 **Entrega:** prova de que uma tarefa agendada na nuvem pesquisa, abre páginas e grava em uma branch.
 
-- [ ] **Passo 1:** `git init -b main`, adicionar o texto oficial da licença Apache 2.0 e fazer o primeiro commit: `docs: registra design e plano da V1`.
-- [ ] **Passo 2 [Hivan]:** criar o repositório público `hermes-iris` no GitHub e autorizar o primeiro push.
-- [ ] **Passo 3 [Hivan]:** conectar o GitHub ao Claude, com acesso a esse repositório.
-- [ ] **Passo 4 [Hivan]:** em um chat do Claude, criar uma tarefa agendada única, para dali a 10 minutos, com este texto:
+- [x] **Passo 1:** `git init -b main`, adicionar o texto oficial da licença Apache 2.0 e fazer o primeiro commit: `docs: registra design e plano da V1`.
+- [x] **Passo 2 [Hivan]:** criar o repositório público `hermes-iris` no GitHub e autorizar o primeiro push.
+- [x] **Passo 3 [Hivan]:** conectar o GitHub ao Claude, com acesso a esse repositório.
+- [x] **Passo 4 [Hivan]:** em um chat do Claude, criar uma tarefa agendada única, para dali a 10 minutos, com este texto:
 
 ```
 No repositório hermes-iris, crie a branch prova/tarefa-agendada a partir da main.
@@ -102,8 +102,8 @@ quais dos 4 endereços abriram e o resultado de "node -v" e "npm ping". Faça co
 Não altere nenhum outro arquivo.
 ```
 
-- [ ] **Passo 5:** conferir se a branch chegou ao GitHub e se a notícia e a data estão certas na fonte.
-- [ ] **Passo 6:** registrar em `docs/decisoes/2026-12-tarefa-agendada.md` a duração, o que abriu, o que falhou e se houve pedido de aprovação durante a execução. Apagar a branch de prova.
+- [x] **Passo 5:** conferir se a branch chegou ao GitHub e se a notícia e a data estão certas na fonte.
+- [x] **Passo 6:** registrar em `docs/decisoes/2026-12-tarefa-agendada.md` a duração, o que abriu, o que falhou e se houve pedido de aprovação durante a execução. Apagar a branch de prova.
 
 **Critério para seguir:** a branch chegou sem ação manual. Se não chegou, parar e rever a passagem do roteiro com o Hivan. As fontes que não abriram são trocadas ou lidas pela página comum. Se o Node do ambiente for anterior ao 24, a rotina instala a versão certa antes de validar.
 
@@ -157,9 +157,9 @@ export type Config = {
 export function lerConfig(caminho?: string): Config; // padrão: config/programa.json
 ```
 
-- [ ] **Passo 1:** criar `package.json` com `"type": "module"`, `"engines": { "node": ">=24" }` e os scripts `test` (`node --test "tests/*.test.ts"`) e `tipos` (`tsc --noEmit`). No `tsconfig.json`: `strict`, `erasableSyntaxOnly`, `allowImportingTsExtensions`, `noEmit`.
-- [ ] **Passo 2:** criar `exemplos/episodio-ficticio.json` com empresas inventadas, links em `https://example.com/...`, 2 destaques, 4 rápidas, 1 curiosidade e pelo menos 1.100 palavras faladas.
-- [ ] **Passo 3: escrever os testes que falham**
+- [x] **Passo 1:** criar `package.json` com `"type": "module"`, `"engines": { "node": ">=24" }` e os scripts `test` (`node --test "tests/*.test.ts"`) e `tipos` (`tsc --noEmit`). No `tsconfig.json`: `strict`, `erasableSyntaxOnly`, `allowImportingTsExtensions`, `noEmit`.
+- [x] **Passo 2:** criar `exemplos/episodio-ficticio.json` com empresas inventadas, links em `https://example.com/...`, 2 destaques, 4 rápidas, 1 curiosidade e pelo menos 1.100 palavras faladas.
+- [x] **Passo 3: escrever os testes que falham**
 
 ```ts
 test("lê o episódio fictício", () => assert.equal(lerEpisodio(exemplo()).noticias.length, 7));
@@ -184,11 +184,11 @@ test("não conta marcas de voz como palavras", () => {
 test("config: exige https, uma voz por apresentador e endereço sem barra final", () => { /* assert.throws */ });
 ```
 
-- [ ] **Passo 4:** rodar `npm test`. Esperado: falha por módulo ausente.
-- [ ] **Passo 5:** implementar com `zod` e preencher `config/programa.json` com a lista de fontes da spec (só as que abriram na Tarefa 2), as vozes da Tarefa 1 e `"publico": false`.
-- [ ] **Passo 6:** rodar `npm test` e `npm run tipos`. Esperado: tudo passa.
-- [ ] **Passo 7:** criar `testes.yml`, que roda os dois comandos em push e pull request, com `permissions: contents: read` e sem segredos.
-- [ ] **Passo 8:** commit `feat: define o contrato do episódio e a configuração`.
+- [x] **Passo 4:** rodar `npm test`. Esperado: falha por módulo ausente.
+- [x] **Passo 5:** implementar com `zod` e preencher `config/programa.json` com a lista de fontes da spec (só as que abriram na Tarefa 2), as vozes da Tarefa 1 e `"publico": false`.
+- [x] **Passo 6:** rodar `npm test` e `npm run tipos`. Esperado: tudo passa.
+- [x] **Passo 7:** criar `testes.yml`, que roda os dois comandos em push e pull request, com `permissions: contents: read` e sem segredos.
+- [x] **Passo 8:** commit `feat: define o contrato do episódio e a configuração`.
 
 ---
 
@@ -219,7 +219,7 @@ export function verificarLink(url: string, buscar?: typeof fetch): Promise<Situa
 - A notícia precisa de ao menos uma fonte com data entre o dia anterior ao início da janela e o dia do fim. A folga de um dia cobre a diferença de fuso. Em `ferramentas`, a data pode ser de até 7 dias antes do fim da janela, porque o teste de 22/12/2026 mostrou que quase não há novidade delas em um dia.
 - Se alguma notícia for removida, `titulo` vira os títulos dos destaques restantes unidos por " e " (sem destaque, o da primeira notícia), e `resumo` vira os títulos restantes unidos por "; ".
 
-- [ ] **Passo 1: escrever os testes que falham**
+- [x] **Passo 1: escrever os testes que falham**
 
 ```ts
 test("episódio íntegro passa sem mudanças", async () => { /* publicavel true, removidas [] */ });
@@ -236,10 +236,10 @@ test("não publica com 2 notícias, 999 palavras ou 3301 palavras", async () => 
 test("verificarLink traduz 200, 404, 410, 403, 429, 500, ENOTFOUND e demora", async () => { /* fetch falso */ });
 ```
 
-- [ ] **Passo 2:** rodar `npm test`. Esperado: falha por módulo ausente.
-- [ ] **Passo 3:** implementar. Verificar no máximo 5 links ao mesmo tempo.
-- [ ] **Passo 4:** rodar `npm test`. Esperado: tudo passa.
-- [ ] **Passo 5:** commit `feat: valida fontes, datas e tamanho antes de publicar`.
+- [x] **Passo 2:** rodar `npm test`. Esperado: falha por módulo ausente.
+- [x] **Passo 3:** implementar. Verificar no máximo 5 links ao mesmo tempo.
+- [x] **Passo 4:** rodar `npm test`. Esperado: tudo passa.
+- [x] **Passo 5:** commit `feat: valida fontes, datas e tamanho antes de publicar`.
 
 ---
 
@@ -272,7 +272,7 @@ export function montarMp3(blocos: BlocoFalado[], pastaVinhetas: string, saida: s
 - Cada bloco começa pela sua vinheta. A `cama` toca baixa, sob as vozes, só na abertura e no encerramento. O som `encerramento` vem depois da última fala. Partir dos tempos e volumes de `prototipo/ouvir.mjs`, ajustados pelo que o Hivan achar ao ouvir.
 - Volume uniforme em -16 LUFS. MP3 mono, 64 kbps, 24 kHz.
 
-- [ ] **Passo 1: escrever os testes que falham**
+- [x] **Passo 1: escrever os testes que falham**
 
 ```ts
 test("partes respeita 300 palavras e não corta falas", () => { /* concatenação igual à entrada */ });
@@ -286,11 +286,11 @@ test("montarMp3 inclui vozes e vinhetas", async () => { /* 2 blocos; mais longo 
 test("montarMp3 não estoura o volume", async () => { /* pico abaixo de 0 dBFS */ });
 ```
 
-- [ ] **Passo 2:** rodar `npm test`. Esperado: falha por módulo ausente.
-- [ ] **Passo 3:** conferir na documentação atual de voz do Gemini o formato do pedido em JavaScript e implementar. A chave vem de `GEMINI_API_KEY`.
-- [ ] **Passo 4:** rodar `npm test`. Esperado: tudo passa sem acessar a rede.
+- [x] **Passo 2:** rodar `npm test`. Esperado: falha por módulo ausente.
+- [x] **Passo 3:** conferir na documentação atual de voz do Gemini o formato do pedido em JavaScript e implementar. A chave vem de `GEMINI_API_KEY`.
+- [x] **Passo 4:** rodar `npm test`. Esperado: tudo passa sem acessar a rede.
 - [ ] **Passo 5 [Hivan]:** autorizar a geração de um bloco real do episódio fictício e ouvir o resultado.
-- [ ] **Passo 6:** commit `feat: gera as vozes e monta o MP3`.
+- [x] **Passo 6:** commit `feat: gera as vozes e monta o MP3`.
 
 ---
 
@@ -316,7 +316,7 @@ export function gerarFeed(lista: Publicado[], config: Config): string;
 
 - [ ] **Passo 1:** montar uma maquete estática da página inicial e da página do episódio, com o episódio fictício. Referência visual: manual da Talaria em `../../Site/docs/identidade-visual/` e `../../Site/styles.css`, somente para leitura.
 - [ ] **Passo 2 [Hivan]:** aprovar a maquete no celular e no computador. Registrar em `docs/decisoes/2026-12-visual.md`.
-- [ ] **Passo 3: escrever os testes que falham**
+- [x] **Passo 3: escrever os testes que falham**
 
 ```ts
 test("título com HTML aparece como texto", () => {
@@ -332,10 +332,10 @@ test("feed: enclosure com URL completa, bytes e tipo audio/mpeg; do mais novo ao
 test("feed vazio é XML válido", () => {});
 ```
 
-- [ ] **Passo 4:** rodar `npm test`. Esperado: falha por módulo ausente.
-- [ ] **Passo 5:** implementar com funções de texto e uma única função de escape usada em todo valor externo. Incluir `lang="pt-BR"`, metadados de prévia e links externos com `rel="noopener"`.
+- [x] **Passo 4:** rodar `npm test`. Esperado: falha por módulo ausente.
+- [x] **Passo 5:** implementar com funções de texto e uma única função de escape usada em todo valor externo. Incluir `lang="pt-BR"`, metadados de prévia e links externos com `rel="noopener"`.
 - [ ] **Passo 6:** rodar `npm test`. Esperado: tudo passa. Conferir a página no celular e só com o teclado.
-- [ ] **Passo 7:** commit `feat: cria as páginas e o feed`.
+- [x] **Passo 7:** commit `feat: cria as páginas e o feed`.
 
 ---
 
@@ -373,7 +373,7 @@ Comandos: `node src/cli.ts validar <arquivo> [--sem-rede]`, `publicar <arquivo> 
 
 `--sem-rede` confere formato, datas e tamanho e trata todo link como `ok`. A rotina do Claude usa essa opção, porque a linha de comando do ambiente dela não alcança a maioria dos sites. A checagem real dos links acontece no GitHub.
 
-- [ ] **Passo 1: escrever os testes que falham**
+- [x] **Passo 1: escrever os testes que falham**
 
 ```ts
 test("primeiro episódio cria índice, página, áudio, página inicial e feed", async () => {});
@@ -385,11 +385,11 @@ test("retirar o único episódio deixa página inicial e feed vazios válidos", 
 test("retirar data inexistente informa e falha", async () => {});
 ```
 
-- [ ] **Passo 2:** rodar `npm test`. Esperado: falha por módulo ausente.
-- [ ] **Passo 3:** implementar. `ler` no S3 devolve `null` só para arquivo inexistente; qualquer outro erro é repassado.
-- [ ] **Passo 4:** rodar `npm test`. Esperado: tudo passa.
+- [x] **Passo 2:** rodar `npm test`. Esperado: falha por módulo ausente.
+- [x] **Passo 3:** implementar. `ler` no S3 devolve `null` só para arquivo inexistente; qualquer outro erro é repassado.
+- [x] **Passo 4:** rodar `npm test`. Esperado: tudo passa.
 - [ ] **Passo 5:** rodar `publicar` com `--pasta .previa`, abrir a prévia no navegador e ouvir. A voz real depende de autorização do Hivan.
-- [ ] **Passo 6:** commit `feat: publica e retira episódios`.
+- [x] **Passo 6:** commit `feat: publica e retira episódios`.
 
 ---
 
@@ -408,13 +408,13 @@ O modelo CloudFormation roda em `us-east-1` e cria:
 
 Parâmetros: `Dominio`, `RepositorioGitHub` e `ProvedorOidcExistente` (vazio cria um novo).
 
-- [ ] **Passo 1:** escrever o modelo e validar com `aws cloudformation validate-template --template-body file://infra/podcast.yaml`. Esperado: sem erro.
-- [ ] **Passo 2 [Hivan]:** revisar os recursos e o custo, confirmar a conta da AWS e autorizar a criação.
-- [ ] **Passo 3:** criar a pilha. Ela fica aguardando a validação do certificado.
-- [ ] **Passo 4 [Hivan]:** adicionar na HostGator o CNAME de validação do certificado e, depois, o CNAME `hermes-iris`. Não mexer em nenhum outro registro.
+- [x] **Passo 1:** escrever o modelo e validar com `aws cloudformation validate-template --template-body file://infra/podcast.yaml`. Esperado: sem erro.
+- [x] **Passo 2 [Hivan]:** revisar os recursos e o custo, confirmar a conta da AWS e autorizar a criação.
+- [x] **Passo 3:** criar a pilha. Ela fica aguardando a validação do certificado.
+- [x] **Passo 4 [Hivan]:** adicionar na HostGator o CNAME de validação do certificado e, depois, o CNAME `hermes-iris`. Não mexer em nenhum outro registro.
 - [ ] **Passo 5:** conferir as condições atuais do plano de US$ 0 do CloudFront e aderir se servir. Criar um alerta de gasto de US$ 5 por mês na AWS.
-- [ ] **Passo 6:** publicar o episódio fictício e verificar: página e áudio respondem 200 por HTTPS, o acesso direto ao bucket responde 403, e o site e o e-mail da Talaria continuam normais.
-- [ ] **Passo 7:** documentar em `docs/infra.md` como criar, conferir e remover. Commit `feat: descreve a infraestrutura da AWS`.
+- [x] **Passo 6:** publicar o episódio fictício e verificar: página e áudio respondem 200 por HTTPS, o acesso direto ao bucket responde 403, e o site e o e-mail da Talaria continuam normais.
+- [x] **Passo 7:** documentar em `docs/infra.md` como criar, conferir e remover. Commit `feat: descreve a infraestrutura da AWS`.
 
 ---
 
@@ -432,16 +432,16 @@ Parâmetros: `Dominio`, `RepositorioGitHub` e `ProvedorOidcExistente` (vazio cri
 | `retirar.yml` | manual, com `data` e `acao` (`retirar` ou `republicar`) | Retira do ar ou publica de novo, com `--forcar`, a versão que está na `main` |
 | `vigia.yml` | dias úteis, 8h30 UTC (5h30 em São Paulo) | Falha se não houver branch nem episódio publicado para o dia |
 
-- [ ] **Passo 1 [Hivan]:** criar o ambiente `producao`, restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `AWS_ROLE_ARN` e `BUCKET`.
+- [x] **Passo 1 [Hivan]:** criar o ambiente `producao`, restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `AWS_ROLE_ARN` e `BUCKET`.
 - [ ] **Passo 2 [Hivan]:** comprar o mínimo de créditos do Gemini, deixar a recarga automática desligada e definir o limite mensal de US$ 15 no projeto.
-- [ ] **Passo 3:** escrever os quatro arquivos com permissões mínimas, `concurrency: publicacao` sem cancelamento, limite de 30 minutos, ações de terceiros fixadas por commit e instalação do `ffmpeg`.
+- [x] **Passo 3:** escrever os quatro arquivos com permissões mínimas, `concurrency: publicacao` sem cancelamento, limite de 30 minutos, ações de terceiros fixadas por commit e instalação do `ffmpeg`.
 - [ ] **Passo 4: provar cada caminho com o episódio fictício**
   - branch correta: o episódio aparece no ar e na `main`;
   - branch que altera `src/`: `receber` falha e `publicar` não roda;
   - segunda execução: nenhuma chamada ao Gemini;
   - `retirar` pelo celular: o episódio sai do ar em até 2 minutos;
   - `vigia` sem episódio: falha, e o e-mail de aviso chega ao Hivan.
-- [ ] **Passo 5:** commit `feat: automatiza publicação, retirada e aviso de falha`.
+- [x] **Passo 5:** commit `feat: automatiza publicação, retirada e aviso de falha`.
 
 ---
 
@@ -463,11 +463,11 @@ Parâmetros: `Dominio`, `RepositorioGitHub` e `ProvedorOidcExistente` (vazio cri
 8. **Entrega:** rodar `npm ci` e `node src/cli.ts validar <arquivo> --sem-rede`, corrigir o que for apontado e gravar só `episodios/<data>/episodio.json` na branch `episodio/<data>`. Se a branch ou o episódio do dia já existir, parar.
 9. **Se não der:** com menos de 3 notícias boas, não gravar nada e explicar o motivo.
 
-- [ ] **Passo 1:** escrever `rotina/diaria.md`.
+- [x] **Passo 1:** escrever `rotina/diaria.md`.
 - [ ] **Passo 2:** executar a rotina uma vez, em um chat, sem publicar. Conferir com o Hivan a escolha das notícias, o tom e as fontes. Ajustar o texto até ele aprovar.
-- [ ] **Passo 3 [Hivan]:** criar a tarefa agendada de dias úteis, às 4h17 no horário de São Paulo, com o texto: "No repositório hermes-iris, siga exatamente o arquivo rotina/diaria.md da branch main para o episódio de hoje." Ajustar o horário pela duração medida na Tarefa 2, com 30 minutos de folga.
+- [x] **Passo 3 [Hivan]:** criar a tarefa agendada de dias úteis, às 4h17 no horário de São Paulo, com o texto: "No repositório hermes-iris, siga exatamente o arquivo rotina/diaria.md da branch main para o episódio de hoje." Ajustar o horário pela duração medida na Tarefa 2, com 30 minutos de folga.
 - [ ] **Passo 4:** acompanhar a primeira execução completa. Esperado: episódio no ar até as 6h.
-- [ ] **Passo 5:** commit `feat: define a rotina diária`.
+- [x] **Passo 5:** commit `feat: define a rotina diária`.
 
 ---
 
