@@ -18,7 +18,7 @@ Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o p
 - **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`. O `vigia` avisa às 5h59 se a branch do dia não chegou, e às 6h30 se o episódio não foi publicado.
 - **Claude:** o GitHub está ligado à organização Team "Talaria Systems" do claude.ai. O Claude Code deste computador agora entra por ela.
 - **Tarefa 2 concluída:** a tarefa agendada clona o repositório, dá push e, no ambiente `hermes-iris` (rede total), abre as matérias e os feeds. O resultado está em `docs/decisoes/2026-12-tarefa-agendada.md`.
-- **Rotina diária criada:** "Hermes & Íris — episódio do dia", em dias úteis às 4h17 de São Paulo, a passar para 5h30 (ver as decisões abaixo). Roda com Opus 5.6, sem conectores, no ambiente `hermes-iris`, e segue `rotina/diaria.md`. A primeira execução é em 23/12/2026.
+- **Rotina diária criada:** "Hermes & Íris — episódio do dia", em dias úteis às 5h30 de São Paulo desde 22/12/2026 (antes, 4h17; ver as decisões abaixo). Roda com Opus 5.6, sem conectores, no ambiente `hermes-iris`, e segue `rotina/diaria.md`. A primeira execução é em 23/12/2026.
 - A tarefa "Roteiro diário Hermes & Íris", do app do Claude (4h15, só roteiro), foi desativada a pedido do Hivan.
 
 ## Próximo passo
