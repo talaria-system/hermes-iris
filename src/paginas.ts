@@ -44,7 +44,11 @@ function documento(config: Config, p: Pagina): string {
   const url = config.enderecoBase + p.caminho;
   const previa = `${config.enderecoBase}/previa.png`;
   const inicial = p.caminho === "/";
-  const marca = config.autor === "Talaria Systems"
+  const talaria = config.autor === "Talaria Systems";
+  const icone = talaria
+    ? '<link rel="icon" href="/favicon.ico" sizes="any">'
+    : '<link rel="icon" href="/icone.png" type="image/png">';
+  const marca = talaria
     ? `<a class="marca" href="${esc(config.site)}" aria-label="Talaria Systems, página inicial"><img src="/talaria-assinatura-fundo-escuro.svg" alt="" width="618" height="157" class="assinatura"></a>`
     : `<a class="marca" href="/"><img src="/icone.png" alt="" width="40" height="40"><span>${esc(config.nome)}</span></a>`;
   return `<!doctype html>
@@ -56,7 +60,7 @@ function documento(config: Config, p: Pagina): string {
 <meta name="description" content="${esc(p.descricao)}">
 ${config.publico ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="canonical" href="${esc(url)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(config.nome)}" href="/feed.xml">
-<link rel="icon" href="/icone.png" type="image/png">
+${icone}
 <meta name="theme-color" content="#151022">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(config.nome)}">

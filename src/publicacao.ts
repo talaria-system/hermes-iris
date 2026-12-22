@@ -38,6 +38,7 @@ const ESTATICOS = [
   ["talaria-assinatura-fundo-escuro.svg", "image/svg+xml"],
   ["talaria-trajetorias.webp", "image/webp"],
   ["estilo.css", "text/css; charset=utf-8"],
+  ["favicon.ico", "image/vnd.microsoft.icon"],
   ["icone.png", "image/png"],
   ["capa.png", "image/png"],
   ["previa.png", "image/png"],

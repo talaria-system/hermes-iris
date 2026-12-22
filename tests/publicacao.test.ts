@@ -72,6 +72,7 @@ test("tipos e cache de cada arquivo", async () => {
   assert.equal(de("fontes/michroma.woff2").tipo, "font/woff2");
   assert.equal(de("talaria-assinatura-fundo-escuro.svg").tipo, "image/svg+xml");
   assert.equal(de("talaria-trajetorias.webp").tipo, "image/webp");
+  assert.equal(de("favicon.ico").tipo, "image/vnd.microsoft.icon");
   assert.equal(de("capa.png").tipo, "image/png");
   assert.equal(de("capa.png").cache, "public, max-age=60");
 });
@@ -82,7 +83,7 @@ test("o áudio é enviado antes da página e o feed por último", async () => {
   const data = publicado.data;
   assert.deepEqual(m.log, [
     "fontes/dm-sans.woff2", "fontes/michroma.woff2", "talaria-assinatura-fundo-escuro.svg", "talaria-trajetorias.webp",
-    "estilo.css", "icone.png", "capa.png", "previa.png", publicado.audio, `${data}/index.html`, "indice.json", "index.html", "feed.xml",
+    "estilo.css", "favicon.ico", "icone.png", "capa.png", "previa.png", publicado.audio, `${data}/index.html`, "indice.json", "index.html", "feed.xml",
   ].map((c) => `enviar ${c}`));
 });
 

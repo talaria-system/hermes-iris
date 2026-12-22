@@ -111,9 +111,11 @@ test("página inicial com um só episódio não mostra a lista de anteriores", (
   assert.ok(html.includes('<article class="destaque"') && !html.includes("<ol") && !html.includes("Episódios anteriores"));
 });
 
-test("assinatura da Talaria leva ao site da marca e o ícone continua no favicon", () => {
+test("inicial e episódio usam o favicon da Talaria e a assinatura leva ao site da marca", () => {
   const html = paginaInicial([pub()], config);
-  assert.ok(html.includes('<link rel="icon" href="/icone.png" type="image/png">'));
+  for (const tela of [html, pagina(), paginaInicial([], config)]) {
+    assert.ok(tela.includes('<link rel="icon" href="/favicon.ico" sizes="any">'));
+  }
   assert.match(html, /<a class="marca" href="https:\/\/talariasystems\.com\.br" aria-label="Talaria Systems, página inicial"><img src="\/talaria-assinatura-fundo-escuro\.svg" alt=""/);
   assert.ok(!html.includes('src="/capa.png"') && !html.includes('href="/capa.png"'));
 });
