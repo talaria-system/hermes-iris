@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.previa/
+.superpowers/
+saida/
+*.wav
+*.mp3
+# Música e vinhetas ficam fora do Git até resolver os direitos (docs/estado.md).
+# Na automação, as vinhetas vêm do bucket.
+prototipo/musica/

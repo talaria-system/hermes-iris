@@ -1,0 +1,12 @@
+{
+  "origem": "../musica/Primary_Evidence.mp3",
+  "compasso": 2.1818181818181817,
+  "sobraAbertura": 0.9,
+  "cama": 0.2,
+  "camaFinal": 0.36,
+  "sobrepoe": {
+    "destaque": 0.2,
+    "rapida": 0.15,
+    "curiosidade": 0.3
+  }
+}
