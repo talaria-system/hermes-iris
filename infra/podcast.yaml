@@ -14,7 +14,7 @@ Parameters:
     ConstraintDescription: nome de domínio em minúsculas, sem https:// e sem barra.
   RepositorioGitHub:
     Type: String
-    Default: hivan-moreira-talaria/hermes-iris
+    Default: talaria-system/hermes-iris
     Description: Repositório no formato dono/nome. Só o ambiente producao dele assume a função IAM.
     AllowedPattern: "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
     ConstraintDescription: use dono/nome, como no endereço do GitHub.
@@ -26,6 +26,15 @@ Parameters:
       Confira com: aws iam list-open-id-connect-providers
     AllowedPattern: "^(arn:aws:iam::[0-9]{12}:oidc-provider/token\\.actions\\.githubusercontent\\.com)?$"
     ConstraintDescription: vazio ou o ARN do provedor token.actions.githubusercontent.com.
+  SujeitoOidc:
+    Type: String
+    Default: ""
+    Description: >-
+      Opcional. Prefixo do sujeito imutável do GitHub, para repositórios que o usam. Vazio usa
+      repo:<RepositorioGitHub>. Obtenha com: gh api repos/<dono>/<nome>/actions/oidc/customization/sub
+      (use o sub_claim_prefix quando use_immutable_subject for true).
+    AllowedPattern: "^(repo:[A-Za-z0-9-]+@[0-9]+/[A-Za-z0-9._-]+@[0-9]+)?$"
+    ConstraintDescription: vazio ou repo:dono@numero/nome@numero, o sub_claim_prefix.
 
 Rules:
   SoEmUsEast1:
@@ -35,6 +44,7 @@ Rules:
 
 Conditions:
   CriarProvedorOidc: !Equals [!Ref ProvedorOidcExistente, ""]
+  SujeitoOidcImutavel: !Not [!Equals [!Ref SujeitoOidc, ""]]
 
 Resources:
   # Arquivos do podcast. Ninguém lê direto: só o CloudFront, pela política abaixo.
@@ -226,7 +236,10 @@ Resources:
             Condition:
               StringEquals:
                 "token.actions.githubusercontent.com:aud": sts.amazonaws.com
-                "token.actions.githubusercontent.com:sub": !Sub "repo:${RepositorioGitHub}:environment:producao"
+                "token.actions.githubusercontent.com:sub": !If
+                  - SujeitoOidcImutavel
+                  - !Sub "${SujeitoOidc}:environment:producao"
+                  - !Sub "repo:${RepositorioGitHub}:environment:producao"
       Policies:
         - PolicyName: bucket-do-podcast
           PolicyDocument:

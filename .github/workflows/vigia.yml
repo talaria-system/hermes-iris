@@ -1,11 +1,23 @@
 name: vigia
 
-# Dias úteis, 8h30 UTC (5h30 em São Paulo). Falha, e o GitHub avisa por e-mail, se a rotina
-# do Claude não gravou a branch do dia e o episódio do dia também não está na main.
+# Dias úteis, duas execuções. O GitHub avisa por e-mail quando elas falham.
+# - 8h30 UTC (5h30 em São Paulo): falha se a rotina do Claude não gravou a branch do dia
+#   e o episódio do dia também não está na main.
+# - 9h30 UTC (6h30 em São Paulo): falha se o episódio do dia não está na main. Isso prova que
+#   o publicar terminou, e cobre a falha dele, cujo aviso vai para quem fez o push (o app do Claude).
 on:
   schedule:
     - cron: "30 8 * * 1-5"
+    - cron: "30 9 * * 1-5"
   workflow_dispatch:
+    inputs:
+      verificacao:
+        description: "existe: a branch ou o episódio do dia. publicado: o episódio do dia na main."
+        type: choice
+        options:
+          - existe
+          - publicado
+        default: publicado
 
 permissions:
   contents: read
@@ -34,14 +46,37 @@ jobs:
       - name: Confere o episódio de hoje
         env:
           TZ: America/Sao_Paulo
+          AGENDA: ${{ github.event.schedule }}
+          ESCOLHA: ${{ inputs.verificacao }}
         run: |
           set -euo pipefail
-          data=$(date +%F)
-          if git rev-parse --verify --quiet "refs/remotes/origin/episodio/$data" > /dev/null; then
-            echo "A branch episodio/$data chegou."
-          elif [ -f "episodios/$data/episodio.json" ]; then
-            echo "O episódio de $data está publicado."
+          # Agenda das 9h30 UTC e escolha "publicado" exigem o episódio na main.
+          # Agenda das 8h30 UTC e escolha "existe" aceitam também a branch do dia.
+          if [[ -n "$AGENDA" ]]; then
+            if [[ "$AGENDA" == "30 9 * * 1-5" ]]; then
+              regra=publicado
+            elif [[ "$AGENDA" == "30 8 * * 1-5" ]]; then
+              regra=existe
+            else
+              echo "::error::Agenda desconhecida."
+              exit 1
+            fi
           else
+            regra="$ESCOLHA"
+          fi
+          if [[ ! "$regra" =~ ^(existe|publicado)$ ]]; then
+            echo "::error::A verificação precisa ser existe ou publicado."
+            exit 1
+          fi
+          data=$(date +%F)
+          if [ -f "episodios/$data/episodio.json" ]; then
+            echo "O episódio de $data está publicado."
+          elif [ "$regra" = "existe" ] && git rev-parse --verify --quiet "refs/remotes/origin/episodio/$data" > /dev/null; then
+            echo "A branch episodio/$data chegou."
+          elif [ "$regra" = "existe" ]; then
             echo "::error::Não há episódio de $data: a rotina do Claude não gravou a branch episodio/$data e a main não tem episodios/$data/episodio.json."
+            exit 1
+          else
+            echo "::error::O episódio de $data não está na main: o publicar não terminou ou nem começou."
             exit 1
           fi

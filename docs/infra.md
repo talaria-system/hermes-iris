@@ -17,9 +17,9 @@ Os comandos estão em sintaxe de terminal Unix. Funcionam no AWS CloudShell (já
 | Distribuição do CloudFront | HTTPS obrigatório (HTTP redireciona), HTTP/2 e 3, `PriceClass_100`, `index.html` na raiz, cache pela política gerenciada CachingOptimized (vale o `Cache-Control` de cada arquivo) e cabeçalhos de segurança pela política gerenciada SecurityHeadersPolicy. |
 | Certificado do ACM | HTTPS do endereço, validado por DNS. |
 | Provedor OIDC do GitHub | Só se `ProvedorOidcExistente` ficar vazio. Uma conta tem no máximo um, e ele fica na conta mesmo que a pilha seja removida. |
-| Função IAM do GitHub | Credencial temporária, sem chave guardada. Só `repo:<RepositorioGitHub>:environment:producao` assume, com `aud` `sts.amazonaws.com`. Pode ler, gravar, listar e remover objetos deste bucket, e nada mais. |
+| Função IAM do GitHub | Credencial temporária, sem chave guardada. Só `repo:<RepositorioGitHub>:environment:producao` assume (ou `<SujeitoOidc>:environment:producao`, se o parâmetro for preenchido), com `aud` `sts.amazonaws.com`. Pode ler, gravar, listar e remover objetos deste bucket, e nada mais. |
 
-**Parâmetros:** `Dominio` (padrão `hermes-iris.talariasystems.com.br`), `RepositorioGitHub` (padrão `hivan-moreira-talaria/hermes-iris`) e `ProvedorOidcExistente` (vazio cria um novo).
+**Parâmetros:** `Dominio` (padrão `hermes-iris.talariasystems.com.br`), `RepositorioGitHub` (padrão `talaria-system/hermes-iris`) `ProvedorOidcExistente` (vazio cria um novo) e `SujeitoOidc` (opcional, vazio por padrão; veja abaixo).
 
 **Saídas:** `NomeDoBucket`, `IdDaDistribuicao`, `DominioDaDistribuicao`, `ArnDaFuncaoDoGitHub` e `ArnDoCertificado`.
 
@@ -84,7 +84,7 @@ aws cloudformation create-stack \
   --tags Key=projeto,Value=hermes-iris \
   --parameters \
     ParameterKey=Dominio,ParameterValue=hermes-iris.talariasystems.com.br \
-    ParameterKey=RepositorioGitHub,ParameterValue=hivan-moreira-talaria/hermes-iris
+    ParameterKey=RepositorioGitHub,ParameterValue=talaria-system/hermes-iris
 ```
 
 Se a conta já tiver o provedor OIDC, acrescente ao fim:
@@ -92,6 +92,20 @@ Se a conta já tiver o provedor OIDC, acrescente ao fim:
 ```sh
     ParameterKey=ProvedorOidcExistente,ParameterValue=arn:aws:iam::<conta>:oidc-provider/token.actions.githubusercontent.com
 ```
+
+**Sujeito do OIDC.** Repositórios que usam o sujeito imutável do GitHub emitem tokens com `sub` igual a `<sub_claim_prefix>:environment:producao`, e a condição padrão (`repo:<RepositorioGitHub>:environment:producao`) os recusaria. Confira o seu:
+
+```sh
+gh api repos/talaria-system/hermes-iris/actions/oidc/customization/sub
+```
+
+Se `use_immutable_subject` for `true`, copie o `sub_claim_prefix` (algo como `repo:talaria-system@345479514/hermes-iris@1506734184`) e acrescente ao comando acima:
+
+```sh
+    ParameterKey=SujeitoOidc,ParameterValue=<sub_claim_prefix>
+```
+
+Preenchido, a função IAM aceita só `<SujeitoOidc>:environment:producao`, e nunca as duas formas ao mesmo tempo. Vazio, vale a forma com `repo:<RepositorioGitHub>`.
 
 A pilha cria o bucket, a função IAM e o certificado e fica parada em `CREATE_IN_PROGRESS` até o certificado ser validado. A distribuição só é criada depois disso.
 
@@ -239,7 +253,7 @@ Abra também a página no celular e no computador e ouça o começo do áudio.
 | `receber.yml` | push em `episodio/**` | Sem segredos. Falha se a branch não se chamar `episodio/AAAA-MM-DD`, se mudar algo além de `episodios/<data>/episodio.json`, se o campo `data` não bater com a branch ou se o formato não passar em `validar --sem-rede`. |
 | `publicar.yml` | `receber` concluído com sucesso, por push deste repositório | Com o código da `main`, pega só o `episodio.json` do commit conferido, valida com a checagem real dos links, baixa as vinhetas, publica, grava `episodio.json` e `validacao.json` na `main` e apaga a branch. |
 | `retirar.yml` | manual, com `data` e `acao` | `retirar` tira do ar. `republicar` publica de novo, com `--forcar`, a versão que está na `main`. |
-| `vigia.yml` | dias úteis, 8h30 UTC (5h30 em São Paulo) | Falha se não houver a branch do dia nem o episódio do dia na `main`. A data é a de São Paulo. |
+| `vigia.yml` | dias úteis, 8h30 UTC (5h30 em São Paulo) e 9h30 UTC (6h30) | Às 8h30, falha se não houver a branch do dia nem o episódio do dia na `main`. Às 9h30, falha se `episodios/<data>/episodio.json` não estiver na `main`, o que prova que o `publicar` terminou. Na execução manual, a entrada `verificacao` escolhe a regra: `existe` (a das 8h30) ou `publicado` (a das 9h30, o padrão). A data é a de São Paulo. |
 | `testes.yml` | push e pull request | `npm test` e `npm run tipos`. |
 
 **Por que dois passos para publicar:** a rotina do Claude lê páginas de terceiros, então o que ela grava não merece confiança. O `receber` roda na branch, sem segredos. O `publicar` dispara por `workflow_run`, que sempre usa o arquivo da `main`, e faz checkout da `main`. Da branch, ele só lê o episódio, como dado.
@@ -276,7 +290,7 @@ Em **Settings > Actions > General > Workflow permissions**, deixe `Read reposito
 Pela linha de comando, com o `gh` autenticado, o mesmo fica assim:
 
 ```sh
-REPO=hivan-moreira-talaria/hermes-iris
+REPO=talaria-system/hermes-iris
 echo '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' \
   | gh api -X PUT "repos/$REPO/environments/producao" --input -
 gh api -X POST "repos/$REPO/environments/producao/deployment-branch-policies" -f name=main -f type=branch
@@ -303,8 +317,8 @@ Os avisos são as notificações de falha do próprio GitHub. Em [github.com/set
 
 Quem recebe cada aviso:
 
-- `vigia`, que roda por agenda: quem alterou por último a linha `cron` do `vigia.yml`. Faça o push desse arquivo com a sua conta. Se o workflow for desativado e reativado, quem reativou passa a receber.
-- `receber` e `publicar`: quem fez o push da branch do episódio. Se a tarefa do Claude gravar com outra identidade, a falha do `publicar` pode não chegar ao seu e-mail. O roteiro abaixo confere isso.
+- `vigia`, que roda por agenda, nas duas execuções: quem alterou por último a linha `cron` do `vigia.yml`. Faça o push desse arquivo com a sua conta. Se o workflow for desativado e reativado, quem reativou passa a receber.
+- `receber` e `publicar`: quem fez o push da branch do episódio. A tarefa do Claude grava como app, então esses dois avisos não chegam ao seu e-mail. Quem cobre a falha do `publicar` é a execução das 9h30 do `vigia`, que exige o episódio na `main` e avisa você. O roteiro abaixo confere isso.
 
 O GitHub desativa workflows agendados de repositórios públicos depois de 60 dias sem atividade. Se o programa parar por esse tempo, reative o `vigia` em **Actions**.
 
@@ -361,9 +375,9 @@ Esperado: `receber` falha em **Confere que a branch só traz o episódio** e lis
 
 **F. Republicar.** O mesmo, com a ação `republicar`. Esperado: o episódio volta ao ar.
 
-**G. Vigia sem episódio.** Num dia sem branch nem episódio, em **Actions > vigia > Run workflow**. Esperado: falha com "Não há episódio de AAAA-MM-DD" e o e-mail chega. No dia útil seguinte, confira que a execução das 5h30 aconteceu.
+**G. Vigia sem episódio.** Num dia sem branch nem episódio, em **Actions > vigia > Run workflow**. Com `verificacao` = `existe`, esperado: falha com "Não há episódio de AAAA-MM-DD" e o e-mail chega. Com `publicado`, falha com "O episódio de AAAA-MM-DD não está na main". No dia útil seguinte, confira que as execuções das 5h30 e das 6h30 aconteceram.
 
-**H. Falha de publicação chega a quem precisa.** Na primeira execução real da rotina do Claude, abra a execução do `receber` em **Actions** e veja quem a disparou. Se for a conta do Hivan, as falhas do `receber` e do `publicar` chegam a ele por e-mail. Se for outra identidade (um app ou um bot), esses avisos não chegam, e o `vigia` não percebe, porque a branch existe. Nesse caso, acrescente outro aviso, por exemplo uma segunda execução do `vigia`, mais tarde, que exija o episódio na `main`.
+**H. Falha de publicação chega a quem precisa.** Na primeira execução real da rotina do Claude, abra a execução do `receber` em **Actions** e veja quem a disparou. Se for um app (o esperado), os avisos do `receber` e do `publicar` vão para o app e não chegam ao Hivan. Quem avisa o Hivan é o `vigia`: a execução das 5h30 passa com a branch, mas a das 6h30 exige o episódio na `main`. Para provar, rode o passo A (o `publicar` falha) e em **Actions > vigia > Run workflow** escolha `verificacao` = `publicado` na data da branch: falha com "O episódio de AAAA-MM-DD não está na main" e o e-mail chega ao Hivan. Com `existe`, a mesma execução passa, porque a branch está lá.
 
 **I. Limpeza.** Retire `2026-01-15` de novo (passo E) e apague o episódio de teste da `main`:
 
@@ -372,6 +386,27 @@ git switch main && git pull
 git rm -r episodios/2026-01-15 && git commit -m "chore: remove o episódio de teste" && git push
 rm ../commit-do-teste.txt
 ```
+
+## Atualizar a pilha
+
+Para mudar um parâmetro ou aplicar uma versão nova do modelo, use `update-stack`. Todo parâmetro que não muda leva `UsePreviousValue=true`. **Omitir um parâmetro o devolve ao valor padrão do modelo**, e isso pode trocar o repositório, o domínio ou o sujeito do OIDC sem aviso.
+
+```sh
+AWS_CLI_FILE_ENCODING=UTF-8 aws cloudformation update-stack \
+  --region us-east-1 \
+  --stack-name hermes-iris \
+  --template-body file://infra/podcast.yaml \
+  --capabilities CAPABILITY_IAM \
+  --parameters \
+    ParameterKey=Dominio,UsePreviousValue=true \
+    ParameterKey=RepositorioGitHub,UsePreviousValue=true \
+    ParameterKey=ProvedorOidcExistente,UsePreviousValue=true \
+    ParameterKey=SujeitoOidc,ParameterValue=<sub_claim_prefix>
+```
+
+No Windows, mantenha `AWS_CLI_FILE_ENCODING=UTF-8` (no PowerShell: `$env:AWS_CLI_FILE_ENCODING="UTF-8"`), senão o `aws` lê o modelo, que tem acentos, na codificação errada. Se o modelo não mudou e nenhum parâmetro mudou, o `update-stack` responde que não há atualizações.
+
+O `Retain` do provedor OIDC só vale depois de atualizar uma pilha criada com a primeira versão do modelo: até lá, remover essa pilha apaga o provedor da conta. Se a sua pilha é dessa primeira versão, atualize antes de qualquer remoção.
 
 ## Remover
 

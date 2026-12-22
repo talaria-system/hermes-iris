@@ -12,11 +12,6 @@ on:
 
 permissions: {}
 
-# Uma publicação ou retirada por vez, sem cancelar a que está rodando.
-concurrency:
-  group: publicacao
-  cancel-in-progress: false
-
 defaults:
   run:
     shell: bash
@@ -33,6 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: producao
+    # Uma publicação ou retirada por vez, sem cancelar a que está rodando. Fica no job, e não no
+    # workflow: assim, só entra no grupo quem passou do if, e uma execução do receber que
+    # falhou ou foi cancelada não cancela uma publicação pendente.
+    concurrency:
+      group: publicacao
+      cancel-in-progress: false
     permissions:
       contents: write # grava o episódio na main e apaga a branch
       id-token: write # credencial temporária da AWS, por OIDC
