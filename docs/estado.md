@@ -1,40 +1,43 @@
 # Onde o projeto está
 
-Atualizado em 22/12/2026, na passagem do chat para o VS Code. Complementa a spec e o plano. Onde houver diferença, vale o que está aqui, até os dois serem atualizados.
+Atualizado em 22/12/2026, durante a construção da V1. Complementa a spec e o plano. Onde houver diferença, vale o que está aqui, até os dois serem atualizados.
 
 ## Situação
 
-- Design aprovado. Do plano, só a **Tarefa 1 (voz)** está em andamento.
-- `prototipo/` é descartável e serve para ouvir o episódio. Já tem roteiro real, vinhetas e a chave do Gemini, que o Hivan colocou no `.env` da raiz do projeto.
-- **A voz real funciona.** Em 22/12/2026, o Hivan gerou a abertura e o destaque 1 com Charon e Sulafat. Ele aprovou as vozes. Pediu menos espera entre palavras e falas, um pouco mais de velocidade e o mesmo ritmo do começo ao fim (a Íris acelerava na segunda parte). O montador corrige isso, e ele escolheu a versão suave, que é o padrão, para os dois apresentadores.
-- **A skill `hermes-iris-roteiro`** (em `skill/hermes-iris-roteiro/`; para o Claude Code carregá-la sozinho, o Hivan precisa copiá-la para `.claude/skills/`) pesquisa, escreve o roteiro com as marcas de som e monta o áudio. `prototipo/ouvir.mjs` é uma cópia do montador dela.
-- **Episódio inteiro ouvido em 22/12/2026.** O Hivan achou massante e robótico o destaque da lei de IA, e se perdeu no assunto. O bloco foi reescrito em torno de um exemplo (um programa que recusa um currículo) e a skill ganhou as seções "Um fio por bloco" e "Conversa, não leitura dividida". Falta ele ouvir a nova versão.
-- Git ainda não iniciado. Nenhum código da V1 escrito.
+- **Repositório público:** `talaria-system/hermes-iris`, transferido da conta pessoal do Hivan em 22/12/2026. Licença Apache 2.0.
+- **Na `main`, com testes passando:** contrato e configuração (Tarefa 3), validação (4), voz e MP3 (5), páginas e feed (6), publicar e retirar (7) e rotina diária (10). O episódio de 22/12/2026 já está em `episodios/2026-12-22/episodio.json`, convertido do piloto.
+- **Em revisão:** modelo da AWS (`infra/podcast.yaml`), `docs/infra.md` e os workflows `receber`, `publicar`, `retirar` e `vigia` (Tarefas 8 e 9).
+- **AWS (conta 583928386677, us-east-1):** a pilha `hermes-iris` está criada. Bucket privado, CloudFront com certificado emitido, função para o GitHub por OIDC, confiando só em `repo:talaria-system/hermes-iris:environment:producao`. As vinhetas estão em `recursos/vinhetas/` no bucket, fora do Git, e o CloudFront responde 404 nesse caminho.
+- **DNS na HostGator:** o CNAME de validação do certificado e o CNAME `hermes-iris` → `d2dlahvvis3czp.cloudfront.net` estão criados. `https://hermes-iris.talariasystems.com.br` responde 403 enquanto o bucket estiver vazio.
+- **GitHub:** ambiente `producao` restrito à `main`, com o segredo `GEMINI_API_KEY` e as variáveis `BUCKET` e `AWS_ROLE_ARN`.
+- **Ensaio local (22/12/2026):** o episódio de 22/12 foi montado com as vozes já geradas. Saíram 708 s, 8,5 MB, −16,4 LUFS, MP3 mono a 96 kbps.
 
 ## Próximo passo
 
-Gerar de novo com o destaque 2 reescrito: dentro de `prototipo`, `node ouvir.mjs --tudo`. O áudio sai em `prototipo/saida/`. Só o bloco novo é cobrado.
+1. Concluir a revisão das Tarefas 8 e 9, levar os workflows para a `main` e publicar o episódio de 22/12 pela automação: enviar a branch `episodio/2026-12-22` só com o arquivo do episódio.
+2. **Tarefa 2, bloqueada:** criar a tarefa agendada de prova e a rotina diária. O agendador do Claude recusa com `github_token_missing`: falta ligar o GitHub ao Claude Code na web (Claude GitHub App no repositório e autorização em claude.ai/code). O conector do GitHub que aparece em Plugins não conta.
 
-- Erro 400: comparar o pedido feito em `pedirVoz` com a [documentação de voz](https://ai.google.dev/gemini-api/docs/speech-generation).
-- Erro 429: limite do nível gratuito. O programa espera e tenta de novo; o que já saiu fica guardado.
-- Erro 401 ou 403: chave. Nunca mostrar o conteúdo do `.env`.
+## Decisões tomadas em 22/12/2026
 
-O Hivan ainda vai avaliar, ouvindo: o destaque 2 reescrito, os outros blocos, o volume da trilha e se o ritmo se mantém no episódio inteiro. Se variar, testar um estilo curto e fixo por apresentador no roteiro: a documentação do Gemini recomenda isso, e hoje a abertura muda de estilo em quase toda fala. Exige gerar as vozes de novo.
+- **Agentes em paralelo:** o Hivan pediu para dividir as tarefas entre agentes. Cada tarefa passa por um implementador, uma revisão e, se preciso, uma rodada de correção antes de entrar na `main`.
+- **Episódio fictício:** fica só como dado de teste. As provas reais usam o episódio de 22/12.
+- **Vinhetas atuais:** o Hivan decidiu publicar com elas e assumir o risco dos direitos por enquanto. Ficam só no bucket.
+- **Tarefas agendadas:** sem conectores. A rotina diária usa o Opus; a prova, o Sonnet.
+- **Voz pela REST do Gemini** (`/v1beta/interactions`), sem o pacote `@google/genai`. Erros 400 a 404 param na hora; 429 espera e tenta de novo.
+- **Tamanho:** o máximo é de 3.700 palavras faladas.
 
-## Decidido no chat e ainda fora do plano
+## Decidido antes e ainda fora do plano
 
-- **Vinhetas:** saem de `prototipo/musica/Primary_Evidence.mp3`, 110 BPM, gerada no app do Gemini e aprovada pelo Hivan. `prototipo/vinhetas/gerar.py` faz os cortes, e `mixagem.json` guarda os encaixes. Reprovadas antes: lira ("asiático"), sintetizador ("toque de celular antigo") e bossa ("lounge de prédio"). A pasta `vinhetas-brasileira` pode ser apagada.
-- **Mixagem:** a trilha da abertura continua a música no mesmo compasso, baixa sob as vozes. No encerramento, a trilha `cama-final` sobe depois da última fala e entra no final no início de um compasso. A Tarefa 5 deve preservar isso.
-- **Marcas de som no roteiro:** `[vinheta: nome]` e `[trilha: nome]`, em linhas próprias, dizem o que toca e onde. O contrato do episódio (Tarefa 3) deve guardar essa ordem dentro de cada bloco, em vez de deduzir o som pelo tipo do bloco.
-- **Ritmo da fala:** o Gemini entrega cerca de 169 palavras por minuto, com pausas longas e velocidade diferente em cada parte. O montador encurta as pausas e leva todas as partes a 7,25 sílabas por segundo (`ajustarRitmo`), o que dá cerca de 186 palavras por minuto. O plano supõe 150. Um episódio de 15 a 19 minutos pede de 2.800 a 3.500 palavras, mas não vale esticar bloco para chegar lá. A Tarefa 5 deve incluir esse ajuste e o novo cálculo de duração; o custo da voz continua calculado pelo ritmo do Gemini.
+- **Vinhetas:** saem de `prototipo/musica/Primary_Evidence.mp3`, 110 BPM, gerada no app do Gemini e aprovada pelo Hivan. `prototipo/vinhetas/gerar.py` faz os cortes, e `mixagem.json` guarda os encaixes.
+- **Mixagem:** a trilha da abertura continua a música no mesmo compasso, baixa sob as vozes. No encerramento, a trilha `cama-final` sobe depois da última fala e entra no final no início de um compasso.
+- **Ritmo da fala:** o montador encurta as pausas e leva todas as partes a 7,25 sílabas por segundo, cerca de 186 palavras por minuto. O custo da voz continua calculado pelo ritmo do Gemini.
 - **MP3 a 96 kbps:** a 64 kbps, a conversão levava os picos ao limite de volume.
-- **Passagem entre notícias:** o Hivan achou os destaques 1 e 2 grudados. A vinheta agora toca quase inteira antes da voz, com pausa maior antes dela (3,7 s entre um destaque e outro). A primeira fala de cada bloco anuncia o novo assunto, sem citar o anterior, e quem abre não é quem fechou o bloco anterior; `--conferir` avisa. No piloto, as rápidas 2 e 5 e a curiosidade ainda abrem com a mesma voz que fechou o bloco anterior.
-- **Regras do roteiro:** estão na skill, que é a base da Tarefa 10.
-- **Encerramento fixo:** o Hivan aprovou o do piloto como padrão, com a frase "Até amanhã. E confira o que os seus agentes fizeram durante a noite." O texto está na skill. Só muda o dia do reencontro.
-- **Fontes:** em 22/12/2026, The Verge e The Decoder não abriram para o Claude, e o Tecnoblog trouxe quase só ofertas e guias. Acrescentar Agência Brasil e fazer sempre uma busca própria por notícias do Brasil.
+- **Encerramento fixo:** "Até amanhã. E confira o que os seus agentes fizeram durante a noite." Só muda o dia do reencontro.
+- **Fontes:** The Verge e The Decoder não abriram para o Claude em 22/12/2026, e o TechCrunch responde 403 a robôs, mas os links funcionam. A Agência Brasil entrou na lista, e a rotina faz sempre uma busca própria por notícias do Brasil.
 
 ## Pendências
 
-- **Direitos da música:** o Google não reivindica a propriedade, mas não achamos página que autorize claramente o uso comercial do que é gerado no app. Decidir antes de publicar o programa ou de incluir a música e os cortes no repositório público. Os sons dentro da skill também ficam fora do Git.
-- **GitHub e Claude:** confirmar na Tarefa 2 que a tarefa agendada consegue gravar no repositório.
+- **Direitos da música:** o Google não reivindica a propriedade, mas não achamos página que autorize claramente o uso comercial. O Hivan decidiu publicar assim por enquanto.
+- **Alerta de gasto de US$ 5 por mês na AWS:** falta o Hivan dizer para qual e-mail.
+- **Créditos do Gemini (Tarefa 9, Passo 2, do Hivan):** comprar o mínimo, deixar a recarga automática desligada e limitar a US$ 15 por mês. Sem isso, a voz depende do nível gratuito.
 - **Hermes Agent** já existe como agente de IA. Usar sempre "Hermes & Íris" completo.
