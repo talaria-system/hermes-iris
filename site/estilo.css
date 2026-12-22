@@ -65,8 +65,6 @@ h1 span { color: #d2a9ff; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-bottom: 0; }
 .botao { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; gap: .55rem; padding: .65rem 1.2rem; border: 1px solid #e3bdff; border-radius: 2rem; background: linear-gradient(125deg, #e7bbff, var(--lavanda)); color: #21102f; box-shadow: 0 .5rem 1.6rem #b392f035; font-size: .96rem; font-weight: 600; text-decoration: none; line-height: 1.35; }
 .botao:hover { background: linear-gradient(125deg, #f0d8ff, #caa8ff); color: #21102f; }
-.botao-secundario { background: transparent; border-color: var(--linha); box-shadow: none; color: var(--lilas); }
-.botao-secundario:hover { background: var(--painel); color: var(--lilas); border-color: var(--lavanda); }
 .botao span { font-size: 1.2em; line-height: 1; }
 
 .area-episodios { padding-block: clamp(1.6rem, 4vw, 3.5rem); }

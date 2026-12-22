@@ -80,7 +80,6 @@ ${icone}
 ${marca}
 <nav aria-label="Principal"><ul class="menu">
 <li><a href="/"${inicial ? ' aria-current="page"' : ""}>Episódios</a></li>
-<li><a href="/feed.xml">Feed RSS</a></li>
 </ul></nav>
 </div>
 </header>
@@ -90,7 +89,6 @@ ${p.corpo}
 <footer class="rodape">
 <div class="largura">
 ${inicial ? `<p class="aviso">${esc(AVISO_IA)}</p>\n` : ""}<p>${esc(config.nome)} · Uma produção de <a href="${esc(config.site)}" rel="noopener noreferrer">${esc(config.autor)}</a></p>
-<a href="/feed.xml">Feed RSS</a>
 </div>
 </footer>
 </body>
@@ -143,7 +141,7 @@ ${ep.fontesIndisponiveis.map((f) => `<li><strong>${esc(f.nome)}</strong>: ${esc(
 <div class="miolo artigo-miolo">
 <section class="player" aria-label="Ouvir o episódio">
 <audio controls preload="none" src="${esc(audio)}">Seu navegador não toca áudio. <a href="${esc(audio)}" download>Baixe o episódio</a>.</audio>
-<p><a href="${esc(audio)}" download>Baixar o MP3</a> · <a href="/feed.xml">Assinar pelo feed RSS</a></p>
+<p><a href="${esc(audio)}" download>Baixar o MP3</a></p>
 </section>
 <section aria-labelledby="g-noticias">
 <h2 id="g-noticias">Notícias do episódio</h2>
@@ -188,15 +186,14 @@ ${itens}
 </ol>
 </section>`;
   const nome = esc(config.nome).replace(/ &amp; (.+)$/, " <span>&amp; $1</span>");
-  const ouvir = recente ? `<a class="botao" href="/${esc(recente.data)}/"><span aria-hidden="true">&#9656;</span> Ouvir a última edição</a>` : "";
+  const ouvir = recente ? `\n<p class="acoes"><a class="botao" href="/${esc(recente.data)}/"><span aria-hidden="true">&#9656;</span> Ouvir a última edição</a></p>` : "";
   const corpo = `<section class="apresentacao" aria-labelledby="programa">
 <img class="orbital" src="/talaria-trajetorias.webp" alt="" width="1536" height="1024" fetchpriority="high">
 <div class="largura apresentacao-miolo">
 <div class="apresentacao-texto">
 <p class="sobretitulo">Notícias em áudio</p>
 <h1 id="programa">${nome}</h1>
-<p class="resumo">${esc(config.descricao)}</p>
-<p class="acoes">${ouvir}<a class="botao botao-secundario" href="/feed.xml">Assinar pelo RSS</a></p>
+<p class="resumo">${esc(config.descricao)}</p>${ouvir}
 </div>
 </div>
 </section>

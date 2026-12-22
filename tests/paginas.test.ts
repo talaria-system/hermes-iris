@@ -45,9 +45,17 @@ test("página traz player, resumo, por que importa, fontes, transcrição e avis
   assert.match(html, /<header class="miolo cabecalho">\s*<a class="voltar" href="\/">/);
   assert.ok(html.includes("quinta-feira, 15 de janeiro de 2026"));
   assert.ok(html.includes("21 min"));
-  assert.ok(html.includes('href="/feed.xml"') && html.includes('href="/"'));
+  assert.ok(html.includes('href="/"'));
   assert.ok(html.includes('href="#conteudo"') && html.includes('id="conteudo"'));
   assert.ok(html.includes("Hermes") && html.includes("Íris"));
+});
+
+test("páginas não mostram link para o feed, mas o anunciam aos apps", () => {
+  for (const html of [pagina(), paginaInicial([pub()], config), paginaInicial([], config)]) {
+    assert.doesNotMatch(html, /<a\b[^>]*href="\/feed\.xml"/);
+    assert.doesNotMatch(html, /RSS<\/a>/);
+    assert.match(html, /<link rel="alternate" type="application\/rss\+xml" title="Hermes &amp; Íris" href="\/feed\.xml">/);
+  }
 });
 
 test("transcrição não mostra marcas de voz", () => {
@@ -124,7 +132,6 @@ test("página inicial sem episódios mostra um aviso e continua válida", () => 
   const html = paginaInicial([], config);
   assert.ok(html.includes("Ainda não há episódios"));
   assert.ok(!html.includes("Ouvir a última edição"));
-  assert.ok(html.includes("Assinar pelo RSS"));
   assert.match(html, /^<!doctype html>/);
   assert.ok(html.includes("</html>") && html.includes('<main id="conteudo"'));
 });
