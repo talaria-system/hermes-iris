@@ -1,0 +1,446 @@
+{
+  "versao": 1,
+  "data": "2026-01-15",
+  "titulo": "Episódio fictício: o modelo que mostra o rascunho e a startup que mede a energia dos data centers",
+  "resumo": "Episódio de exemplo, com empresas e notícias inventadas, para testar o Hermes & Íris sem gastar créditos.",
+  "janela": {
+    "inicio": "2026-01-14T03:00:00-03:00",
+    "fim": "2026-01-15T03:00:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Bom dia! Hoje é quinta-feira, quinze de janeiro. Eu sou o Hermes.",
+      "estilo": "animado, natural"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "E eu sou a Íris. Oi, gente! Este é um episódio de exemplo, com empresas inventadas. Olha só o que tem hoje.",
+      "estilo": "calorosa, sorrindo"
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e os links de tudo o que a gente contar estão na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Recado dado. Agora, vamos às notícias!",
+      "estilo": "animada"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Agora, as rápidas. Notícias curtas, uma atrás da outra."
+    }
+  ],
+  "noticias": [
+    {
+      "id": "nimbo-modelo-rascunho",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "Nimbo Labs lança modelo que mostra o rascunho antes da resposta",
+      "resumo": "A Nimbo Labs, empresa fictícia, lançou o Nimbo Claro, um modelo que exibe um rascunho do raciocínio antes da resposta final. Segundo a empresa, o rascunho ajuda a encontrar erros, mas não garante que o modelo raciocinou daquele jeito.",
+      "porQueImporta": "Quem usa IA em decisões precisa saber quando confiar na resposta. Um rascunho visível ajuda, desde que ninguém o trate como prova.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "Blog da Nimbo Labs",
+          "url": "https://example.com/nimbo/modelo-claro",
+          "publicadoEm": "2026-01-14"
+        },
+        {
+          "nome": "Jornal Exemplo",
+          "url": "https://example.com/jornal/nimbo-claro",
+          "publicadoEm": "2026-01-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "A Nimbo Labs lançou um modelo que mostra o rascunho antes de responder.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Primeiro destaque: inteligência artificial que mostra o rascunho. A Nimbo Labs lançou ontem o Nimbo Claro. Antes da resposta final, ele exibe as etapas que seguiu para chegar lá."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tipo aluno que entrega a prova com a conta armada do lado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mais ou menos. Imagina que você pergunta quanto vai custar o servidor no mês que vem. Em vez de só um número, ele mostra: peguei o consumo das últimas quatro semanas, tirei o feriado, somei a margem. Aí vem o valor."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E se uma das etapas estiver errada, eu vejo onde."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Essa é a promessa. Segundo a empresa, os testes internos mostraram que as pessoas acharam mais erros quando viam o rascunho."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Testes internos, da própria empresa. Eu gostaria de ver alguém de fora repetir."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Justo. E tem uma ressalva que a própria Nimbo faz: o rascunho é uma explicação produzida pelo modelo. Não é uma gravação do que aconteceu lá dentro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Espera. Então o rascunho pode estar arrumadinho e a conta ter sido feita de outro jeito?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pode. A empresa diz isso com todas as letras. O rascunho ajuda a revisar, mas não serve como prova de como o modelo pensou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eu achei que isso tirava o valor da novidade. Mas pensando no exemplo do servidor, não tira. Se o rascunho diz que tirou o feriado e o feriado está lá na conta, eu já peguei o erro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. Ele vale como lista de conferência. O perigo é a pessoa ver um texto bem organizado e parar de conferir."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<chuckle> Que é exatamente o que a gente faz com relatório bonito."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O modelo sai primeiro para empresas, com preço por uso. A versão gratuita fica para depois, sem data."
+        }
+      ]
+    },
+    {
+      "id": "cervo-dados-energia",
+      "tipo": "destaque",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Startup brasileira Cervo Dados recebe aporte para medir a energia dos data centers",
+      "resumo": "A Cervo Dados, startup fictícia de Campinas, recebeu um aporte de vinte milhões de reais para ampliar um sistema que mede quanto cada aplicação consome de energia dentro de um data center.",
+      "porQueImporta": "A conta de energia virou um dos maiores custos de rodar IA. Saber quanto cada sistema consome muda decisões de arquitetura e de preço.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Portal Exemplo de Negócios",
+          "url": "https://example.com/negocios/cervo-dados-aporte",
+          "publicadoEm": "2026-01-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "Uma startup de Campinas quer mostrar quanto de energia cada sistema gasta.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, uma notícia daqui do Brasil. A Cervo Dados, uma startup de Campinas, recebeu vinte milhões de reais para fazer uma coisa que parece simples: dizer quanto de energia cada sistema gasta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Parece simples e não é. A conta de luz de um data center chega inteira, para o prédio todo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É como a conta de um condomínio sem medidor por apartamento. Todo mundo paga a média."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E aí quem gasta pouco paga pelo vizinho do ar-condicionado ligado o dia inteiro. A Cervo cruza o uso de processador, de memória e de placa de vídeo de cada aplicação com o consumo medido nos equipamentos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E entrega o quê, no fim? Um número por sistema?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um valor estimado em quilowatt-hora por aplicação, por dia. O portal que deu a notícia ressalta que é uma estimativa, com margem de erro que a empresa não divulgou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí eu fico com o pé atrás. Se eu vou cobrar a área de vendas pela energia do sistema dela, eu preciso saber o tamanho do erro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Concordo. Sem margem de erro, eu usaria para comparar, não para cobrar. Ver qual sistema gasta mais já ajuda a decidir onde mexer primeiro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Faz sentido. Comparar com o próprio passado também serve: o sistema gastou mais depois da última versão?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E um detalhe que pesa: a medição não exige trocar equipamento. Segundo a reportagem, o sistema lê os medidores que o data center já tem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Esse uso me parece o mais útil. E o dinheiro, segundo a reportagem, vai para contratar engenheiros e abrir clientes fora de São Paulo."
+        }
+      ]
+    },
+    {
+      "id": "pyxis-painel-compartilhado",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "Pyxis Observabilidade permite compartilhar painel por link",
+      "resumo": "A Pyxis, ferramenta fictícia de observabilidade, passou a permitir que um painel seja compartilhado por link com quem não tem conta, com prazo de validade.",
+      "porQueImporta": "Facilita mostrar dados a clientes, mas exige cuidado com o que o painel expõe.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "Notas de versão da Pyxis",
+          "url": "https://example.com/pyxis/notas-de-versao",
+          "publicadoEm": "2026-01-12"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "A Pyxis deixou compartilhar painel por link."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A Pyxis, ferramenta de observabilidade, agora deixa compartilhar um painel por link, mesmo com quem não tem conta. Segundo a empresa, o link pode expirar em até trinta dias."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Prático para mostrar ao cliente. Mas painel de produção costuma ter nome de servidor e volume de transação."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então vale olhar o painel com os olhos de quem vai receber o link, antes de mandar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E escolher o prazo mais curto que resolver. A novidade saiu nas notas de versão na segunda-feira."
+        }
+      ]
+    },
+    {
+      "id": "ferrovia-compra-trilho",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Ferrovia IA compra a concorrente Trilho",
+      "resumo": "A Ferrovia IA, empresa fictícia de agentes para logística, comprou a concorrente Trilho. O valor não foi divulgado.",
+      "porQueImporta": "Mostra a concentração no mercado de agentes para empresas.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Jornal Exemplo",
+          "url": "https://example.com/jornal/ferrovia-trilho",
+          "publicadoEm": "2026-01-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "No mercado, a Ferrovia IA comprou a concorrente."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No mercado: a Ferrovia IA, que faz agentes para logística, comprou a concorrente Trilho. O valor não foi divulgado."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "As duas disputavam os mesmos clientes, transportadoras de médio porte. Agora sobra uma opção a menos para elas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo o jornal, os clientes da Trilho têm um ano até a migração. Quem usa, já pode ir anotando o que depende do sistema."
+        }
+      ]
+    },
+    {
+      "id": "jandaia-modelo-aberto",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "Modelo aberto Jandaia 2 roda em notebook",
+      "resumo": "O Jandaia 2, modelo aberto fictício, tem uma versão pequena que roda em notebook sem placa de vídeo dedicada, segundo os autores.",
+      "porQueImporta": "Modelos que rodam no próprio computador evitam enviar dados para fora.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "Repositório do Jandaia",
+          "url": "https://example.com/jandaia/versao-2",
+          "publicadoEm": "2026-01-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Tem modelo aberto que roda em notebook."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O Jandaia 2, um modelo de linguagem aberto, ganhou uma versão pequena que roda em notebook, sem placa de vídeo dedicada. Pelo menos é o que dizem os autores."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Modelo aberto é aquele cujos arquivos qualquer pessoa pode baixar e rodar. A vantagem aqui é privacidade: o texto não sai do computador."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a desvantagem é que modelo pequeno erra mais. Para resumir um documento, talvez sirva. Para decidir algo importante, eu ainda conferiria."
+        }
+      ]
+    },
+    {
+      "id": "vale-claro-semaforo",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Vale Claro testa semáforo que ajusta o tempo pelo movimento",
+      "resumo": "A cidade fictícia de Vale Claro começou a testar em dez cruzamentos semáforos que ajustam o tempo de verde conforme o movimento medido por câmeras.",
+      "porQueImporta": "Projetos de cidade inteligente costumam prometer mais do que medem; este divulga metas.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Prefeitura de Vale Claro",
+          "url": "https://example.com/vale-claro/semaforos",
+          "publicadoEm": "2026-01-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "E uma cidade testa semáforo que muda o tempo conforme o trânsito."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Vale Claro começou a testar, em dez cruzamentos, semáforos que mudam o tempo de verde conforme o movimento medido por câmeras."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O que eu gostei: a prefeitura divulgou a meta. Quer reduzir em quinze por cento o tempo de espera nesses cruzamentos em três meses."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com meta publicada, dá para cobrar o resultado depois. As câmeras, segundo a prefeitura, não guardam imagem, só a contagem de veículos."
+        }
+      ]
+    },
+    {
+      "id": "museu-robo-silencio",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Robô de museu aprende a pedir silêncio com educação",
+      "resumo": "Um museu fictício treinou o robô guia para pedir silêncio de formas diferentes, depois que visitantes passaram a imitar a frase única que ele repetia.",
+      "porQueImporta": "Um lembrete leve de que repetição vira piada, até para máquinas.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Revista Exemplo",
+          "url": "https://example.com/revista/robo-museu",
+          "publicadoEm": "2026-01-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "E um robô de museu teve que aprender a pedir silêncio de outro jeito."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Hora da curiosidade. Um museu tinha um robô guia que pedia silêncio sempre com a mesma frase. Os visitantes começaram a imitar o robô, em coro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<laugh> Imagino o efeito no silêncio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pois é, o contrário do pretendido. O museu então ensinou o robô a variar o pedido, e às vezes ele só abaixa a própria voz e espera."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo a revista, a segunda estratégia funcionou melhor. Ninguém faz coro com quem está quieto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Fica a dica para qualquer apresentador que repete a mesma frase todo dia.",
+          "estilo": "divertida"
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até amanhã."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Até amanhã. E confira o que os seus agentes fizeram durante a noite.",
+      "estilo": "calorosa"
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "Portal Exemplo de Tecnologia",
+      "motivo": "não abriu (erro 503)"
+    }
+  ]
+}

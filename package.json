@@ -1,0 +1,23 @@
+{
+  "name": "hermes-iris",
+  "version": "0.1.0",
+  "description": "Hermes & Íris: podcast diário em português, gerado por IA, com fontes para cada notícia.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\"",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1195.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
