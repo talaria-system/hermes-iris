@@ -160,8 +160,8 @@ test("limite de uso (429) espera o retry-after, até 60 s", async () => {
   assert.deepEqual(curtas, [2000], "retry-after menor que o padrão: vale o padrão");
 });
 
-test("recusa do Gemini (400, 401, 403, 404) falha na hora", async () => {
-  for (const status of [400, 401, 403, 404]) {
+test("recusa do Gemini (400, 401, 402, 403, 404) falha na hora", async () => {
+  for (const status of [400, 401, 402, 403, 404]) {
     const f = buscarFalso([erro(status), comAudio(wav(CEM))]);
     const esperas: number[] = [];
     await assert.rejects(gerarBloco([fala(100)], criarSintetizador(config, "k", f.buscar), async (ms) => { esperas.push(ms); }), new RegExp(`HTTP ${status}: API key not valid`));

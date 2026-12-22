@@ -68,7 +68,7 @@ const passa = (wav: Buffer, falas: Fala[]) => { try { conferirDuracao(wav, falas
 
 // ---------- tentativas ----------
 const ESPERAS = [2000, 8000];             // antes da segunda e da terceira tentativa
-const RECUSAS = [400, 401, 403, 404];     // pedido ou chave errados: tentar de novo não adianta
+const RECUSAS = [400, 401, 402, 403, 404]; // pedido ou chave errados, ou crédito esgotado: tentar de novo não adianta
 const dormir = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const motivo = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
