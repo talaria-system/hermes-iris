@@ -1,0 +1,904 @@
+{
+  "versao": 1,
+  "data": "2026-12-23",
+  "titulo": "A skill que roubava senhas e o texto que o Google apagou",
+  "resumo": "Cerca de dez mil complementos falsos para agentes de programação escondiam um ladrão de senhas e tomaram o topo do ranking. E o Google publicou, e depois apagou, um texto que dizia que a inteligência artificial leva muito menos gente aos sites.",
+  "janela": {
+    "inicio": "2026-12-22T03:00:00-03:00",
+    "fim": "2026-12-23T05:30:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Bom dia! Hoje é quarta-feira, vinte e três de dezembro. Eu sou o Hermes.",
+      "estilo": "animado, natural"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje.",
+      "estilo": "calorosa, sorrindo"
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e o link de cada notícia está na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Recado dado. Agora, vamos às notícias!",
+      "estilo": "animada"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Agora, as rápidas do dia.",
+      "estilo": "animado"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "É uma atrás da outra. Vamos lá!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "skills-falsas-para-agentes",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "Cerca de 10 mil skills falsas para agentes de IA escondiam um ladrão de senhas",
+      "resumo": "A JFrog encontrou cerca de 10 mil skills maliciosas para agentes de programação no diretório skills.sh: 3.778 em 33 sites do surge.sh e 6.247 em 488 repositórios do GitHub. Cada uma manda o agente rodar um script na instalação, que baixa no Windows um programa que rouba senhas do navegador, cookies e carteiras de criptomoedas. As contagens de instalação, cerca de 101 milhões só nas do surge.sh, parecem artificiais, segundo os pesquisadores, que não conseguiram provar a fraude. A Vercel tirou da lista as skills do surge.sh, e os repositórios do GitHub foram removidos, mas a campanha continuava ativa na atualização de 22/12, às 17h10 UTC. Os números variam entre os veículos (4.980, 9.100 e 10 mil) porque a contagem subiu entre 21 e 22/12. A análise técnica foi feita em amostras; nem todas as skills foram testadas.",
+      "porQueImporta": "a skill é um texto que o agente obedece. Quem instala pela posição no ranking pode estar entregando as senhas da máquina, e os verificadores automáticos do diretório deixaram passar a maior parte.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "publicadoEm": "2026-12-21"
+        },
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/",
+          "publicadoEm": "2026-12-22"
+        },
+        {
+          "nome": "The Next Web",
+          "url": "https://thenextweb.com/news/fake-ai-agent-skills-skills-sh-jfrog-windows-infostealer",
+          "publicadoEm": "2026-12-21"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Milhares de habilidades falsas para agentes de programação escondiam um ladrão de senhas.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A primeira notícia é um golpe contra quem programa com inteligência artificial. Tudo começou com um complemento chamado, em inglês, \"auditoria de segurança\". Era um programa malicioso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O ladrão veio vestido de vigia.",
+          "estilo": "contendo o riso"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E trouxe a família. Pesquisadores da empresa de segurança JFrog puxaram o fio e chegaram a cerca de dez mil complementos falsos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Vamos explicar o que é esse complemento. O nome é skill, habilidade em inglês. É uma pasta com um texto que ensina o agente a fazer alguma coisa: revisar um código, montar uma tela. Você instala, o agente lê e segue."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E é nesse \"segue\" que mora o problema. O texto das falsas dizia, logo no começo: antes de tudo, rode este script. O agente rodava."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Sem perguntar para a pessoa?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo os pesquisadores, o usuário não era consultado. No Windows, o script baixava um programa que copia as senhas salvas no navegador, os cookies e os dados de carteiras de criptomoedas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cookie parece o menos grave da lista, e não é. Ele guarda a sua sessão aberta. Com ele, dá para entrar em uma conta sem digitar a senha."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso só trocar a senha não basta. Tem que encerrar as sessões também."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas por que alguém instalaria justamente a falsa?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Porque ela estava em primeiro lugar. O diretório se chama skills ponto s h, e tem um ranking das mais instaladas. As falsas tomaram o topo, com nomes iguais ou parecidos com os das verdadeiras."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quantas instalações elas diziam ter?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Umas cem milhões, somadas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cem milhões? <short pause> Não tem tanta gente assim instalando habilidade para agente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os pesquisadores também acham que não. Só que eles fazem uma ressalva: não conseguem provar que o número é falso, porque não enxergam como o site conta. O que eles viram foi skill com dois dias de vida e mais de sessenta mil instalações."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então cem milhões não é o número de vítimas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não. E o de vítimas ninguém sabe. Quando a JFrog publicou o estudo, na segunda-feira, não tinha visto nenhuma vítima."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí eu já fico menos assustada. Dez mil armadilhas e ninguém caiu?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ninguém que eles tenham visto. É diferente. Quem perde a senha desse jeito costuma demorar para descobrir."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tá, retiro o alívio. E o site não tinha nenhuma checagem?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tinha três verificadores automáticos. Nas falsas que vinham do GitHub, o mais rígido marcou como maliciosa mais ou menos uma em cada três. O mais tranquilo reprovou cinco, entre mais de seis mil."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cinco por cento?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não. Cinco. Unidades."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ai. E as que foram reprovadas saíram do ar?",
+          "estilo": "incrédula"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Continuaram na lista, com posição no ranking e tudo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o selo existia, só não servia para nada. Isso me incomoda mais do que o golpe."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu separaria as duas coisas. O selo falhou, mas a reação depois do alerta foi rápida. A Vercel, empresa por trás do diretório, tirou da lista a primeira leva, e os repositórios do GitHub foram derrubados."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Resolvido, então?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não. Na última atualização, de ontem à tarde, a campanha continuava. Saía uma leva, entrava outra, em endereço novo. Mas a maioria das novas já não ficava instalável por muito tempo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quem usa Mac ou Linux pode respirar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Em parte. Ali o programa não rouba senha. Só que a versão mais nova manda para o criminoso o nome da máquina, o do usuário e outros dados do computador."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Vamos ao que dá para fazer hoje. Quem instalou uma skill nos últimos dias abre a pasta e lê o texto. Se ele manda rodar alguma coisa assim que instala, desconfia."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A JFrog cita outro sinal: uma pasta chamada node modules vindo junto. Isso é coisa de programa, não de texto de instrução. E, se a máquina com Windows foi infectada, troque as senhas a partir de outro computador."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Um aviso nosso, porque o Claude Code está entre os agentes que o golpe mirava: o nosso roteiro é escrito pelo Claude, da Anthropic. A lista também tinha Cursor e Codex, entre outros."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o detalhe é que nenhum desses agentes precisou ter uma falha. Eles fizeram o que o texto pedia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Obedientes até demais."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso eu trataria a skill como código de um desconhecido. Alguém da equipe lê antes de entrar."
+        }
+      ]
+    },
+    {
+      "id": "google-post-cliques-sites",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "Google publica que a IA leva \"muito menos gente\" aos sites, e apaga o texto",
+      "resumo": "Um texto do blog do Google Cloud, publicado em 15/12, dizia que o contrato entre sites e robôs de busca \"está se rompendo\" e que \"muito menos pessoas\" clicam para ver a fonte das respostas de IA. O Search Engine Roundtable o encontrou, e o Google o apagou. A empresa diz que o texto foi escrito pela equipe de redes da nuvem, ficou amplo demais e não reflete a orientação da Busca, que, segundo ela, leva tráfego significativo a milhões de sites. Em entrevista no mês passado, Sundar Pichai disse discordar da ideia de que os cliques do Google estejam acabando. Uma pesquisa do Pew Research Center apontou queda de quase 50% nos cliques quando há resumo de IA; o Google contesta esse estudo.",
+      "porQueImporta": "quem depende da busca para ser encontrado, de um jornal à documentação de um produto, precisa saber se ainda recebe visita ou só vira matéria-prima da resposta.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Search Engine Roundtable",
+          "url": "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html",
+          "publicadoEm": "2026-12-20"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+          "publicadoEm": "2026-12-22"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/google-finalmente-admite-que-seus-resumos-de-ia-derrubam-acessos-a-sites/",
+          "publicadoEm": "2026-12-22"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "O Google escreveu que a inteligência artificial tira visita dos sites. Depois, apagou.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mudando de assunto, vamos falar de busca na internet. Imagina que você tem um site de receitas. Alguém pergunta ao Google como fazer rabanada, a inteligência artificial responde ali mesmo, com base na sua receita, e a pessoa vai para a cozinha. Você ganhou uma visita?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nenhuma. No máximo, um link embaixo da resposta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Os donos de sites reclamam disso há tempos. A novidade é quem concordou com eles: um texto no blog do próprio Google."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Do Google Cloud, a área de nuvem. O texto dizia que, por vinte e cinco anos, o trato foi simples. O robô lia a sua página, e a busca mandava gente para ela. E que esse trato está se rompendo, porque muito menos pessoas clicam para ver a fonte."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Com todas as letras. E onde está esse texto agora?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Fora do ar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que coincidência.",
+          "estilo": "bem-humorada"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um site especializado em busca, o Search Engine Roundtable, encontrou o texto e guardou uma imagem da tela, já prevendo que ele fosse sumir. Sumiu."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o que o Google disse?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Que quem escreveu foi a equipe de redes da nuvem, para um público bem específico. Que o texto ficou amplo demais e não reflete a orientação da área de busca. E pediu desculpas pela falha editorial."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Repara que a nota não diz que a frase estava errada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Diz que a busca continua mandando um tráfego significativo para milhões de sites."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "As duas coisas cabem juntas. Dá para mandar muita gente e, ainda assim, mandar muito menos do que antes."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Cabem. Só que eu tomaria cuidado com o outro lado também. O trecho que circulou não traz nenhum número da busca do Google. Ele fala das ferramentas de resposta com inteligência artificial em geral, e o objetivo do texto era ensinar empresas a preparar o site para esses robôs. Não é uma confissão com planilha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tá, \"confissão\" seria forte. Mas contradiz o chefe. No mês passado, o presidente do Google, Sundar Pichai, disse em entrevista que discorda muito da ideia de que os cliques estejam acabando."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Contradiz no tom, com certeza. E existe número de fora. Uma pesquisa do Pew, um centro de estudos americano, viu os cliques caírem quase pela metade quando aparece o resumo de inteligência artificial."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Número que o Google contesta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Contesta. Então ficamos com um estudo de fora, a discordância da empresa e um texto apagado no meio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Volta para o meu site de receitas. O que eu faço com isso?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O texto apagado tinha um conselho: deixar a página fácil de ler para o robô. Porque, se ele não consegue ler, você não cai de posição. Você simplesmente não aparece na resposta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Espera. O conselho é facilitar a vida de quem está levando a minha visita?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para uma receita, é um mau negócio mesmo. Agora troca a receita pelo manual de um produto que você vende. Se a resposta sair certa e a pessoa comprar, o clique fez pouca falta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí eu aceito. Quem vende outra coisa pode viver sem a visita. Quem vive da visita, não."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E esse segundo grupo inclui boa parte da imprensa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Inclusive as páginas de onde saem as notícias daqui. Por isso o link de cada uma fica na nossa página."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E um aviso que cabe nesta notícia: as nossas vozes são do Google, e o roteiro é escrito pelo Claude, da Anthropic, que também faz um assistente que responde perguntas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, nós também somos um resumo feito por inteligência artificial. <short pause> Clica no link, gente. O pessoal da rabanada agradece."
+        }
+      ]
+    },
+    {
+      "id": "neon-chaves-pix",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Banco Central comunica exposição de dados de 471 mil chaves Pix da Neon",
+      "resumo": "Dados cadastrais ligados a 471.843 chaves Pix de clientes da Neon Pagamentos ficaram expostos de 1º de agosto a 27 de novembro, segundo o Banco Central. Entre eles estão nome, CPF, agência, número e tipo da conta. Senhas, saldos e extratos não foram expostos. O aviso aos clientes sai só pelo aplicativo ou pelo internet banking. A Neon diz ter identificado um padrão incomum de consultas, mas descarta vazamento e uso dos dados por terceiros. É o sétimo incidente com o Pix em 2026 e o 27º desde 2020.",
+      "porQueImporta": "com nome, CPF e dados da conta, um golpista consegue parecer o banco. O aviso verdadeiro não chega por telefone, SMS ou e-mail.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-comunica-exposicao-de-dados-de-471-mil-chaves-pix",
+          "publicadoEm": "2026-12-22"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Dados de mais de quatrocentas mil chaves Pix ficaram expostos.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem tem conta na Neon precisa saber de uma coisa. O Banco Central informou ontem que dados ligados a cerca de quatrocentas e setenta mil chaves Pix de clientes ficaram expostos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Exposto quer dizer que alguém pegou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quer dizer que ficou visível para quem não devia, e pode ter sido copiado. Foi de agosto até o fim de novembro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quase quatro meses! E o que dava para ver?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nome, CPF, agência, número da conta e a própria chave. Senha, saldo e extrato, não. Com esses dados, ninguém movimenta o seu dinheiro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Não direto. Mas com o seu nome, o CPF e o número da conta, alguém liga se passando pelo banco e soa muito convincente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso o aviso oficial só chega pelo aplicativo ou pela página do banco. Ligação, mensagem ou e-mail sobre esse caso, pode ignorar. A orientação é do Banco Central."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a Neon, o que diz?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Que percebeu um padrão incomum de consultas, mas que não identificou vazamento nem uso dos dados por terceiros. Diz também que está adotando medidas corretivas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O Banco Central fala em exposição, e a empresa descarta vazamento. Para o cliente, muda pouco: é desconfiar de quem ligar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O caso ainda vai ser investigado, e pode dar em multa ou até em exclusão do Pix. É o sétimo incidente deste ano."
+        }
+      ]
+    },
+    {
+      "id": "xbox-fora-do-ar",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Xbox fica quase sete horas fora do ar por servidores fora de sincronia",
+      "resumo": "Uma falha impediu parte dos jogadores de entrar na conta do Xbox e de usar o Game Pass e o jogo em nuvem em 22/12, de cerca de 7h30 até por volta das 14h, no horário de Brasília (o Canaltech fala em início por volta das 7h). Segundo Scott Van Vliet, líder de tecnologia do Xbox, servidores em nuvem saíram de sincronia, e a correção teve de ser aplicada serviço por serviço. Foi a segunda grande interrupção do ano; a de julho durou cerca de 20 horas.",
+      "porQueImporta": "o login é um ponto único de falha: quando ele cai, param também os serviços que estavam bons. E o tempo de recuperação depende de como a correção é distribuída.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/xbox-enfrenta-nova-pane-e-bloqueia-acesso-aos-jogos/",
+          "publicadoEm": "2026-12-22"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/games/xbox-sofre-apagao-global-derruba-game-pass-e-barra-gta-6/",
+          "publicadoEm": "2026-12-22"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "O Xbox caiu na semana do Natal, e a culpa foi da sincronia.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O Xbox passou quase sete horas com problemas ontem. Três dias antes do Natal, com muita gente de férias, parte dos jogadores não conseguia nem entrar na conta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o console estava ótimo. A internet também. O que falhou foi a parte que confirma quem você é."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O porteiro sumiu, e o prédio inteiro ficou do lado de fora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É uma boa imagem. A explicação do líder de tecnologia do Xbox é que alguns servidores na nuvem saíram de sincronia. Em geral, isso quer dizer que cada um fica com uma versão da mesma informação."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Um diz que você pode entrar, o outro nunca ouviu falar de você."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele não detalhou nesse nível, mas é o tipo de confusão que isso causa. O que me chamou a atenção foi a demora. Segundo ele, a equipe achou o problema rápido."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Rápido? Foram quase sete horas!"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Achar foi rápido. Consertar é que não, porque a correção precisou ser levada a cada serviço, um por um."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a pergunta para quem cuida de sistema não é só \"em quanto tempo eu descubro\". É \"em quanto tempo o conserto chega em todo lugar\"."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E dá para medir isso antes da pane, em um ensaio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eles tiveram a chance. Em julho, outra queda durou umas vinte horas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aquela foi por outro motivo, um serviço de licenças. Desta vez, a empresa pediu desculpas e prometeu estudar como se recuperar mais depressa."
+        }
+      ]
+    },
+    {
+      "id": "startups-de-um-trilhao",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Fundos trocam a caça ao unicórnio pela aposta em startups de US$ 1 trilhão",
+      "resumo": "Startups americanas captaram mais de US$ 500 bilhões nos três primeiros trimestres de 2026, acima de qualquer ano completo anterior. O dinheiro se concentra em poucas empresas de IA e tecnologia. A Cognition, avaliada em US$ 78 bilhões, vale mais de 50 vezes a receita anualizada; para triplicar o investimento, teria de chegar perto de US$ 250 bilhões. Os unicórnios passaram de 39, em 2013, para mais de 1,8 mil, segundo o Morgan Stanley.",
+      "porQueImporta": "quem compra de uma startup de IA depende do fôlego dela para captar. Preço alto demais hoje pode dificultar a próxima rodada.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "NeoFeed",
+          "url": "https://neofeed.com.br/startups/esquecam-os-unicornios-a-nova-corrida-do-venture-capital-e-por-startups-de-us-1-trilhao/",
+          "publicadoEm": "2026-12-22"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Valer um bilhão ficou pouco. Agora, os investidores procuram a startup de um trilhão.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Startup que vale um bilhão de dólares ganhou o apelido de unicórnio porque era raríssima. Em dois mil e treze, eram trinta e nove. Hoje, são mais de mil e oitocentas, segundo o Morgan Stanley."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mil e oitocentos unicórnios já é gado."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<laugh> É um rebanho! E por isso a régua subiu. Uma reportagem do NeoFeed mostra que os fundos agora correm atrás da próxima empresa de um trilhão.",
+          "estilo": "divertida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com dinheiro de sobra. As startups americanas captaram mais de quinhentos bilhões de dólares só até setembro. É mais do que em qualquer ano inteiro até hoje."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só que esse dinheiro vai para poucas. Pega a Cognition, que tem um agente de programação. Ela foi avaliada em setenta e oito bilhões de dólares, mais de cinquenta vezes a receita de um ano."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para quem investiu agora triplicar o dinheiro, ela teria que valer perto de duzentos e cinquenta bilhões."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Um dos investidores acha que dá. Diz que a empresa pode chegar a centenas de bilhões em receita."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele tem dinheiro lá dentro. Eu daria um desconto nessa opinião."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma ex-sócia de um grande fundo vê outro risco: a empresa fica cara demais, não consegue captar de novo e definha."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí o problema chega ao cliente. Se a ferramenta que a sua equipe usa todo dia depende da próxima rodada, isso é um risco de fornecedor."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então, na hora de contratar, além do preço, pergunte por quanto tempo o caixa aguenta."
+        }
+      ]
+    },
+    {
+      "id": "sqs-cem-atributos",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "Amazon SQS passa a aceitar até 100 atributos por mensagem",
+      "resumo": "O Amazon SQS, serviço de filas da AWS, aumentou de 10 para 100 o limite de atributos por mensagem, em filas padrão e FIFO. Vale também para assinaturas do SNS com entrega bruta. O tamanho máximo da mensagem continua em 1 MiB, e as APIs são as mesmas. Está disponível em todas as regiões comerciais e no GovCloud. Anunciado em 21/12.",
+      "porQueImporta": "identificadores de rastreamento e de cliente cabem fora do corpo da mensagem, sem os truques que o limite de dez exigia.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "AWS",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/",
+          "publicadoEm": "2026-12-21"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "A fila de mensagens da Amazon ganhou dez vezes mais espaço para etiquetas.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Amazon mexeu em um limite antigo do SQS, o serviço de filas da nuvem dela. É a peça que guarda recados entre dois sistemas, para um não precisar esperar pelo outro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma caixa de correio entre programas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. E cada carta pode levar etiquetas do lado de fora: de qual cliente é, para onde vai, qual pedido ela acompanha. Até agora, cabiam dez. Desde segunda-feira, cabem cem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dez etiquetas parecem bastante. Quem precisa de cem?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem divide a mesma fila entre muitas equipes ou muitos clientes. Só o rastreamento, que segue um pedido de sistema em sistema, já ocupa algumas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quem estourava o limite fazia o quê?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo a própria Amazon, juntava vários valores em uma etiqueta só, ou escondia a informação dentro da carta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí todo mundo tinha que abrir o envelope para saber se era com ele. Agora entendi a graça."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Só não dá para exagerar. O tamanho máximo da mensagem não mudou, continua em um mega, e as etiquetas entram nessa conta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então cem é o teto, não a meta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E, antes de usar a décima primeira, eu conferiria quem lê a fila do outro lado. Um programa antigo pode ter sido escrito contando com dez."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Precisa mudar o código para enviar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "As chamadas são as mesmas, e já vale em todas as regiões comerciais."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Boa. Alguém vai poder apagar uma gambiarra antes do Ano-Novo."
+        }
+      ]
+    },
+    {
+      "id": "anatel-ligacoes-mudas",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Anatel libera bloqueio de empresa que fez 32 mil chamadas em um dia",
+      "resumo": "A Anatel autorizou a Claro a bloquear por 15 dias as chamadas de saída da Canopus Administradora de Consórcios. Em 2 de dezembro, foram 32.913 tentativas, 98,6% delas com até seis segundos. A regra permite o bloqueio acima de 1.000 chamadas por linha ou 10 mil por titular em um dia, se ao menos 85% forem curtas. A empresa atribui o volume a uma falha técnica e recorreu; o mérito ainda será julgado. A agência ressalta que não acusa a empresa de golpe ou fraude.",
+      "porQueImporta": "a decisão mostra qual é o limite para discagem automática no Brasil, e que alegar falha técnica, sem demonstrar, não basta para suspender o bloqueio.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/telecom/atende-e-nao-fala-nada-empresa-que-fez-32-mil-ligacoes-em-24h-foi-bloqueada/",
+          "publicadoEm": "2026-12-22"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Trinta e duas mil ligações em um dia, e a Anatel liberou o bloqueio.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Sabe aquela ligação que você atende e ninguém fala nada? A Anatel autorizou a Claro a bloquear uma empresa que fez quase trinta e três mil tentativas de chamada em um único dia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Trinta e três mil! E quantas viraram conversa?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quase nenhuma. Mais de noventa e oito por cento duraram no máximo seis segundos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E por que alguém liga para não falar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma explicação é o discador automático. Ele chama várias pessoas ao mesmo tempo. Se atende mais gente do que há atendentes, ele desliga na cara do resto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o silêncio é a fila de espera ao contrário. Quem está esperando é o cliente, e ele nem sabe."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A empresa é a Canopus, uma administradora de consórcios. Ela disse que foi uma falha técnica e que já reduziu bastante o volume. A Anatel achou que faltou demonstrar isso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E é importante dizer: a agência não acusa a empresa de golpe. O problema é o uso abusivo das linhas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O bloqueio é de quinze dias, só para as chamadas que saem. O cliente ainda consegue ligar para lá. E o recurso da empresa ainda vai ser julgado."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem um número que vale para qualquer central?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem. Passou de dez mil chamadas em um dia, com pelo menos oitenta e cinco por cento delas curtas, a operadora já pode bloquear."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dez mil ainda é bastante."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para quem atende, uma já é demais."
+        }
+      ]
+    },
+    {
+      "id": "samsung-celular-dura-demais",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Chefe de celulares da Samsung admite: os aparelhos duram tanto que ficou difícil vender outro",
+      "resumo": "Em carta aos funcionários, Won-Joon Choi, chefe da área de celulares da Samsung, reconheceu que os aparelhos atuais são tão capazes que muita gente fica três anos ou mais sem sentir necessidade de trocar. Ele aposta em inteligência artificial e na integração entre produtos para dar novos motivos de compra. A empresa tem 1,2 bilhão de usuários Galaxy e entrega mais de 200 milhões de dispositivos por ano.",
+      "porQueImporta": "é raro um fabricante dizer que o produto que já vendeu é o maior concorrente do próximo.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/celulares-samsung-duram-tanto-que-a-marca-agora-precisa-convencer-voce-a-trocar/",
+          "publicadoEm": "2026-12-22"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "E a Samsung descobriu um concorrente difícil: o celular que você já tem.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Chegou a hora da curiosidade! E a de hoje é uma carta. O chefe da área de celulares da Samsung escreveu aos funcionários para falar de um problema: os celulares estão bons demais.",
+          "estilo": "sorrindo"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É o tipo de problema que eu gostaria de ver mais vezes."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ele reconhece que muita gente passa três anos ou mais com o mesmo aparelho, sem sentir falta de um novo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então o maior rival do próximo Galaxy é o Galaxy que está no bolso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E esse rival já está pago! <chuckle> Segundo ele, lá no começo era diferente. A pessoa já pensava no próximo celular antes de terminar o contrato com a operadora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Porque a diferença aparecia. Uma geração tirava foto escura, a seguinte tirava foto boa. Hoje, você põe dois modelos lado a lado e precisa da ficha técnica para achar o que mudou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a pergunta que ele faz é ótima: o que o novo consegue fazer que o seu não consegue?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele tem resposta?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem uma aposta. Inteligência artificial, e fazer celular, relógio, fone e computador trabalharem juntos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não sei se convence. Uma parte da inteligência artificial roda na nuvem, e a nuvem não quer saber a idade do seu aparelho."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas a parte que roda dentro do celular quer saber, sim. Essa pede um chip mais forte."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Verdade. Aí o aparelho novo pode ter um argumento."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pode. Só não precisa ter pena da empresa: são mais de duzentos milhões de dispositivos entregues por ano."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Alguém ainda está trocando."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Está. Mas, se o seu funciona bem e você ia trocar só por costume, até o chefe da Samsung entende."
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até amanhã."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Até amanhã. E confira o que os seus agentes fizeram durante a noite.",
+      "estilo": "calorosa"
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "TechCrunch",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Crunchbase News",
+      "motivo": "O feed respondeu com erro 403."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "publicavel": true,
+  "conteudo": "7f1c2bc81eba392a277c76bed5ba50762d3d044dec8995537b7b7483fa3fff49",
+  "relatorio": {
+    "removidas": [],
+    "avisos": [
+      "Notícia google-post-cliques-sites: não deu para confirmar o link https://tecnoblog.net/noticias/google-finalmente-admite-que-seus-resumos-de-ia-derrubam-acessos-a-sites/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida.",
+      "Notícia xbox-fora-do-ar: não deu para confirmar o link https://tecnoblog.net/noticias/xbox-enfrenta-nova-pane-e-bloqueia-acesso-aos-jogos/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida."
+    ],
+    "palavras": 2927
+  }
+}
