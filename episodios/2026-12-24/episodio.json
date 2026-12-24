@@ -1,0 +1,965 @@
+{
+  "versao": 1,
+  "data": "2026-12-24",
+  "titulo": "A rede elétrica que não alcança os data centers e o ataque que entrou pelo ambiente de teste",
+  "resumo": "A maior operadora de rede elétrica dos Estados Unidos ficou bem abaixo da meta de energia para 2029 e quer poder desligar data centers antes das casas. A Cloudflare conta, passo a passo, como um invasor barrado no site principal entrou pelos ambientes de teste.",
+  "janela": {
+    "inicio": "2026-12-23T05:30:00-03:00",
+    "fim": "2026-12-24T05:30:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Bom dia! Hoje é quinta-feira, vinte e quatro de dezembro, véspera de Natal. Eu sou o Hermes.",
+      "estilo": "animado, natural"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje.",
+      "estilo": "calorosa, sorrindo"
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e o link de cada notícia está na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Recado dado. Agora, vamos às notícias!",
+      "estilo": "animada"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Agora, as rápidas do dia.",
+      "estilo": "animado"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Respira fundo, que é uma atrás da outra!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "pjm-leilao-energia-data-centers",
+      "tipo": "destaque",
+      "assunto": "mercado",
+      "titulo": "Maior rede elétrica dos EUA fica 16 mil megawatts abaixo da meta, e os data centers podem ser desligados primeiro",
+      "resumo": "O leilão de capacidade da PJM, que opera a rede de 13 estados americanos e de Washington, contratou 16.313 MW a menos do que exige a própria meta de confiabilidade para o período de junho de 2029 a maio de 2030. É mais que o dobro do déficit de cada um dos dois leilões anteriores (cerca de 6.800 e 6.500 MW). A reserva ficou em 8%, contra uma meta de 20,4%. A previsão de pico subiu cerca de 6.000 MW, principalmente por causa de data centers, e a oferta também caiu, em grande parte porque usinas fecharam contratos diretos com grandes clientes. O preço bateu no teto aprovado pelo governo federal, num total de US$ 16,2 bilhões. A PJM espera atender à demanda em condições normais, mas avisou que áreas com pouca infraestrutura podem ter cortes controlados em dias de pico já no verão de 2027. Uma proposta em revisão, cuja versão anterior foi rejeitada pelo regulador em outubro, prevê desligar primeiro os data centers que não trouxerem energia nova.",
+      "porQueImporta": "Quem depende de nuvem hospedada nessa região passa a ter um risco a mais no plano de continuidade: a falta de energia para o próprio data center em dias de pico.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "PJM (comunicado oficial)",
+          "url": "https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html",
+          "publicadoEm": "2026-12-22"
+        },
+        {
+          "nome": "Stock Analysis",
+          "url": "https://stockanalysis.com/news/pjm-capacity-auction-shortfall-2029-2030/",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "TokenPost",
+          "url": "https://www.tokenpost.com/news/technology/81477",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/pjm-warns-data-center-power-cuts-2027/",
+          "publicadoEm": "2026-12-19"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Falta energia na maior rede elétrica dos Estados Unidos, e os data centers podem ir para o fim da fila.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A primeira notícia é sobre energia. Imagina o dia mais quente do verão, todo mundo com o ar-condicionado ligado, e a rede elétrica no limite. Alguém vai ter que ser desligado. A sua casa ou o data center?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A minha casa, não!"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nos Estados Unidos, essa pergunta deixou de ser teórica. A maior operadora de rede do país, a P J M, atende sessenta e sete milhões de pessoas, em treze estados e na capital. Na terça-feira, ela divulgou o resultado de um leilão para garantir energia no futuro. E faltou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Faltou quanto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mais ou menos um décimo do que ela precisava. É mais que o dobro do buraco de cada um dos dois leilões anteriores."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Espera, explica esse leilão. Eles estão comprando energia para quando?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para daqui a dois anos e meio. O leilão paga usinas para que elas se comprometam a estar disponíveis de junho de dois mil e vinte e nove a maio de dois mil e trinta. É como reservar mesa em restaurante cheio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a P J M ligou, e o restaurante não tinha mesa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tinha menos do que ela pediu. A folga que ela gostaria de ter acima do pico é de vinte por cento. Conseguiu oito."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí eu preciso perguntar de quem é a culpa, porque a resposta fácil é data center."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E, desta vez, a resposta fácil acerta boa parte. A previsão de consumo subiu, e a própria operadora diz que o motivo principal são os data centers."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Principal, mas não único. E tem um detalhe que me chamou mais a atenção: a oferta também encolheu. Usina que já existe, já está pronta, saiu do leilão."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Saiu para onde?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para contratos diretos com clientes grandes. Um diretor da operadora disse que, presumivelmente, eles pagam melhor."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então não é só que chegou gente nova no restaurante. Alguém reservou a cozinha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<chuckle> E pagou adiantado. Só que essas mesmas empresas de tecnologia tinham prometido, em março, trazer energia nova para cobrir o consumo novo. Amazon, Google, Microsoft, OpenAI e outras assinaram. O presidente da P J M diz que o que está acontecendo vai na direção contrária.",
+          "estilo": "divertida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu pegaria mais leve com elas. O leilão tem um teto de preço, aprovado pelo governo para proteger o consumidor. A operadora reconhece que o teto não paga uma usina nova. Se o preço não cobre a obra, ninguém constrói."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas, sem o teto, a conta do leilão dobraria. Alguém ia pagar isso."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É verdade. Pela estimativa da operadora, iria de dezesseis para trinta e dois bilhões de dólares. Tá, o teto também tem um motivo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então volta para o dia quente. Quem desliga primeiro?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A proposta da operadora é que seja o data center. Quem chegar sem trazer a própria energia aceita ser cortado antes das casas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso já vale?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ainda não. O regulador rejeitou uma primeira versão em outubro, e ela está sendo refeita."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Gostei da ideia, mas não acho que ela termine na porta do data center. Dentro dele tem o sistema de alguém. Pode ser de um hospital."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso eles têm gerador. Neste ano, a operadora pediu nove vezes ao governo uma ordem de emergência, e uma das coisas que essa ordem permite é usar os geradores dos data centers."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nove vezes em um ano não é emergência, é rotina."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E um dos pontos mais apertados é o norte da Virgínia, uma das maiores concentrações de data centers que existem. A operadora avisou que, em áreas com pouca infraestrutura, pode haver corte controlado já no verão de dois mil e vinte e sete. O verão deles, no meio do ano."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Corte para as pessoas?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para clientes em geral, como último recurso. E é importante não exagerar: em condições normais, ela espera dar conta da demanda. O que cresceu foi o risco."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mesmo assim, se eu tivesse um sistema importante hospedado lá, já saberia o que perguntar ao fornecedor. O gerador aguenta quantas horas?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E mais uma: se esse prédio parar, o sistema sobe em outra região? Muita gente responde que sim. Pouca gente testou em um dia de pico."
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-ataques-ambientes-de-teste",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "Ataques com IA miram os ambientes de teste, e a Cloudflare conta um caso passo a passo",
+      "resumo": "A Cloudflare diz que os pedidos de socorro à sua equipe de resposta a incidentes subiram 3.000% desde 1º de dezembro. Segundo a empresa, invasores usam agentes de IA e procuram primeiro ambientes de homologação, desenvolvimento e teste, menos protegidos do que a produção. Em um caso real, contado sem o nome da vítima, o site principal resistiu por 3,5 horas. Depois, o invasor achou endereços públicos de prévia de código, numerados em sequência, com mais de 4.200 relatórios de teste, e um segundo endereço do mesmo sistema, sem proteção, de onde copiou 141 sessões de usuários. Por fim, voltou com um token de API válido e ficou dez horas na conta; o acesso esbarrou em limites de requisições, mas não foi revogado. O percentual mede chamados a uma única empresa, que vende proteção contra esse tipo de ataque; antes de dezembro, eram um ou dois pedidos por dia, segundo o Cybersecurity Insiders.",
+      "porQueImporta": "Ambiente de teste costuma ter cópia de dados e credenciais reais, com menos vigilância. Inventariar endereços públicos e exigir login neles é uma medida que não depende de comprar nada.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Cloudflare",
+          "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+          "publicadoEm": "2026-12-22"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "Cybersecurity Insiders",
+          "url": "https://www.cybersecurity-insiders.com/cloudflare-reports-a-3k-percent-surge-in-ai-powered-cyberattacks-raising-concerns-over-global-cybersecurity/",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "O invasor nem insiste na porta da frente: ele entra pelo ambiente de teste.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Outro assunto agora: segurança. Sabe aquele site de teste que a equipe criou, usou duas semanas e esqueceu no ar? Tem gente procurando por ele. Ou melhor, tem agente de inteligência artificial procurando."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem conta é a Cloudflare, que protege uma boa fatia dos sites do mundo. Ela publicou o passo a passo de um ataque real, sem dizer o nome da vítima."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a história começa bem para a vítima."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Começa. O invasor passou três horas e meia no site principal, tentando as falhas mais conhecidas. Não entrou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Porta trancada, alarme ligado. Fim?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele deu a volta na casa. Essa empresa fazia uma coisa comum: cada mudança no código ganhava um endereço próprio na internet, para a equipe ver como ficou antes de publicar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma prévia. Isso é ótimo para trabalhar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É. Só que os endereços eram públicos e numerados. Um, dois, três..."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ah, não. Aí é só contar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E contar é o que um programa faz melhor. Lá dentro havia mais de quatro mil relatórios de teste e documentação interna."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Relatório de teste parece papel de rascunho. Só que rascunho conta como o sistema funciona por dentro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Depois veio a parte que eu achei pior. O sistema tinha dois endereços. O oficial, com toda a proteção na frente, e o que a plataforma de hospedagem cria sozinha, sem proteção nenhuma. Os dois davam no mesmo lugar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma porta blindada e, do lado, a mesma casa sem parede."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por ali, ele copiou cento e quarenta e uma sessões de usuários. Sem precisar de senha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E ninguém viu?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O relato não diz. O que diz é que, menos de cinco horas depois, ele voltou com uma credencial válida, dessas que um sistema usa para falar com outro. E ficou dez horas lá dentro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dez horas? Isso é mais do que um expediente!",
+          "estilo": "espantada"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele chegou a bater no limite de requisições. O sistema mandou ir mais devagar. Só não cancelou o acesso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o alarme tocou, e a resposta foi: por favor, roube com calma.",
+          "estilo": "irônica"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu defenderia o limite. Sem ele, o estrago costuma ser maior e mais rápido."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tudo bem, o limite ajudou. Mas ele também era um aviso, e ninguém tratou como aviso."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nisso você tem razão. Um mesmo acesso batendo no teto por horas devia acordar alguém."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, o número que rodou o mundo. A Cloudflare diz que os pedidos de socorro subiram três mil por cento desde o começo de dezembro. Eu desconfio de porcentagem com três zeros."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Faz bem. Antes, segundo um executivo da empresa, eram um ou dois pedidos por dia. Subir três mil por cento a partir daí dá algumas dezenas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Continua sendo muito para uma equipe. Mas não quer dizer que os ataques no mundo cresceram trinta vezes."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quer dizer que o telefone deles tocou trinta vezes mais. E a empresa vende justamente a proteção. No mesmo texto, apresenta um produto novo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então dá para jogar fora a propaganda e ficar com a história?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu ficaria. A lista de tarefas que sai dela não exige comprar nada. Primeira: descobrir quantos endereços da empresa estão abertos na internet, contando os esquecidos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Essa já deve dar susto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segunda: ambiente de teste pede login, como qualquer outro. E terceira: olhar o que as mensagens de erro contam. Para um agente, cada erro detalhado é uma dica do que mudar na próxima tentativa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que ironia. A gente passou anos pedindo mensagem de erro mais clara."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pode continuar clara. No registro interno, para a equipe. Para quem está do lado de fora, basta um \"não deu certo\"."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E, se o site de teste é daquele projeto que acabou em março, tem uma solução mais barata ainda. Desliga."
+        }
+      ]
+    },
+    {
+      "id": "caism-unicamp-ransomware-radioterapia",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Ataque hacker adia sessões de radioterapia no Hospital da Mulher da Unicamp",
+      "resumo": "Um ataque de ransomware, identificado no domingo (20/12), atingiu um computador que integra o sistema de um acelerador linear do Caism, o Hospital da Mulher da Unicamp, em Campinas. As sessões de radioterapia marcadas entre 21 e 23 de dezembro foram remarcadas. Segundo a Unicamp, não houve perda de arquivos nem vazamento de dados, o computador foi restaurado com cópias de segurança e a mudança não compromete o planejamento clínico. A origem do ataque está sendo investigada. O hospital atende só pelo SUS e é referência para 42 municípios.",
+      "porQueImporta": "O ataque a um único computador parou um tratamento de câncer. O backup permitiu recuperar a máquina, mas não evitou os dias de espera.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "CBN Campinas",
+          "url": "https://cbncampinas.com.br/2026/12/ataque-cibernetico-suspende-temporariamente-radioterapia-no-caism-em-campinas/",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/seguranca/ataque-hacker-contra-hospital-afeta-sessoes-de-radioterapia-no-interior-de-sp/",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "Terra",
+          "url": "https://www.terra.com.br/noticias/brasil/cidades/ataque-hacker-atinge-hospital-da-unicamp-que-atende-quase-5-milhoes-de-pessoas-no-interior-de-sp,cc41d8e50bab49c74cf0680c949c0cfb4ywdiwct.html",
+          "publicadoEm": "2026-12-23"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Em Campinas, um ataque hacker adiou sessões de radioterapia.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O Hospital da Mulher da Unicamp, em Campinas, teve que remarcar sessões de radioterapia nesta semana. O motivo foi um ataque hacker, identificado no domingo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pacientes com câncer, na semana do Natal."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E bastou um computador. Ele faz parte do sistema do acelerador linear, a máquina que aplica a radiação. Os criminosos travaram os dados desse computador."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É o tal do ransomware: embaralha tudo e cobra para devolver."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. As sessões de segunda até ontem foram suspensas, e as pacientes estão sendo chamadas para novas datas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E os dados delas?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Unicamp diz que não houve vazamento nem perda de arquivos. Havia cópia de segurança, e a equipe restaurou o computador a partir dela."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o backup funcionou."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Funcionou, e mesmo assim foram três dias de agenda remarcada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É a parte que se esquece. Ter a cópia responde se dá para voltar. Não responde em quanto tempo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo a universidade, a mudança de datas não compromete o plano de tratamento. A origem do ataque ainda está sendo investigada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E é um hospital que só atende pelo SUS, referência para mais de quarenta cidades. Não tem uma clínica ao lado para onde mandar todo mundo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para quem cuida de sistema, fica a pergunta: qual é o computador que, sozinho, para o atendimento? Às vezes, é um que nem aparece na lista dos importantes."
+        }
+      ]
+    },
+    {
+      "id": "ticket-cade-ifood-caju",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Dona da Ticket pede ao Cade que barre a compra da Caju pelo iFood",
+      "resumo": "A Edenred, dona da Ticket, pediu na terça-feira (22/12) para entrar no processo do Cade que analisa a compra da Caju pelo iFood, anunciada em outubro por mais de R$ 1,2 bilhão. Ela defende a reprovação ou, como alternativa, a separação do iFood Benefícios do resto do grupo. Alega que o iFood usa a força no delivery para subsidiar o negócio de benefícios, com vantagens como o Clube iFood gratuito, e projeta que ele lideraria o setor em 2027, com cerca de 20%. A associação do setor fez pedido semelhante. O iFood diz que as associadas da entidade concentram mais de 80% do mercado, que o negócio aumenta a competição e que uma nota técnica do Cade, em outubro, não viu indícios de práticas anticompetitivas.",
+      "porQueImporta": "A decisão pode mudar quem fornece o vale-refeição de milhões de trabalhadores e o quanto um aplicativo dominante pode usar um serviço para crescer em outro.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "NeoFeed",
+          "url": "https://neofeed.com.br/negocios/dona-da-ticket-reforca-ofensiva-no-cade-contra-compra-da-caju-pelo-ifood/",
+          "publicadoEm": "2026-12-23"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "A dona da Ticket quer barrar o iFood na briga pelo vale-refeição.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O seu vale-refeição virou assunto de defesa da concorrência. O iFood quer comprar a Caju, de cartões de benefícios, por mais de um bilhão de reais. A dona da Ticket pediu ao Cade que não deixe."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O Cade é o órgão que decide se uma compra dessas prejudica a concorrência. E a Ticket é concorrente direta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Interessadíssima, portanto. Mas o argumento dela merece ser ouvido. Quem recebe o vale do iFood ganha de graça o clube de descontos do aplicativo. A Ticket diz que não tem como oferecer algo parecido, porque não tem um aplicativo de entrega."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para o trabalhador, desconto é bom."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Hoje é. O receio é o que acontece depois, se os outros não conseguirem acompanhar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o iFood responde como?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que quem domina esse mercado são as empresas antigas, com mais de oitenta por cento. E que elas usam o Cade para se proteger de quem chegou agora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Também tem lógica. O curioso é que a Ticket calcula que o iFood com a Caju teria uns vinte por cento em dois mil e vinte e sete."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E que isso já bastaria para liderar. O iFood lembra ainda que, em outubro, uma nota técnica do próprio Cade não viu sinal de prática anticompetitiva dele nesse mercado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então a Ticket quer tudo ou nada?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem um plano B: aprovar a compra, mas com o negócio de vales separado do resto do iFood. O Cade ainda vai decidir."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com três milhões de usuários no meio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que só querem saber se o cartão passa no almoço.",
+          "estilo": "bem-humorada"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-bloqueio-matematica",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "Matemáticos reclamam que o novo Claude se recusa a ajudar em pesquisas",
+      "resumo": "Matemáticos disseram ao The Verge que as proteções do Claude Opus 5.6, lançado na segunda-feira (21/12), bloqueiam perguntas sem relação com criptografia. Em um teste preliminar, um doutorando da ETH de Zurique disse que o modelo recusou metade das questões de um conjunto de problemas de matemática. A Anthropic afirma que as barreiras são propositalmente rígidas, porque avanços em certas áreas poderiam ajudar a quebrar a criptografia da internet. Elas valem para a maior parte da pesquisa em criptografia, teoria dos números, complexidade e algoritmos quânticos, e desviam pedidos para o Opus 5.5. A empresa diz que pretende reduzir os bloqueios indevidos, sem dar prazo.",
+      "porQueImporta": "Quem adota um modelo novo precisa testar também o que ele passou a recusar, e não só o que ele faz melhor.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "Anthropic",
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "publicadoEm": "2026-12-21"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Matemáticos reclamam: o novo Claude se recusa a ajudar na pesquisa.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O Claude Opus cinco ponto seis, lançado na segunda-feira, irritou os matemáticos. Eles contaram ao site The Verge que o modelo se recusa a ajudar em pesquisas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Antes de continuar, o aviso: quem escreve o nosso roteiro é o Claude, da Anthropic. As nossas vozes são do Google."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aviso dado. A recusa é de propósito. A segurança da internet, do banco à mensagem privada, depende de contas que ninguém sabe resolver depressa. A Anthropic teme que o modelo ajude alguém a descobrir um atalho."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É um medo razoável. O problema é a peneira. Ela barra o perigoso e barra muita coisa que não tem nada a ver."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um doutorando de Zurique fez um teste preliminar com uma coleção de problemas de matemática. Segundo ele, o modelo recusou metade. E quase nenhum era de criptografia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para quem paga e trabalha com isso, é comprar uma calculadora que se ofende com a pergunta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo a empresa, na maioria dos casos o pedido é desviado para um modelo anterior."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que não é o modelo que foi anunciado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É justo. A Anthropic admite que a barreira está rígida e que pode atrapalhar trabalho legítimo. Diz que prefere começar assim e afrouxar depois."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Depois quando?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não deu prazo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a lição serve para qualquer troca de modelo: antes de mudar, rode as suas perguntas de sempre."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Todas. Inclusive as que o antigo respondia sem reclamar."
+        }
+      ]
+    },
+    {
+      "id": "tesla-cybercab-primeiro-dono",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Tesla entrega o primeiro Cybercab, sem volante nem pedais, a um comprador particular",
+      "resumo": "A Tesla entregou na quarta-feira (23/12), em Austin, o primeiro Cybercab a um comprador particular, Matt Holm, presidente do clube local de donos de Tesla. Segundo a empresa, o carro foi sozinho até a casa dele. O modelo de dois lugares custa um pouco menos de US$ 30 mil (as fontes citam US$ 29.990 e US$ 29.995), exige assinatura de US$ 299 por mês e só roda nas áreas aprovadas para o serviço de robotáxi da empresa. O contrato proíbe uso comercial. Para entrar na garagem, o dono usou um controle na tela. A NHTSA, agência americana de segurança viária, investiga se o veículo cumpre as normas, que exigem itens como pedal de freio.",
+      "porQueImporta": "É um teste de até onde vai a posse de um produto que depende de assinatura, de mapa e de autorização do fabricante para funcionar.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "Electrek",
+          "url": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/",
+          "publicadoEm": "2026-12-23"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "A Tesla entregou um carro sem volante. E o dono precisou manobrar.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A Tesla entregou ontem o primeiro carro sem volante e sem pedais a um comprador particular, no Texas. Segundo a empresa, ele foi sozinho da fábrica até a casa do dono."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Até a casa. Até a garagem, não."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pois é, essa parte é a minha favorita. Para subir a entrada, o dono abriu um controle na tela, tipo videogame, e manobrou o carro na velocidade de uma caminhada.",
+          "estilo": "divertida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É o Cybercab, de dois lugares, por pouco menos de trinta mil dólares. Mais uma assinatura de duzentos e noventa e nove dólares por mês."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E sem a assinatura?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele não anda."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a pessoa compra o carro e aluga o motorista."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com cláusulas. Ele só roda nas regiões onde a Tesla opera os robotáxis, e o contrato proíbe uso comercial."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas a promessa não era o carro trabalhar enquanto o dono dorme?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Era. Por enquanto, os dois dormem. <short pause> E a agência americana de segurança no trânsito investiga se o carro cumpre as normas, que pedem coisas como pedal de freio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Investigar não é condenar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não é. A Tesla certificou o veículo, e a agência quer ver em que dados ela se baseou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E ainda tem uma aposta no meio. Um youtuber famoso prometeu raspar a cabeça se a Tesla entregasse esse carro, por até trinta mil dólares, antes de dois mil e vinte e sete."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Faltavam oito dias."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ele já postou a foto de uma máquina de cortar cabelo."
+        }
+      ]
+    },
+    {
+      "id": "pg-statviz-esperas-por-trava",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "pg_statviz 1.3 mostra as esperas por trava no PostgreSQL 19",
+      "resumo": "A versão 1.3 do pg_statviz, extensão gratuita que guarda retratos das estatísticas do PostgreSQL e os transforma em gráficos, ganhou um módulo de espera por travas para o PostgreSQL 19. Ele usa a visão pg_stat_lock e mostra, por tipo de trava, quantas esperas houve por minuto e a duração média. Só entram esperas mais longas que o deadlock_timeout. Como são contadores, aparecem também as esperas que começaram e terminaram entre dois retratos. A instalação não exige reiniciar o servidor. A versão corrige ainda taxas de leitura e escrita infladas nos PostgreSQL 16 e 17.",
+      "porQueImporta": "Lentidão por disputa de trava costuma sumir antes de alguém olhar. Um histórico permite relacionar a espera com o horário e com a mudança que a causou.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "PostgreSQL",
+          "url": "https://www.postgresql.org/about/news/pg_statviz-13-lock-wait-analysis-for-postgresql-19-in-time-for-the-holidays-3497/",
+          "publicadoEm": "2026-12-23"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "E uma ferramenta gratuita mostra quem ficou esperando na fila do banco de dados.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma ferramenta gratuita para o banco de dados PostgreSQL ganhou versão nova ontem. Ela ataca um mistério clássico: o sistema ficou lento às três da tarde e, às três e cinco, estava tudo normal."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E aí alguém diz que foi a rede."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<laugh> Sempre. Muitas vezes, foi trava. Quando dois processos querem mexer no mesmo dado, um espera o outro terminar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Fila de banheiro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É isso. O problema é que, quando alguém vai olhar, a fila já andou. A ferramenta se chama P G statviz. Ela tira retratos das estatísticas do banco, de tempos em tempos, e monta gráficos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas, se a fila durou um minuto entre um retrato e outro, ela não aparece na foto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Era assim que eu pensava também. Só que o módulo novo não fotografa a fila, ele lê um contador. Se o número subiu entre dois retratos, alguém esperou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ah, é a catraca, não a câmera."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Boa. Ele mostra quantas esperas houve por minuto e quanto duraram, em média. As curtinhas, de rotina, ficam de fora."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Serve para qualquer versão do banco?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Essa parte, só para o PostgreSQL dezenove. Mas quem está no dezesseis ou no dezessete tem um motivo para atualizar: a versão anterior exagerava as taxas de leitura e escrita."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, alguém pode ter pedido um disco mais rápido por causa de um gráfico errado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu conferiria antes de mandar a nota fiscal. E a instalação não exige reiniciar o banco."
+        }
+      ]
+    },
+    {
+      "id": "mit-atomo-sem-iluminar",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Físicos usam luz para \"ver\" um átomo sem iluminá-lo",
+      "resumo": "Pesquisadores do MIT e de outras universidades mediram o estado quântico de um único átomo sem apontar luz para ele. Fótons atravessam uma nuvem de átomos vizinha e viram polaritons, quase partículas que são parte luz e parte matéria e que interagem com o átomo de fora. Ao sair da nuvem, voltam a ser fótons, e a quantidade deles revela o estado do átomo. A medição leva dezenas de microssegundos, mais de cem vezes mais rápida que os métodos usuais, segundo os autores. O estudo saiu na Physical Review X. O uso em computadores quânticos ainda é uma possibilidade.",
+      "porQueImporta": "Ler o resultado sem destruí-lo é um dos gargalos dos computadores quânticos.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "MIT News",
+          "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
+          "publicadoEm": "2026-12-23"
+        },
+        {
+          "nome": "arXiv (versão preliminar do estudo)",
+          "url": "https://arxiv.org/abs/2601.06345",
+          "publicadoEm": "2026-01-09"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "E dá para enxergar um átomo no escuro, sem acender a luz em cima dele.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Hora da curiosidade! Imagina um quarto totalmente escuro. Você aponta a lanterna para a parede da esquerda e, por causa disso, descobre o que está no canto direito, onde a luz não bateu.",
+          "estilo": "animada"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No meu mundo, isso se chama adivinhar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "No mundo dos átomos, físicos do MIT conseguiram. Eles descobriram o estado de um único átomo sem jogar luz nele."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E por que não acender a luz de uma vez?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Porque o átomo é tímido. No mundo quântico, medir costuma estragar o que você queria medir."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tá, mas a luz passa longe dele. Como é que ela fica sabendo?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí está o truque. A luz atravessa uma nuvem de outros átomos, ali do lado. Lá dentro, ela vira uma mistura de luz com matéria. E essa mistura sente a presença do vizinho."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então ela sai da nuvem diferente de como entrou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Sai. Eles contam quanta luz passou e, pela conta, sabem em que estado o átomo está. Um dos autores comparou assim: é como se alguém, a uma hora de distância, iluminasse a própria parede e descobrisse algo sobre ele, sentado no escritório."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Como vizinho, eu acharia preocupante."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<laugh> Como computador quântico, você ia adorar. Ler o resultado sem destruir é um dos gargalos dessas máquinas. E, segundo os autores, esse jeito é mais de cem vezes mais rápido que o usual.",
+          "estilo": "rindo"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Já funciona em um computador desses?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ainda não. Foi um átomo só, no laboratório. O uso no computador é o que eles esperam que venha depois."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um átomo, sem ser incomodado. Já é mais sossego do que muita gente vai ter na ceia de hoje."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Principalmente quem ficou de plantão. Um beijo para vocês!",
+          "estilo": "calorosa"
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até amanhã."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Até amanhã. E confira o que os seus agentes fizeram durante a noite.",
+      "estilo": "calorosa"
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "Tecnoblog",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Grafana e k6",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Washington Times",
+      "motivo": "A matéria sobre a PJM respondeu com erro 403; usamos o comunicado oficial e outras fontes."
+    }
+  ]
+}
