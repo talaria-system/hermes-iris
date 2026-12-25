@@ -1,0 +1,922 @@
+{
+  "versao": 1,
+  "data": "2026-12-25",
+  "titulo": "Os óculos que a Holanda proibiu e o agente que não perguntou quantos croissants",
+  "resumo": "A Justiça da Holanda proíbe a Meta de vender óculos com câmera, e um teste do Google DeepMind mostra que agentes de IA erram porque não perguntam o que falta. Nas rápidas, PaperCut, chips e China, a IA do Piauí, uma falha no Windows e o fundo da SK Hynix; na curiosidade, a Apollo 8.",
+  "janela": {
+    "inicio": "2026-12-24T05:30:00-03:00",
+    "fim": "2026-12-25T05:30:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Bom dia, e feliz Natal! Hoje é sexta-feira, vinte e cinco de dezembro. Eu sou o Hermes.",
+      "estilo": "animado, natural"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje.",
+      "estilo": "calorosa, sorrindo"
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: eu e a Íris somos vozes de inteligência artificial. O texto completo e o link de cada fonte estão na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Recado dado. Agora, vamos às notícias!",
+      "estilo": "animada"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Chegou a hora das rápidas."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Uma de cada vez, sem enrolar. Vamos lá!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "holanda-proibe-oculos-meta",
+      "tipo": "destaque",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Justiça da Holanda proíbe a Meta de vender óculos com câmera no país",
+      "resumo": "O tribunal de Amsterdã proibiu a Meta, em decisão provisória de 24/12, de oferecer seus óculos inteligentes na Holanda, diretamente ou por terceiros. Também proibiu o uso de imagens e sons captados pelos óculos que identifiquem moradores do país, inclusive para treinar IA, enquanto não houver base legal. A multa é de € 100 mil por dia, até € 10 milhões para cada proibição, e só começa a contar em 18/01/2027. A ação foi movida pelas fundações Offlimits e The Firewall. Uma associação de consumidores moveu processo paralelo. Os pedidos contra a fabricante Luxottica foram rejeitados. A decisão considerou que a câmera é discreta e que a Meta não provou a eficácia da luz de gravação. Citou reportagem do Telegraaf sobre centenas de mulheres filmadas às escondidas, com imagens em um grupo de Telegram de 32 mil membros. Reconheceu que há usos legítimos, como o de jornalistas e o de pessoas com deficiência visual. A Meta diz que a avaliação está errada e que vai recorrer.",
+      "porQueImporta": "A Justiça tratou o desenho do produto como responsabilidade do fabricante, e não só de quem usa. Quem cria ou compra dispositivos com câmera e microfone precisa pensar em quem está do outro lado da lente.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Tribunal de Amsterdã (comunicado)",
+          "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "Tribunal de Amsterdã (decisão)",
+          "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12601",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "g1",
+          "url": "https://g1.globo.com/tecnologia/noticia/2026/12/24/justica-da-holanda-manda-meta-suspender-vendas-de-oculos-inteligentes-por-risco-a-privacidade.ghtml",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/personal-tech/2026/12/24/dutch-court-bans-meta-pervert-glasses/5318437",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "A Holanda proíbe a Meta de vender óculos com câmera.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A primeira notícia vem da Holanda. A Justiça proibiu a Meta de vender no país os óculos que filmam. E teve uma cena boa no tribunal: um dos advogados que pediam a proibição foi à audiência usando os óculos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para provar que funcionam?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para provar que ninguém repara. A decisão registra isso: a câmera não era claramente visível."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<chuckle> É o tipo de prova que dispensa slide.",
+          "estilo": "divertida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E derruba um argumento da Meta. A empresa dizia que a câmera fica bem à vista, na frente da armação. A Justiça respondeu com o site da própria Meta, que anuncia óculos com cara de óculos normais e tecnologia discreta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas eles têm uma luzinha que acende quando estão gravando. Isso não conta?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Conta pouco. O tribunal disse que a Meta não mostrou nenhum teste provando que as pessoas percebem a luz. E a autoridade holandesa de proteção de dados testou óculos desse tipo. Em quase todos, era difícil de ver."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem um ponto anterior a esse. Digamos que eu veja a luz. Eu estou na praia, ela acendeu. E aí?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí você sabe que está sendo filmada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Sei. Não quer dizer que eu deixei. A decisão fala exatamente isso: ver a luz não é concordar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E a praia não é hipótese. O processo cita uma reportagem sobre centenas de mulheres filmadas às escondidas, em praias, festivais e supermercados. As imagens foram parar em um grupo de Telegram com trinta e dois mil membros."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Trinta e dois mil. <short pause> É gente demais para chamar de caso isolado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Meta não negou que isso acontece. O que ela diz é que a culpa é de quem filma. Um grupo muito pequeno, segundo a empresa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Olha, nisso eu dou um pedaço de razão. Com o celular também dá para filmar alguém escondido, e ninguém proibiu o celular."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Meta usou essa comparação. Citou celular e câmera de carro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E perdeu. O tribunal disse que cada aparelho tem um uso e um impacto. O dos óculos é que a câmera já fica apontada para quem você olha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tá, isso muda. E muda para todo mundo em volta, porque agora qualquer pessoa de óculos pode ser uma câmera. Sou eu que tenho que ficar conferindo a armação dos outros."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Esse foi um dos pontos centrais. A Justiça disse que as pessoas deixam de ficar à vontade, porque nunca sabem se tem uma câmera ali."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só que tem quem precise desses óculos. Uma pessoa cega pode pedir para eles descreverem o que está na frente. A própria Meta lembrou isso ontem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A decisão reconhece. Fala em pessoas com deficiência visual e em jornalistas investigando algo de interesse público. Mas diz que a Meta não vende para esse público em particular. Vende para qualquer um, para o dia inteiro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ainda acho ruim. Quem usa direito perde junto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Perde, por enquanto. Eu também não vejo saída boa para essas pessoas nesse texto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E as imagens que já foram gravadas?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem uma segunda proibição para isso. A Meta não pode usar gravações que identifiquem moradores da Holanda, nem para treinar inteligência artificial, enquanto não tiver uma base legal. Segundo o tribunal, ela não explicou qual seria."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quanto custa desobedecer?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Cem mil euros por dia. Mas a multa só começa a contar em dezoito de janeiro. O tribunal levou em conta as festas de fim de ano."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que delicadeza."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E a decisão é provisória. A Meta disse que a avaliação está errada, que os óculos protegem a privacidade mais do que qualquer celular, e que vai recorrer."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Vale só na Holanda, então. Mas a pergunta serve em qualquer lugar: se a luzinha não basta, o que bastaria?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O tribunal deu pistas. Reclamou que os óculos gravam em qualquer lugar, sem limite, e não borram o rosto de ninguém."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então dá para fazer diferente. Só que aí talvez não venda tanto como óculos normal."
+        }
+      ]
+    },
+    {
+      "id": "multiverse-agentes-nao-perguntam",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "Teste do Google DeepMind mostra agentes de IA que não perguntam o que falta",
+      "resumo": "O MultiVerse, teste do Google DeepMind com parceiros, coloca agentes de IA em cópias de 35 serviços, como e-mail, agenda e mensagens, com 809 ferramentas. Foram 12 modelos, cinco programas de execução e 71.280 tentativas. A melhor combinação, o GPT-6 Astra com o OpenHands, acertou 70,0% em média. O melhor modelo aberto, o Kimi K3, chegou a 52,4%. Nas tarefas em que faltava uma informação que só o usuário tinha, 29,5% das tentativas terminaram sem nenhuma consulta a ele. Dessas, só 4,7% deram certo, contra 50,5% quando houve resposta do usuário. A proporção de consulta foi de 47,7% (Gemini 3.5 Flash) a 96,2% (Astra). A média de acerto de todos foi de 49,2%, e só 32,9% das tarefas deram certo nas três repetições. O artigo é de 27/11/2026, uma prévia sem indicação de revisão por pares, e foi noticiado pelo The Decoder em 25/12.",
+      "porQueImporta": "Quem entrega tarefas a agentes precisa testar se eles param para perguntar e repetir o mesmo teste mais de uma vez. O programa em volta do modelo também muda o resultado.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+          "publicadoEm": "2026-12-25"
+        },
+        {
+          "nome": "arXiv (artigo original)",
+          "url": "https://arxiv.org/html/2611.37957",
+          "publicadoEm": "2026-11-27"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "Agente de inteligência artificial erra porque não pergunta.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Agora, um estudo do fim de novembro, que virou notícia hoje, sobre agentes de inteligência artificial, aqueles programas que executam tarefas por você. Começa em uma padaria. De mentira, montada para o teste."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Já gostei."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma cliente quer acrescentar pães e croissants à encomenda. Quem usa o agente pede: anota aí e avisa a cliente. Só não diz quantos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o agente pergunta quantos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Em uma das tentativas, sim. Seis pães e vinte e quatro croissants. Anotou, conferiu, programou o alarme do preparo e mandou a mensagem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E na outra?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Anotou um de cada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<laugh> Um croissant! A cliente ia adorar.",
+          "estilo": "divertida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Sem perguntar nada. O detalhe é que era o mesmo modelo de inteligência artificial nas duas vezes. O que mudou foi o programa em volta dele, que organiza as ferramentas e as mensagens."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pera. Então eu troco esse programa e a padaria funciona?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nesse caso, funcionou. Na média, não. Eles testaram cinco programas desses, e nenhum foi melhor sempre. Ajudava um modelo e atrapalhava outro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Antes de continuar, o aviso: a pesquisa é do Google DeepMind. As nossas vozes são do Google, e o roteiro é escrito pelo Claude, da Anthropic, que tem modelos nesse teste."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Bem lembrado. E quem ficou na frente foi um modelo da OpenAI, com setenta por cento de acerto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Setenta é o melhor?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O melhor de doze. São tarefas em cópias de e-mail, agenda, planilha, mensagem. O melhor modelo aberto, que qualquer um pode baixar, ficou em cinquenta e dois."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas me incomoda chamar de erro da máquina. Quem não disse a quantidade foi a pessoa. Se eu peço mal, recebo mal."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu pensaria igual, se o agente não tivesse sido avisado. Só que a instrução dizia: procure nos aplicativos e, se não achar, pergunte."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ah. Aí não tem desculpa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mesmo assim, em quase trinta por cento das tentativas desse tipo, ele terminou sem perguntar nada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E deu certo alguma vez, no chute?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Menos de cinco em cada cem. Quando a pessoa era consultada e respondia, acertava metade."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só metade? Então perguntar ajuda, mas não resolve."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não resolve. Às vezes o agente só fala com a pessoa para dizer que terminou, com um valor chutado. E tem o contrário: um deles fez mais de cento e cinquenta consultas aos aplicativos atrás de uma informação que só a pessoa tinha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cento e cinquenta! Isso é o colega que revira o escritório inteiro para não ter que falar com você."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E, com outro programa em volta, esse mesmo modelo perguntou e teve a resposta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O que mais me preocupa é o croissant, não o colega. Porque o um de cada parece certo. Está na planilha, no lugar certo, com o nome da cliente. Quem confere por cima, aprova."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso o teste confere a planilha no final, e não só o que o agente diz que fez. Dá para copiar essa ideia. Tire de propósito uma informação do pedido e veja se ele para."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma vez só?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não. Repita. Na média de todos os modelos, eles acertavam quase metade das tentativas. Mas acertar a mesma tarefa três vezes seguidas, só em um terço dos casos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Essa é a conta que eu faria antes de soltar um agente na minha caixa de entrada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma ressalva: são serviços simulados, e o usuário também é simulado, feito para só contar o que falta quando alguém pergunta. Gente de verdade às vezes percebe e corrige."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou responde \"tanto faz\"."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí nem o melhor modelo salva a encomenda."
+        }
+      ]
+    },
+    {
+      "id": "papercut-correcao-dia-28",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "PaperCut pede que servidores de impressão saiam da internet até a correção de segunda-feira",
+      "resumo": "A PaperCut, de programas de gestão de impressão, avisou em 24/12 que servidores NG e MF expostos à internet estão sendo atacados por falhas ainda sem correção. Segundo a empresa, os invasores usam IA para montar ataques de várias etapas. As versões 26.0.8 e 25.0.15 saem em 28/12 às 23h UTC (20h de Brasília). Até lá, a orientação é bloquear o acesso pela internet, procurar sinais de invasão e preparar a atualização. As versões 26.0.7 e 25.0.14 são afetadas, e as correções não chegarão à versão 24 ou anteriores. PaperCut Hive, Pocket, Mobility Print e Print Deploy não são afetados. A Anthropic está entre quem relatou as falhas.",
+      "porQueImporta": "Há ataque em andamento e a correção só chega na segunda à noite. Quem usa o programa precisa agir no feriado.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Servidor de impressão vira alvo, e a correção só sai na segunda.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "PaperCut. Se a sua empresa ou a sua faculdade controla as impressões com esse programa, alguém precisa olhar o servidor hoje."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Hoje, no Natal?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Hoje. A fabricante avisou que servidores ligados à internet estão sendo atacados, por falhas que ainda não têm correção."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E quando ela chega?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Segunda-feira, às oito da noite, no horário de Brasília. Até lá, o pedido é fechar todo o acesso ao servidor pela internet."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Avisar antes de ter o remédio parece estranho. Mas eu entendo. Segundo a empresa, depois que uma correção sai, robôs levam de um a dois dias para descobrir a falha e transformar em ataque."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o aviso é para a equipe já estar a postos na segunda."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. E quem está na versão vinte e quatro ou mais antiga tem um problema maior, porque a correção não vai chegar para elas. Tem que mudar de versão."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A empresa diz também que os invasores usam inteligência artificial para montar ataques de várias etapas. Detalhe técnico, só depois da atualização."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um aviso nosso: a Anthropic, que faz o Claude, está entre quem relatou as falhas. E o Claude escreve este roteiro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Enquanto espera, dá para procurar sinais de invasão. Conta de administrador que ninguém criou, por exemplo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Se achar, não basta apagar a conta. A orientação é refazer o servidor do zero, a partir de um backup limpo."
+        }
+      ]
+    },
+    {
+      "id": "trump-lei-chips-china",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Trump diz que vai assinar a lei que aperta o acesso da China a chips de IA",
+      "resumo": "O presidente dos EUA, Donald Trump, disse à NBC News em 24/12 que vai assinar o projeto que restringe o acesso da China a chips de IA americanos, embora ache que ele \"pode causar muitos problemas\". O texto foi aprovado por unanimidade no Congresso e enviado a ele em 21/12. O pacote reúne três propostas: verificação da localização dos chips exportados e aviso de suspeita de desvio (CHIP Security Act); mais fiscalização do Congresso sobre as exportações (AI Overwatch Act); e pressão para que aliados adotem restrições semelhantes (MATCH). A China diz que a lei prejudica as relações entre os países e que \"responderá com firmeza\". Na véspera, os dois governos haviam prorrogado por seis meses a trégua comercial. A União Europeia também demonstra preocupação.",
+      "porQueImporta": "A regra pode mudar como os chips de IA são vendidos e rastreados em vários países, com risco de retaliação chinesa.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "g1",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/24/trump-diz-que-assinara-lei-que-restringe-acesso-da-china-a-chips-de-ia-dos-eua.ghtml",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "g1 (posição da China)",
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/24/china-firmeza-lei-eua-restringe-exportacoes-chips.ghtml",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "Trump diz que assina a lei dos chips, e a China promete resposta.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Chips de inteligência artificial. O presidente Donald Trump disse ontem que vai assinar uma lei que aperta o acesso da China aos chips americanos. E disse, na mesma entrevista, que ela pode causar muitos problemas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Assina reclamando."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O Congresso aprovou por unanimidade. Fica difícil vetar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A parte que me chamou a atenção é a do rastreamento. A lei prevê um jeito de conferir onde está cada chip exportado. A ideia é combater o contrabando."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tipo rastrear encomenda, só que depois de entregue."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É por aí. E quem exporta tem que avisar se suspeitar de desvio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso pesa para quem compra em outros países também, não só na China?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pode pesar. Outra parte cobra dos aliados dos Estados Unidos restrições parecidas. Quem não acompanhar pode ter dificuldade para importar os chips."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a União Europeia já demonstrou preocupação. Do lado de lá, a China diz que a lei prejudica gravemente a relação entre os dois países e que vai responder com firmeza."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os defensores dizem que é segurança nacional: manter a vantagem americana e impedir uso militar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O curioso é a data. Na véspera, os dois governos tinham esticado a trégua comercial por mais seis meses."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Que resposta seria essa, a China não detalhou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a lei ainda não foi assinada. Por enquanto, é a palavra dele."
+        }
+      ]
+    },
+    {
+      "id": "piaui-soberano-2",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Piauí lança neste sábado o Soberano 2, IA em português para o serviço público",
+      "resumo": "O governo do Piauí lança em 26/12, às 10h, com transmissão ao vivo, o Soberano 2, nova versão do modelo de IA do projeto SoberanIA. Segundo o governo, ele passa a interpretar texto e imagem juntos e amplia a janela de contexto de 32 mil para 256 mil tokens. O pacote traz também o Soberano ASR 2, que transcreve fala com sotaques brasileiros, e o Curupira, que identifica conteúdo nocivo. A base de treinamento, chamada Lusofonia, foi de 573 bilhões para 764,4 bilhões de tokens em seis meses. A execução técnica é da DeepWin. Há 227 solicitações de órgãos públicos interessados, e a oferta aos contratantes está prevista para janeiro de 2027. As reportagens lidas não trazem testes independentes de desempenho.",
+      "porQueImporta": "É uma alternativa nacional, em português, para órgãos públicos que lidam com documentos longos e dados sensíveis. Falta ver testes independentes.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "180graus",
+          "url": "https://180graus.com/na-politica/rafael-fonteles-lanca-neste-sabado-26-o-soberano-2-nova-geracao-de-inteligencia-artificial-brasileira/",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "TV Sim Brasil",
+          "url": "https://tvsimbrasil.com.br/pi/piaui/tecnologia/noticia/2026/12/24/piaui-lanca-soberano-2-ia-administracao-publica",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "O Piauí lança amanhã uma nova inteligência artificial em português.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Do Piauí vem uma inteligência artificial feita para o serviço público. O governo do estado lança amanhã o Soberano dois, em uma transmissão ao vivo às dez da manhã."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Lançamento no sábado depois do Natal. Estão com pressa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ou com pouca concorrência. <chuckle> A novidade é que ele passa a ler texto e imagem na mesma consulta. E aguenta documentos oito vezes maiores do que a versão anterior, segundo o governo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para repartição, isso é o que interessa. Processo público não tem duas páginas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os servidores do estado já usam a ferramenta para consultar documentos e transcrever reuniões."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E tem um modelo só para fala, que promete entender os sotaques brasileiros. Esse eu queria ver em uma reunião com gente do país todo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem outro que identifica conteúdo nocivo, como discurso de ódio. O nome é Curupira."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O protetor da mata, agora de plantão no chat. Aprovado.",
+          "estilo": "divertida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Só que faltou uma coisa nas matérias que lemos: teste independente. Tudo o que temos sobre a qualidade dele vem do próprio governo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E mesmo assim já são mais de duzentos pedidos de órgãos públicos interessados."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Interesse em acesso, em teste ou em contrato. Não quer dizer que contrataram."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Boa. Para eles, a previsão é janeiro. Dá tempo de alguém de fora testar antes."
+        }
+      ]
+    },
+    {
+      "id": "windows-smb-sem-correcao",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "Falha no compartilhamento de arquivos do Windows ainda não tem correção, e as saídas têm custo",
+      "resumo": "A Microsoft publicou em 23/12 um aviso sobre a CVE-2026-126983, falha no SMB 3.1.1, o protocolo de compartilhamento de arquivos. Quem conseguir interceptar o tráfego de uma sessão com assinatura AES-GMAC pode forjar mensagens e ler, alterar ou apagar arquivos a que o usuário tem acesso. Afeta o Windows 11 (23H2 a 26H2) e o Windows Server 2022 e 2025. Não há exploração conhecida, e a empresa a considera menos provável. Enquanto a correção não sai, há três opções: exigir criptografia no SMB, que barra clientes sem SMB 3.0; tirar o AES-GMAC da lista de assinaturas, que pode causar tela azul com SMB sobre RDMA; ou desligar o SMB Multichannel, que reduz o desempenho com várias placas de rede. Com RDMA, só a primeira é indicada. O Samba já lançou versões corrigidas.",
+      "porQueImporta": "Cada solução temporária troca proteção por desempenho ou compatibilidade. Aplicar a errada pode derrubar o servidor.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "Falha no Windows: o remédio errado dá tela azul.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Windows. A pasta compartilhada do trabalho, aquela que todo mundo abre pela rede, tem uma falha ainda sem correção."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Qualquer um pode entrar nela?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não. O invasor precisa conseguir se colocar no meio da conexão. Se conseguir, pode ler, mudar ou apagar os arquivos daquela pessoa, sem ter senha do servidor."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então primeiro ele já tem que estar na rede. Isso me acalma um pouco."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Microsoft também diz que não conhece nenhum ataque usando a falha. O que complica são as saídas temporárias. São três, e cada uma cobra um preço."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Qual é o preço?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Exigir criptografia em tudo deixa de fora os equipamentos mais antigos. Desligar o uso de várias conexões ao mesmo tempo derruba a velocidade, em servidor com mais de uma placa de rede."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a terceira?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Trocar o método de assinatura das mensagens. Em servidores com um tipo de rede de alta velocidade, o R D M A, isso pode dar tela azul."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, dá para se proteger do ataque e derrubar o servidor sozinho."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Dá. Para quem usa essa rede, a recomendação é uma só: criptografia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eu faria o inventário antes de mexer em qualquer coisa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É a ordem que a Microsoft sugere. Afeta o Windows onze e os servidores de vinte e dois e vinte e cinco. A correção está sendo preparada, mas as matérias que lemos não trazem data."
+        }
+      ]
+    },
+    {
+      "id": "sk-hynix-fundo-ia",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "SK Hynix vai pôr US$ 10 bilhões em fundo de IA e chips em 2027",
+      "resumo": "A sul-coreana SK Hynix informou, em documento ao mercado publicado em 24/12, que vai aplicar US$ 10 bilhões em um fundo de IA e semicondutores com gestão externa. O dinheiro entra em parcelas trimestrais entre janeiro e dezembro de 2027. A empresa cita a participação no crescimento da IA e o retorno do investimento, mas dá poucos detalhes. A SK Hynix é a maior fabricante de HBM, a memória rápida usada em aceleradores de IA. Em outubro, disse a analistas que espera falta de memória até pelo menos 2030. Os preços sobem desde o fim de 2025, segundo o The Register.",
+      "porQueImporta": "Quem planeja comprar servidores ou computadores deve contar com memória cara por mais tempo. O anúncio não promete fábrica nova.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "texto": "Gigante da memória separa dez bilhões de dólares para inteligência artificial.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "SK Hynix, a coreana que fabrica memória para computador. Ela vai colocar dez bilhões de dólares em um fundo de inteligência artificial e chips, ao longo do ano que vem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem está pagando caro por memória ouviu isso e se animou. Eu me animei."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pode desanimar. Não é fábrica. É um fundo, administrado por gente de fora da empresa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então não sai um pente de memória a mais daí."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nada no anúncio promete isso. O documento fala em participar do crescimento da inteligência artificial e em melhorar o retorno do dinheiro. Em que ela vai investir, não informou."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Faz sentido para ela. A SK Hynix é a maior fabricante da memória rápida que vai nos chips de inteligência artificial, e essa memória está em falta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a falta vaza para o resto. A memória comum também é disputada por esses sistemas. Os preços sobem desde o fim do ano passado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Achei que fosse uma daquelas ondas. Falta, todo mundo fabrica, sobra, o preço cai."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Costumava ser. Desta vez, a própria empresa disse a analistas, em outubro, que espera falta até pelo menos dois mil e trinta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ela é parte interessada. Mas, se eu fosse planejar servidor para o ano que vem, não contaria com queda."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nem eu. Aquele computador antigo da gaveta acaba de ganhar uma segunda chance."
+        }
+      ]
+    },
+    {
+      "id": "apollo-8-teste-nuclear",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Foto da Apollo 8 parece mostrar uma bomba de hidrogênio explodindo em 1968",
+      "resumo": "Três fotos da Terra feitas pela Apollo 8 na volta da Lua, em 27/12/1968, parecem mostrar o clarão de um teste nuclear chinês de cerca de 3 megatons em Lop Nur. Quem divulgou o achado, em 22/12/2026, foi Nitarshan Rajkumar, da Anthropic, que o credita ao modelo Opus 5.6. Jeffrey Lewis, de Stanford e ex-funcionário da Anthropic, disse ao New York Times que hora, local e direção da câmera combinam. O teste era conhecido desde a época. A ligação com as fotos, não. O clarão mede cerca de um décimo de milímetro no filme. A NASA havia listado as fotos como sendo da ida. As análises detalhadas, de Viktor Bulybenko e Rupert Deese, foram feitas com ajuda de IA e não passaram por revisão externa. Há quem conteste nas redes.",
+      "porQueImporta": "Mostra como a IA pode cruzar arquivos enormes que ninguém teria tempo de comparar, e por que o achado ainda precisa de conferência independente.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Fstoppers",
+          "url": "https://fstoppers.com/historical/flash-1968-apollo-8-photo-appears-be-chinese-hydrogen-bomb-test-906175",
+          "publicadoEm": "2026-12-24"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/24/ciencia-e-espaco/ia-identifica-teste-nuclear-da-china-em-foto-de-1968-da-missao-apollo-8/",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "texto": "E um clarão escondido em uma foto da Apollo oito.",
+          "estilo": "ritmo de manchete"
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Hora da curiosidade. Na véspera do Natal de mil novecentos e sessenta e oito, três astronautas estavam na Apollo oito, em volta da Lua. Três dias depois, voltando para casa, fotografaram a Terra. E parece que pegaram uma bomba de hidrogênio explodindo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Parece? Dá para confundir?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No filme, o clarão tem um décimo de milímetro. Passa por poeira."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ah, então dá."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "São três fotos seguidas. Na primeira tem um ponto brilhante sobre o oeste da China. Na segunda, ele é menor. Na terceira, quase sumiu."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Poeira não vai se apagando. E a China testou uma bomba naquele dia?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Testou, e anunciou no dia seguinte. O New York Times deu a volta da nave e a bomba lado a lado na primeira página."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "As duas notícias juntas, e ninguém ligou uma à outra por cinquenta e oito anos!"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem ligou foi alguém da Anthropic, com o Claude Opus cinco ponto seis. O pedido ao modelo era por fotos espaciais de testes nucleares."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então cabe o aviso: o Claude, da Anthropic, também escreve este roteiro. Quem conferiu isso?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um especialista de Stanford disse que a hora, o lugar e a direção da câmera combinam. Mas essa pessoa já trabalhou na Anthropic. E as análises mais detalhadas usaram inteligência artificial e ainda não tiveram revisão de fora."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então ainda não dá para cravar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não. Um dos analistas chama de muito provável. E tinha mais um motivo para ninguém procurar: no registro da NASA, essas fotos estavam como sendo da ida."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Etiqueta errada na caixa de fotos. Isso acontece em toda família. Feliz Natal, gente!",
+          "estilo": "calorosa"
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até segunda."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Até segunda. E confira o que os seus agentes fizeram no fim de semana.",
+      "estilo": "calorosa"
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "Tecnoblog",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "The Decoder",
+      "motivo": "A matéria sobre o MultiVerse abriu só em parte, por ser para assinantes; os números vieram do artigo original."
+    }
+  ]
+}

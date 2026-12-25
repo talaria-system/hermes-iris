@@ -1,0 +1,12 @@
+{
+  "publicavel": true,
+  "conteudo": "31d5a7de99f712381a8ca812d1689fd4b24a8d378d8efa534b564a9d017da9a6",
+  "relatorio": {
+    "removidas": [],
+    "avisos": [
+      "Notícia holanda-proibe-oculos-meta: não deu para confirmar o link https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12601 (bloqueio, limite de acessos, erro do servidor ou demora). Mantida.",
+      "Notícia piaui-soberano-2: não deu para confirmar o link https://180graus.com/na-politica/rafael-fonteles-lanca-neste-sabado-26-o-soberano-2-nova-geracao-de-inteligencia-artificial-brasileira/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida."
+    ],
+    "palavras": 2792
+  }
+}
