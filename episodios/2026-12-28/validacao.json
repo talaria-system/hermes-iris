@@ -1,0 +1,13 @@
+{
+  "publicavel": true,
+  "conteudo": "f242dd8ea9d0a86744c824ddd7f99170e968db17c10fef44dea90e16d75efdc9",
+  "relatorio": {
+    "removidas": [],
+    "avisos": [
+      "Notícia chatbots-conselho-medico-insistencia: não deu para confirmar o link https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients (bloqueio, limite de acessos, erro do servidor ou demora). Mantida.",
+      "Notícia citacoes-inventadas-artigos-cientificos: não deu para confirmar o link https://www.iflscience.com/ai-may-have-hallucinated-over-100000-citations-in-scientific-papers-in-2025-alone-and-the-problem-is-growing-85524 (bloqueio, limite de acessos, erro do servidor ou demora). Mantida.",
+      "Notícia ia-legendas-new-yorker: não deu para confirmar o link https://www.mercor.com/blog/ai-still-cant-win-a-caption-contest/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida."
+    ],
+    "palavras": 2901
+  }
+}
