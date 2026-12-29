@@ -1,0 +1,941 @@
+{
+  "versao": 1,
+  "data": "2026-12-29",
+  "titulo": "O teste escondido do Claude, o empréstimo no Pix e o desconto que encolheu na nuvem",
+  "resumo": "A Anthropic desliga um teste que examinava computadores sem avisar, e o Banco Central define como os aplicativos poderão oferecer empréstimo na hora do Pix. Também: a lista da AWS que corta descontos, a Nature fora do ar, a régua da Vivo para a IA e as piadas no código do Windows 3.1.",
+  "janela": {
+    "inicio": "2026-12-28T05:30:00-03:00",
+    "fim": "2026-12-29T05:36:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "estilo": "animado, natural",
+      "texto": "Bom dia! Hoje é terça-feira, vinte e nove de dezembro. Eu sou o Hermes."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa, sorrindo",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje."
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e o link de cada notícia está na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "animada",
+      "texto": "Recado dado. Agora, vamos às notícias!"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "hermes",
+      "estilo": "animado",
+      "texto": "Agora, as rápidas do dia."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Uma de cada vez, sem enrolar. Valendo!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "claude-desktop-teste-oculto",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "Claude Desktop tinha um teste oculto que examinava o computador, e a Anthropic pede desculpas",
+      "resumo": "Desenvolvedores encontraram no Claude Desktop, da Anthropic, um módulo não divulgado chamado Umber Finch. Em um teste sem conexão no Windows, ele fez 153 consultas ao sistema e montou um relatório de 136 campos. A empresa publicou uma página de ajuda: diz que era um teste antifraude, feito de 15 a 27/12 em menos de 10% das contas Free, Pro, Max e Ultra que usam o aplicativo, sem incluir Team, Enterprise, API nem o Claude Code no terminal. Coletou identificadores da máquina (transformados em código embaralhado), peças do computador, antivírus, criptografia do disco, uso de VPN, fuso, idioma e país. Afirma que não leu conversas, documentos nem o que foi digitado, que o teste foi desligado e que os dados estão sendo apagados, salvo obrigação legal. Admite que o código era mais amplo que o necessário. Os aplicativos de iOS e Android tinham código de um teste parecido, também desligado. Addy Osmani, da equipe do Claude Code, pediu desculpas no X. A versão estável sem o módulo é a 20.3155.2.",
+      "porQueImporta": "Um aplicativo instalado enxerga muito mais do computador do que um site. O caso atinge também contas pessoais usadas em máquinas de trabalho, e mostra por que vale saber o que cada ferramenta de IA coleta e manter a versão atualizada.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Anthropic, página de ajuda (data da última atualização)",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "Sulat",
+          "url": "https://news.sulat.com/2026/12/29/anthropic-device-check-explained/",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "O aplicativo do Claude examinava o computador de alguns usuários, sem avisar."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A primeira notícia é sobre o Claude, e pede um aviso: este roteiro é escrito pelo Claude, da Anthropic, e as nossas vozes são do Google."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aviso dado, porque a notícia é incômoda. O aplicativo do Claude para computador tinha um módulo escondido, que examinava a máquina. Ninguém tinha sido avisado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Imagina que você instalou o aplicativo no notebook do trabalho e entrou com a sua conta pessoal. Você podia estar no teste."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o que ele olhava?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Segundo a empresa, número de série, processador, memória, antivírus. Se você usa VPN, que é aquela conexão que esconde de onde você acessa. E também o fuso, o idioma e o país."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É uma ficha completa do notebook."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É. Mas a Anthropic diz que não leu conversa, nem documento, nem nada do que a pessoa digitou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só que a gente soube disso depois. Quem achou o módulo foram desenvolvedores de fora. Num teste sem internet, eles viram o código fazer mais de cento e cinquenta consultas ao Windows."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí tem uma diferença importante. Uma coisa é o que o código conseguia fazer. Outra é o que a empresa diz que recebeu."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a própria empresa admite que a primeira era maior que a segunda. O código era mais amplo do que o teste precisava. Segundo a análise de fora, dava até para contar as ações de teclado e mouse."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Contar, não registrar o que foi escrito."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Certo. Ainda assim, eu ia querer saber."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O motivo declarado é fraude. Gente que cria contas falsas aos montes e revende para quem foi banido, ou para quem mora em país onde o Claude não funciona. Se cem contas saem do mesmo computador, o número de série entrega."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O motivo eu entendo. O que não entendo é o silêncio. Dava para combater a fraude e avisar que o aplicativo faz essa checagem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mas avisar em detalhe também ensina o fraudador a escapar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então avisa sem detalhe! \"Verificamos o seu aparelho para evitar fraude.\" Uma linha."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<chuckle> Uma linha cabia, sim. Nessa eu cedo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Um engenheiro da empresa, Addy Osmani, acabou pedindo desculpas em público. Disse que isso não foi nada certo, quaisquer que fossem os motivos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E quanto alcançou? Menos de dez por cento das contas pessoais que usam o aplicativo, entre quinze e vinte e sete de dezembro. As contas de equipe e de empresa ficaram de fora, segundo a Anthropic."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas lembra do seu notebook do trabalho. O que valia era a conta, não o dono da máquina. Conta pessoal em computador da firma podia entrar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E não há como consultar se a sua entrou. A empresa também não disse o número exato de contas, nem se alguém foi banido por causa disso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem mais uma pegadinha. Quem procurar pode achar no computador um arquivo chamado Umber Finch. Segundo a empresa, isso não prova que houve coleta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O teste foi desligado, e os dados estão sendo apagados, fora o que a lei mandar guardar. O que sobra para você é atualizar o aplicativo, porque a versão nova tira o código da máquina."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ele não se atualiza sozinho?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quase sempre. As exceções são o Linux e os computadores em que a empresa controla as atualizações. Aí é com o pessoal da T I."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que talvez descubra, nessa conversa, que tinha conta pessoal no notebook da firma."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "bem-humorado",
+          "texto": "Aí cada um explica a sua parte."
+        }
+      ]
+    },
+    {
+      "id": "pix-emprestimo-novas-regras",
+      "tipo": "destaque",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Banco Central define como os aplicativos poderão oferecer empréstimo na hora do Pix",
+      "resumo": "O Banco Central divulgou em 28/12, pela Instrução Normativa BCB nº 801, a versão 8.0 do manual de experiência do Pix, com um capítulo novo sobre crédito durante o pagamento. A oferta virá desligada e só poderá aparecer 24 horas depois de o cliente autorizar; cancelar vale na hora. A opção terá de se chamar \"Empréstimo\", trazer a expressão \"com juros\" e mostrar o total em reais, sem mais destaque que o saldo da conta. Sem saldo suficiente, nada poderá vir marcado. O exemplo do manual é uma compra de R$ 278,22 que, em até 6 parcelas, sairia de R$ 284,61 a R$ 304,68. Os aplicativos terão uma área \"Empréstimo no Pix\", com simulador, dívidas e antecipação de parcelas. A Resolução nº 603, de outubro, proíbe crédito acima do valor do Pix, em Pix agendado, saque ou troco. Se o Pix for devolvido, o dinheiro abate a dívida. O pacote também trata de cobranças pagas por Pix ou boleto e do Pix Automático em conta-salário. Tudo vale a partir de 1º/7/2027.",
+      "porQueImporta": "Hoje, alguns bancos já oferecem crédito no meio do pagamento. A regra obriga o aplicativo a chamar a dívida de empréstimo e a mostrar o custo total antes da escolha. Para quem desenvolve esses aplicativos, há telas, textos e prazos obrigatórios.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Banco Central, Instrução Normativa BCB nº 801",
+          "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Instru%C3%A7%C3%A3o%20Normativa%20BCB&numero=801",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "Banco Central, manual de experiência do Pix, versão 8.0",
+          "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/IV_RequisitosMinimosparaExperienciadoUsuario-versao8-0.pdf",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "Banco Central, Resolução BCB nº 603",
+          "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603",
+          "publicadoEm": "2026-10-23"
+        },
+        {
+          "nome": "Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/banco-central-amplia-protecao-ao-consumidor-em-emprestimos-pelo-pix",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/28/pro/pix-tera-novas-regras-para-emprestimos-boletos-e-contas-salario-em-2027-veja-mudancas/",
+          "publicadoEm": "2026-12-28"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "O Banco Central vai pôr ordem no empréstimo que aparece na hora do Pix."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, uma notícia daqui do Brasil, e do seu bolso. O Banco Central publicou ontem as regras para o empréstimo que alguns aplicativos oferecem bem no meio de um Pix."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O manual traz até um exemplo. Você lê o código de uma loja, e a compra dá duzentos e setenta e oito reais. Embaixo aparece: pagar em até seis vezes."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Parece parcelamento de cartão."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Parece, mas é empréstimo. A loja recebe tudo na hora, e você fica devendo ao banco."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E é essa palavra que vai ter que aparecer. \"Empréstimo\". Nada de nome simpático no lugar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com a expressão \"com juros\" ao lado, com o mesmo destaque. Não vale esconder em nota de rodapé nem entre parênteses."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Adorei que alguém pensou nos parênteses."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pensaram no total também. No exemplo, a compra de duzentos e setenta e oito sai por até trezentos e cinco reais, conforme o número de parcelas. Esse valor precisa estar na tela antes de você escolher."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas antes disso tem outra trava, que eu acho a melhor. A oferta vem desligada. Se você quiser, liga, confirma com senha ou biometria, e espera vinte e quatro horas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um dia inteiro para poder pegar um empréstimo de duzentos reais? Me parece exagero."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É só quando você liga a função. Depois ela fica lá. E pensa em quem está sendo enganado por telefone, com o golpista apressando. Se não tem saldo, o crédito apareceria ali, prontinho."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com a espera, não aparece. Tá, para esse caso o dia faz sentido."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E para desligar é na hora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Agora, volta para a loja e imagina que o saldo não dá. É o momento em que o empréstimo mais tenta a gente."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí o aplicativo já deixa marcado o empréstimo, para facilitar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não pode. Sem saldo, nenhuma opção vem marcada. E o empréstimo não pode ganhar mais destaque nem frase de incentivo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E se eu pegar o empréstimo, e a loja devolver o dinheiro?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O valor devolvido vai direto abater a dívida. Vale também para devolução por golpe."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Bom. Mas tem uma coisa que a regra não faz: ela não põe teto nos juros."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não põe. Ela obriga a mostrar o preço, não a baixar o preço."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a proteção depende de a pessoa ler a tela."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Em parte, sim. Mas hoje, dependendo do aplicativo, talvez nem lendo ela perceba que é dívida."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É, ler o que não está escrito é mais difícil."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os bancos não são obrigados a oferecer esse crédito. Quem oferecer precisa ter tudo pronto até primeiro de julho de dois mil e vinte e sete."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, faltam seis meses. Até lá, se aparecer \"em até seis vezes\" no seu Pix, já sabe o nome disso."
+        }
+      ]
+    },
+    {
+      "id": "aws-lista-sem-desconto-gpus",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "AWS deixa novas reservas de GPU fora dos descontos negociados, aponta colunista",
+      "resumo": "Corey Quinn, colunista do The Register especializado em contas da AWS, notou que a lista de serviços sem direito aos descontos negociados em contrato mudou em 28/12. Entraram ofertas do EC2 Capacity Blocks e dos planos flexíveis de treinamento do SageMaker que fiquem disponíveis a partir de 1º/12/2026. Os dois serviços são de 2023 e 2024, mas nessa data a AWS lançou as máquinas P7, com chips Vera Rubin, da Nvidia, vendidas por Capacity Blocks. Um contrato público, o da VTEX, só permite incluir um serviço na lista até 30 dias após o lançamento. Uma dessas máquinas custa US$ 2.082,96 por hora na tabela. No exemplo do colunista, com desconto de 15%, a diferença é de US$ 52.500 por semana. O texto não traz resposta da AWS.",
+      "porQueImporta": "Quem faz planejamento de capacidade costuma contar com o desconto ao migrar para máquinas mais novas. O colunista recomenda negociar em contrato o que acontece com as próximas gerações de chips.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Register, coluna de Corey Quinn",
+          "url": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "A Amazon mexe em uma lista, e o desconto da nuvem encolhe."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A nuvem da Amazon, a A W S. Empresa grande negocia desconto com ela, em troca de prometer um gasto alto. Só que existe uma lista de coisas que não entram no desconto. E ontem ela cresceu."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quem percebeu?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Corey Quinn, colunista do site The Register. Ele deixa um programa vigiando esse arquivo há anos."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "Tem gente que coleciona selo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O que entrou foram certas reservas de máquinas para inteligência artificial, mas só as lançadas de primeiro de dezembro para cá."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Data curiosa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Foi o dia em que a Amazon lançou as máquinas com a geração nova de chips da Nvidia, a Vera Rubin. Uma delas custa uns dois mil dólares por hora, no preço de tabela."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Por hora? Então quinze por cento de desconto já é muito dinheiro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nas contas dele, cinquenta e dois mil dólares por semana. Por máquina."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas a reserva de máquina não é um serviço novo. Existe desde dois mil e vinte e três. Dá para mudar assim, com o contrato andando?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É a dúvida do colunista. Um contrato que é público só deixa incluir serviço recém-lançado. Se cada chip novo contar como serviço novo, a proteção fica pequena."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A Amazon explicou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No texto não há resposta dela. E ele mesmo reconhece que essas máquinas são caras e disputadas, então dar desconto não interessa muito."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O conselho dele serve para quem vai renovar: escreva no contrato o que acontece com a próxima geração de máquinas. Antes que ela chegue."
+        }
+      ]
+    },
+    {
+      "id": "springer-nature-fora-do-ar",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Ataque deixa os sites da Springer Nature fora do ar desde 24 de dezembro",
+      "resumo": "A Springer Nature, editora da revista Nature, detectou um ataque em 24/12 e suspendeu sistemas por segurança. Os sites da Nature, da Springer e da BioMed Central ficaram inacessíveis, assim como os sistemas de envio e revisão de artigos. A empresa disse não haver indício de que dados de clientes ou registros de pesquisa tenham sido afetados e previu volta em fases a partir desta semana, sem data exata. Não informou o tipo de ataque. As informações são das reportagens de 28/12.",
+      "porQueImporta": "Centenas de revistas científicas dependem de uma única infraestrutura. Quando ela para, somem a leitura e também a produção de novos artigos.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+          "publicadoEm": "2026-12-28"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "A editora da revista Nature sofre um ataque e sai do ar."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Springer Nature, a editora da revista Nature. Desde a véspera de Natal, quem tenta abrir um artigo dela dá de cara com uma mensagem de erro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E não é uma revista só. São centenas, em várias áreas da ciência."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Foi um ataque. A empresa detectou o problema no dia vinte e quatro e desligou sistemas por conta própria, para investigar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então parte do apagão é escolha dela?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É. Desligar evita que o invasor ande de um sistema para outro. O custo é este: tudo parado, por dias."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E parado dos dois lados. O pesquisador não consegue ler, e também não consegue enviar artigo novo. O sistema de revisão, em que outros cientistas avaliam o trabalho, caiu junto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pelo menos foi na semana entre o Natal e o Ano-Novo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que é justamente quando muita gente põe a leitura em dia."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<chuckle> Verdade. Retiro o \"pelo menos\"."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Roubaram alguma coisa?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A empresa diz que não há indício de que dados de clientes ou registros de pesquisa tenham sido afetados. Mas a investigação não acabou, e ela não contou que tipo de ataque foi."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a volta?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Em fases, a partir desta semana. Sem dia marcado. O Ars Technica procurou a assessoria e recebeu uma resposta automática."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dizendo o quê?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Que o pessoal volta ao trabalho em quatro de janeiro."
+        }
+      ]
+    },
+    {
+      "id": "vivo-retorno-ia-cem-profissionais",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Vivo forma cem profissionais em IA e quer que o ganho cubra pelo menos os salários deles",
+      "resumo": "A Vivo criou em agosto o AI Champions, que prepara cem profissionais, de cem diretorias, para levar projetos de IA às próprias áreas. A jornada dura 90 dias, e o retorno esperado é definido no começo de cada projeto. O critério divulgado pelo vice-presidente de pessoas, Fernando Luciano, é que os ganhos cubram no mínimo o custo anual dos salários dos cem. A primeira turma, de 37 pessoas, mapeou 129 oportunidades: 85 estão ativas e 38 foram consideradas viáveis para teste. Um projeto em desenvolvimento reduziria a atualização de preços de cerca de seis horas para dez minutos. O tratamento de chamados do aplicativo Meu Vivo caiu de 72 para 12 horas. Os números são da empresa, que não abriu investimento nem metas.",
+      "porQueImporta": "Muitas empresas investem em IA sem definir antes como medir o resultado. A régua da Vivo é simples de entender e de cobrar, embora os números ainda sejam iniciais e venham da própria companhia.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "NeoFeed",
+          "url": "https://neofeed.com.br/inovacao/a-vivo-quer-ir-alem-do-hype-da-ia-e-escalou-100-funcionarios-para-mostrar-o-retorno/",
+          "publicadoEm": "2026-12-28"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "A Vivo quer que a inteligência artificial pague cem salários."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Vivo. A operadora escolheu cem funcionários, de cem diretorias, para criar projetos de inteligência artificial. E pôs uma régua: o ganho tem que cobrir, no mínimo, o salário deles por um ano."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Gostei da régua. Todo mundo entende."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dá um exemplo do que eles fazem?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Preço. Hoje, atualizar os preços nos sistemas de venda da empresa leva umas seis horas. Com a ferramenta em desenvolvimento, segundo a Vivo, cai para dez minutos, e a equipe da área continua conferindo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "\"Em desenvolvimento\" é uma palavra importante aí."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É. Esse ainda é promessa. Já nos chamados feitos pelo aplicativo, a empresa diz que o tempo de tratamento caiu de setenta e duas para doze horas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas tempo economizado não é dinheiro no caixa. Se a pessoa ganha cinco horas e ninguém muda nada, a conta não fecha."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso eles definem o retorno antes de começar o projeto. O vice-presidente de pessoas admitiu que, antes, muitas vezes testavam primeiro e só depois pensavam no que medir."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quem nunca."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A primeira turma, com trinta e sete pessoas, achou cento e vinte e nove oportunidades. Só que nem tudo vira projeto: trinta e oito foram consideradas viáveis para teste."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quanto a Vivo está gastando nisso?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não abriu. Nem o investimento, nem as metas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então falta metade da conta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Falta. A régua é boa, mas por enquanto quem mede é a própria empresa."
+        }
+      ]
+    },
+    {
+      "id": "senior-swe-bench-codigo",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "Novo teste mostra que IA acerta mais o código do que escreve bem",
+      "resumo": "O Senior SWE-bench, artigo aceito na conferência ICLR 2027, avalia agentes de programação com pedidos curtos, como os que um profissional experiente recebe: em média, 26% do tamanho mediano dos do SWE-Bench Pro. Entre 46 configurações, a melhor acertou o funcionamento em 60,7% dos casos (Claude Opus 5). Somando a qualidade do código, a melhor nota cai para 34,6% (Claude Fable 5). Em um experimento com 30 tarefas e cinco modelos, dicas sobre o projeto e o diagnóstico elevaram os acertos em 24,6 pontos percentuais, mas a qualidade só 2,3. A qualidade foi julgada por dois modelos de IA, limitação que os autores reconhecem; quatro engenheiros revisaram 119 mudanças de código para conferir. O artigo é de 21/12.",
+      "porQueImporta": "Código que funciona e código que dá para manter são coisas diferentes. O estudo sugere que detalhar o pedido ajuda no primeiro caso e quase nada no segundo, então a revisão humana continua necessária.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "arXiv, artigo original",
+          "url": "https://arxiv.org/abs/2612.35119",
+          "publicadoEm": "2026-12-21"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "A inteligência artificial entrega código que funciona. Bem escrito é outra história."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Programação com inteligência artificial. Um teste novo faz ao robô o tipo de pedido que chega a um programador experiente: curto, vago e sem dizer onde está o problema."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aviso rápido: entre os modelos testados estão os da Anthropic, que faz o Claude, autor deste roteiro, e os do Google, dono das nossas vozes."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E como eles foram?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O melhor resolveu uns sessenta por cento das tarefas. O código funcionava."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para pedido vago, achei bom."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí vem a segunda pergunta: o código está bem escrito? Segue o padrão do projeto? Exigindo as duas coisas, a melhor nota cai para trinta e cinco por cento."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quase metade some. Mas não é culpa do pedido? Quem pede mal recebe mal."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os pesquisadores testaram isso. Deram dicas sobre o projeto e sobre a causa do problema. Os acertos subiram quase vinte e cinco pontos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Falei."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Só que a qualidade subiu dois."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só dois? Então caprichar no pedido ajuda a funcionar, mas não a ficar bom."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É o que o estudo sugere. Com um porém: quem deu a nota de qualidade foram outros modelos de inteligência artificial."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ah, o aluno corrigindo a prova do colega."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os autores reconhecem o limite. Para conferir, quatro engenheiros revisaram uma parte do código."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Fico com o pedido caprichado, então. E com alguém de carne e osso lendo antes de publicar."
+        }
+      ]
+    },
+    {
+      "id": "megaspeed-acusada-singapura",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Singapura acusa a Megaspeed em caso de servidores com chips da Nvidia",
+      "resumo": "A Megaspeed recebeu as primeiras acusações criminais em Singapura, com base na lei contra lavagem de dinheiro. Ela teria conspirado para vender à empresa Superphi 576 servidores com chips Nvidia H800, avaliados em US$ 161,8 milhões e ligados, segundo a acusação, a atividade criminosa. A Aperia International é acusada de fraude, por supostas declarações falsas na compra dos equipamentos. A multa pode chegar a 1 milhão de dólares de Singapura por acusação, ou ao dobro do benefício obtido, se for maior. O advogado da Megaspeed disse que a intimação chegou por e-mail, sem cópia das acusações. A próxima audiência é em 22/02. O Olhar Digital cita o The New York Times.",
+      "porQueImporta": "O caso mostra como a disputa por chips de IA chegou aos tribunais fora dos Estados Unidos. Singapura não aplica as restrições americanas de exportação, mas pode punir fraude e lavagem de dinheiro no caminho dos equipamentos.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Olhar Digital",
+          "url": "https://olhardigital.com.br/2026/12/28/pro/singapura-acusa-megaspeed-por-desvio-de-servidores-com-chips-da-nvidia/",
+          "publicadoEm": "2026-12-28"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Singapura leva à Justiça um caso de cento e sessenta milhões de dólares em servidores."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Megaspeed, uma empresa de tecnologia de Singapura. Ela foi acusada criminalmente ontem, num caso que envolve quinhentos e setenta e seis servidores com chips da Nvidia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quanto vale isso?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uns cento e sessenta milhões de dólares."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a acusação é de contrabando para a China?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não, e essa é a parte curiosa. É de lavagem de dinheiro. Singapura não aplica as restrições de exportação dos Estados Unidos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então, por lá, revender o chip não é o crime em si."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O problema está em como os servidores foram obtidos. Uma segunda empresa é acusada de mentir na hora da compra. E a Megaspeed, de participar de um acordo para vender esses equipamentos a uma terceira."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Três empresas para um lote de computadores. É de se perguntar por quê."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem vai responder é o tribunal. Por enquanto é acusação. O advogado da Megaspeed disse que recebeu a intimação por e-mail, sem a cópia do que ela é acusada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E se for condenada, paga quanto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Até um milhão de dólares de Singapura por acusação."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só? Perto de cento e sessenta milhões, é troco."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem uma alternativa: o dobro do que ela ganhou com o esquema, se der mais que isso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, sim, dói."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A próxima audiência é em vinte e dois de fevereiro. Nos Estados Unidos, a empresa também é investigada, mas não foi acusada."
+        }
+      ]
+    },
+    {
+      "id": "windows-3-1-codigo-piadas",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Código do Windows 3.1 aparece na internet, com piadas internas da Microsoft",
+      "resumo": "O código-fonte do Windows 3.1, de março de 1992, apareceu no Internet Archive em 25/12, em uma cópia de um CD de 1997 ligado ao OS/2, da IBM. A IBM tinha licença para rodar o Windows dentro do seu sistema. Quem examinou os arquivos achou palavrões, um arquivo de testes chamado LUNCH.N, cheio de piadas, e um comentário sobre um usuário \"tão sorrateiro quanto o gaben\", referência a Gabe Newell, que trabalhou na Microsoft antes de fundar a Valve. Outra nota admite que o Gerenciador de Programas pintava a janela \"de mentira\" para dar algo agradável de olhar enquanto lia o disco. Entusiastas já conseguiram compilar e iniciar o sistema. Não se sabe quem publicou o material.",
+      "porQueImporta": "Os comentários mostram como os programadores trabalhavam há 34 anos, e um truque que continua em uso: fazer a espera parecer menor.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/software/codigo-fonte-do-windows-31-vaza-34-anos-depois-com-piadas-e-palavroes/",
+          "publicadoEm": "2026-12-28"
+        },
+        {
+          "nome": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Windows-3-1-source-code-leaks-on-the-Internet-Archive-via-an-old-IBM-OS-2-disc.1488345.0.html",
+          "publicadoEm": "2026-12-27"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "E o que os programadores do Windows escreviam quando achavam que ninguém ia ler."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "Chegou a hora da curiosidade! O código do Windows três ponto um, de mil novecentos e noventa e dois, foi parar na internet no dia de Natal. Com os recados dos programadores dentro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Recados?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Comentários. São anotações que ficam no meio do código, para quem trabalha nele. O computador ignora, e o usuário nunca vê."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Até alguém publicar tudo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Trinta e quatro anos depois. Tem palavrão, tem piada interna e tem um arquivo de testes chamado \"almoço\", cheio de bobagem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E como isso vazou agora?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Estava na cópia de um C D antigo, ligado à I B M. As duas empresas foram parceiras, e a I B M tinha licença para rodar o Windows dentro do sistema dela. Quem publicou, ninguém sabe."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Qual é o melhor recado?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Um deles alerta para um usuário \"tão sorrateiro quanto o Gaben\". É o Gabe Newell, que trabalhava lá e depois fundou a Valve, a empresa da loja de jogos Steam."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<laugh> Virou unidade de medida de esperteza."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas o meu preferido é outro. Uma nota admite que o Windows pintava a janela de mentira, antes de estar pronta. Era para a pessoa ter algo agradável para olhar enquanto ele lia o disco."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso é ótimo. Não dava para deixar mais rápido, então deixaram a espera mais bonita."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E tem aplicativo que faz isso até hoje, com aquelas caixinhas cinzas antes de o conteúdo chegar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então o truque sobreviveu ao Windows três ponto um."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "E, pelo visto, os palavrões também."
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até amanhã."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa",
+      "texto": "Até amanhã. E confira o que os seus agentes fizeram durante a noite."
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "TechCrunch",
+      "motivo": "O feed e as matérias responderam com erro 403; lemos só a lista de títulos."
+    },
+    {
+      "nome": "Crunchbase News",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Tecnoblog",
+      "motivo": "O feed abriu, mas a matéria consultada respondeu com erro 403."
+    },
+    {
+      "nome": "BleepingComputer",
+      "motivo": "A matéria sobre o Claude respondeu com erro 403; usamos a página da Anthropic e outros veículos."
+    }
+  ]
+}
