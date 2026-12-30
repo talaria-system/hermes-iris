@@ -1,0 +1,1056 @@
+{
+  "versao": 1,
+  "data": "2026-12-30",
+  "titulo": "A cobrança falsa no WhatsApp oficial e o erro em alemão que abre o Linux",
+  "resumo": "Clientes da Nio receberam um golpe pelo canal verificado da própria operadora, e uma falha com origem em 1999 dá controle total de máquinas Linux. Também: o código copiado do Gemini, o tombo do SoftBank, os dados do PlayStation e um ovo que sobrevive a 13 metros de queda.",
+  "janela": {
+    "inicio": "2026-12-29T05:36:00-03:00",
+    "fim": "2026-12-30T05:35:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "estilo": "animado, natural",
+      "texto": "Bom dia! Hoje é quarta-feira, trinta de dezembro. Eu sou o Hermes."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa, sorrindo",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje."
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e o link de cada notícia está na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "animada",
+      "texto": "Recado dado. Agora, vamos às notícias!"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "animada",
+      "texto": "Agora, as rápidas do dia."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Uma de cada vez, direto ao ponto. Vamos lá!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "nio-cobranca-falsa-whatsapp-oficial",
+      "tipo": "destaque",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Cobrança falsa chega a clientes da Nio pelo WhatsApp oficial da operadora",
+      "resumo": "Clientes da Nio, operadora de banda larga que sucedeu a Oi Fibra, receberam na madrugada de 29/12 uma cobrança falsa na conversa do WhatsApp que a própria empresa divulga, com selo de verificado. O texto ameaçava cortar a internet no mesmo dia e negativar o CPF. O botão \"Regularizar\" levava a um site parecido com o da Nio, em outro endereço, com 10% de desconto para pagar logo. Uma consumidora de Foz do Iguaçu relatou perda de R$ 99,90, e pelo menos outros dois clientes disseram ter pago. A Nio pediu que a mensagem seja desconsiderada, avisou que o aplicativo pode ficar instável e disse que apura os relatos. Não explicou como a mensagem saiu por aquele canal, e invasão ou vazamento não estão confirmados. Clientes da Vivo relatam golpe parecido por SMS, que aparece na mesma conversa das mensagens legítimas. Quem pagou por Pix deve pedir ao banco o Mecanismo Especial de Devolução (MED); o prazo é de 80 dias, sem garantia de recuperar o valor. As reportagens citam endereços diferentes para o site falso.",
+      "porQueImporta": "O selo de verificado identifica a conta, não garante cada mensagem. Para quem cuida de sistemas, o canal oficial de atendimento também é uma porta que precisa de controle.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "TechTudo",
+          "url": "https://www.techtudo.com.br/noticias/2026/12/clientes-da-nio-recebem-cobranca-falsa-pelo-whatsapp-da-empresa-edmobile.ghtml",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "Mobile Bit",
+          "url": "https://www.mobilebit.com.br/noticias/2026/12/29/nio-vivo-golpe-faturas-falsas/",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "Anti Hype",
+          "url": "https://antihype.com.br/c/seguranca/golpe-nio-whatsapp-cobranca-falsa-perfil-verificado/",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Cobrança falsa chega pelo WhatsApp oficial da operadora."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A primeira notícia é daqui do Brasil, e é um golpe que passa no teste que todo mundo aprendeu a fazer. Clientes da operadora Nio receberam uma cobrança falsa pelo WhatsApp oficial da empresa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Oficial mesmo? Ou um número parecido?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Oficial, pelos relatos e pelas imagens que os clientes publicaram. O mesmo número que a Nio divulga, com o selo de conta verificada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então imagina a cena. Você abre a conversa de sempre, aquela em que já resolveu coisa com a operadora, e lá está: sua internet será cortada hoje e seu CPF será negativado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com um botão embaixo, escrito \"Regularizar\"."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E eu, que sempre ouvi \"confira o número antes de clicar\", conferi. O número está certo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É aí que a regra quebra. O botão abre um site com a cara da Nio, mas em outro endereço. E ele oferece dez por cento de desconto para quem pagar logo."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "irônica",
+          "texto": "Ameaça e promoção na mesma mensagem. Muito gentil."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Funcionou com algumas pessoas. Uma consumidora de Foz do Iguaçu contou que perdeu noventa e nove reais e noventa. Pelo menos outros dois clientes disseram que pagaram."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E não dá para dizer que foi descuido. Segundo os relatos, a mensagem trazia o nome e o CPF do cliente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O que faz pensar em invasão."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Faz pensar, mas ninguém confirmou."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Certo. O que a Nio disse, até aqui, foi para desconsiderar a mensagem. Pediu desculpas por uma instabilidade no aplicativo e afirmou que está apurando os relatos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Falta a parte principal. Como alguém conseguiu escrever por aquele canal?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso ela não explicou. O TechTudo procurou a empresa e não teve resposta até publicar a matéria."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eu fico incomodada com o selo. A pessoa olha aquele sinalzinho e entende \"pode confiar\"."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele diz outra coisa. Diz que a conta pertence àquela empresa. Não diz que cada mensagem que sai dali foi escrita por ela."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tecnicamente, sim. Mas ninguém explica isso para quem está com medo de ficar sem internet."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem razão. A diferença só é óbvia para quem já sabe."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "<short pause> E teve gente em dia com a conta que recebeu do mesmo jeito. Um cliente disse que a única fatura em aberto dele só vencia em janeiro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Essa é uma boa pista. Só que, para notar, a pessoa precisa olhar a fatura de verdade, e não a da mensagem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a regra nova é essa? Não importa quem mandou, eu não pago pela mensagem?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É a orientação que aparece nas reportagens. Feche a conversa, abra o aplicativo da operadora por conta própria e veja se a cobrança existe."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O aplicativo que estava instável."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "sem graça",
+          "texto": "Esse mesmo. Se ele não abrir, ligue para a central antes de pagar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A Vivo também entrou nessa história, por outro caminho. Lá é SMS. E um cliente contou que o texto falso caiu na mesma conversa das mensagens verdadeiras."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso acontece porque o celular costuma agrupar os SMS pelo nome de quem envia. Se o golpista usa o mesmo nome, o aparelho junta tudo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, o próprio telefone arruma o golpe na gaveta certa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Infelizmente. Um cliente encontrou no site falso uma fatura de uns sessenta e nove reais. A verdadeira era de quase oitenta e sete, e já estava paga."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quem caiu? Dá para recuperar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Às vezes. Se foi por Pix, avise o banco e peça o MED, o mecanismo especial de devolução. O prazo é de oitenta dias."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Oitenta dias é bastante tempo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No papel. Na prática, a devolução depende de ainda haver dinheiro na conta que recebeu. Cada hora conta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então é ligar primeiro e ficar com raiva depois."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E guardar tudo: o comprovante, a imagem da conversa e o endereço do site."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E esse endereço, aliás, era uma das poucas coisas erradas na tela."
+        }
+      ]
+    },
+    {
+      "id": "glibc-output-charset-root",
+      "tipo": "destaque",
+      "assunto": "ferramentas",
+      "titulo": "Mensagem de erro em alemão dá controle total do Linux: falha tem origem em 1999",
+      "resumo": "A empresa de segurança Wakefield publicou em 29/12 os detalhes da CVE-2026-136270, falha na glibc, a biblioteca básica da maioria das distribuições Linux. Um usuário comum da máquina consegue virar root usando a variável OUTPUT_CHARSET, que escolhe a codificação das mensagens. Com a tradução em alemão e a codificação UTF-7, a mensagem de erro do comando su fica sem o sinal de fim, e o programa segue lendo um trecho da memória controlado pelo atacante. A leitura da variável entrou no código em agosto de 1999; mudanças de 2020 tornaram o ataque viável. A Wakefield obteve root em Debian, Ubuntu, RHEL, Fedora, Amazon Linux e Arch. O ataque exige acesso local e traduções instaladas. Alpine, a maioria das imagens de contêiner e as imagens de servidor do Ubuntu sem pacote de idioma ficam de fora; as imagens oficiais postgres e postgis do Docker são exceção. O aviso GLIBC-SA-2026-0033 é de 08/12, com nota de gravidade 7,8, e a correção saiu no mesmo dia. A empresa afirma que a maioria dos sistemas ainda está vulnerável.",
+      "porQueImporta": "A correção existe há três semanas, e agora a explicação detalhada é pública. Servidores com vários usuários, e aplicações que possam ser invadidas, são a prioridade para atualizar a glibc.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Wakefield",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "glibc, aviso GLIBC-SA-2026-0033",
+          "url": "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+          "publicadoEm": "2026-12-08"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "Uma mensagem de erro em alemão entrega o controle do Linux."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mudando de assunto, vamos falar de Linux, o sistema de boa parte dos servidores. Pesquisadores mostraram como virar dono da máquina, sem senha, pedindo que ela desse um erro em alemão."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "rindo",
+          "texto": "Em alemão. Por que em alemão?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Já chego lá. Primeiro, o programa. Existe um comando chamado S U, que serve para trocar de usuário. Ele roda com poder total, porque precisa conferir a senha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então é um porteiro. Tem a chave de tudo, mas só abre para quem se identifica."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Boa imagem. Agora, você chega nesse porteiro e pede uma coisa que não existe. Ele responde: \"opção inválida\"."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Até aí, normal."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Só que você pode escolher o idioma da resposta. E pode escolher também a codificação, que é o jeito de transformar letras em bytes."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quem escolhe isso é o visitante? Não o porteiro?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O visitante. Esse é o defeito. Com uma codificação antiga, feita para e-mail, a mensagem em alemão sai sem o sinal que marca o fim da frase."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o porteiro continua lendo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Continua. Passa do fim e entra no pedaço seguinte da memória. E o que está escrito ali foi o visitante que colocou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ah. Então ele começa lendo um aviso e termina lendo uma ordem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É isso. E obedece, porque o programa trata aquele texto como instrução. Resultado: controle total, antes de qualquer senha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tá, mas o alemão ainda não se explicou."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Precisa ser uma mensagem traduzida, porque é na tradução que a conversão acontece. O alemão foi o idioma que eles usaram no teste."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Coitado do alemão. Não tinha culpa de nada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<chuckle> Nenhuma. A falha está numa peça chamada glibc, a biblioteca básica que quase todo programa do Linux usa. E a origem é de agosto de mil novecentos e noventa e nove."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Vinte e sete anos com a porta aberta?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mais ou menos. O descuido é de noventa e nove, mas o ataque só ficou possível desse jeito depois de duas mudanças feitas em dois mil e vinte."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E as duas eram conserto de outra coisa. Isso eu achei cruel. Cada alteração fazia sentido sozinha."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quem achou foi a Wakefield, uma empresa de segurança, com agentes de inteligência artificial. Segundo ela, em cerca de duas horas já havia um ataque funcionando no Debian."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Duas horas para achar o que passou décadas ali. E quanto custou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A empresa diz que escrever o ataque custou alguns centavos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então aqui eu fico preocupada de verdade. Se custa centavos para eles, custa centavos para qualquer um."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Concordo com o risco, mas com um freio. O invasor precisa já estar dentro da máquina, com algum acesso. Ninguém faz isso direto pela internet."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Esse freio é menor do que parece. Se alguém invade um site e cai com um usuário sem poder nenhum, é disto que ele precisa para tomar o resto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É verdade. Sozinha, a falha não abre a porta da rua. Junto com outra, ela abre a casa inteira."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quem está exposto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Wakefield conseguiu nas distribuições mais conhecidas, como Debian, Ubuntu e Red Hat. Desde que haja uma tradução instalada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E servidor costuma ter tradução?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Muitos têm. As imagens de servidor do Ubuntu, por padrão, não. A maioria dos contêineres, que são aqueles pacotes enxutos de aplicação, também não."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas tem uma exceção que vai interessar muita gente. A imagem oficial do Postgres para Docker traz as traduções."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Traz. Ali, quem controla o usuário do banco pode virar administrador dentro do contêiner."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dentro do contêiner, não da máquina toda."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. É menos grave, mas é um bom motivo para conferir se a sua imagem já traz a correção."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então existe conserto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Desde o dia oito de dezembro. A biblioteca passou a ignorar esse pedido quando o programa roda com poder total. Os detalhes só foram publicados ontem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Três semanas de vantagem para quem atualiza rápido."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E, segundo a Wakefield, a maioria dos sistemas ainda não atualizou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dezembro, né? Muita empresa congela as mudanças no fim do ano."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Congelar mudança é prudente. Congelar correção de segurança já é outra conversa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí eu discordo um pouco. Mexer na biblioteca que todo programa usa, no dia trinta de dezembro, com metade da equipe fora, também dá medo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Justo. Então comece pelas máquinas em que mais gente entra, e pelas que têm aplicação aberta para a internet. O resto entra na fila, mas com data."
+        }
+      ]
+    },
+    {
+      "id": "google-codigo-gemini-copiado",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "Invasor copia código de dois modelos Gemini em ambiente de teste do Google",
+      "resumo": "O Google informou em 29/12 que um invasor entrou, nos dias 24 e 25/12, em um ambiente de teste isolado na nuvem e copiou código de versões de dois modelos disponíveis ao público, o Gemini 4 Hydrogen e o Gemini 4 Carbon. O acesso explorou uma vulnerabilidade ligada à credencial de um funcionário. A empresa diz não ver sinais de adulteração dos modelos, de participação interna ou de acesso a dados de clientes, de usuários ou de treinamento, e trabalha com as autoridades. O The Register e o The Decoder observam que ela não esclarece se os pesos dos modelos foram levados.",
+      "porQueImporta": "Ambiente de teste guarda coisa valiosa e costuma receber menos atenção do que a produção. A dúvida sobre os pesos define o tamanho do prejuízo.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Invasor copia código do Gemini, do Google, na noite de Natal."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Google. Alguém passou o Natal copiando código do Gemini, a inteligência artificial da empresa."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Antes, o aviso: nossas vozes são do Google, e o roteiro é escrito pelo Claude, da Anthropic, que é concorrente. Dito isso, foi o próprio Google que contou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E por onde o invasor entrou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por um ambiente de teste na nuvem. Ele explorou uma vulnerabilidade ligada à credencial de um funcionário, ou seja, ao acesso de alguém da casa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o funcionário ajudou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A empresa diz que não há sinal de participação interna."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o que saiu de lá?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Código de dois modelos que já estão no mercado, o Gemini quatro Hydrogen e o Gemini quatro Carbon. Segundo o Google, dados de clientes e de treinamento não foram acessados."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Falta uma palavra nesse comunicado. Pesos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Falta mesmo. Pesos são os números que o modelo aprendeu no treinamento. O código é a receita da cozinha. Os pesos são o prato pronto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E com o prato pronto, o ladrão serve o jantar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mais ou menos isso. Poderia usar o modelo por conta própria, até sem as travas de segurança."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O Google negou que os pesos foram levados?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nem negou, nem confirmou. O comunicado só fala em código. Dois veículos notaram essa lacuna."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E era só um ambiente de teste."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com dois dos modelos mais avançados da empresa dentro. O \"só\" fica difícil de defender."
+        }
+      ]
+    },
+    {
+      "id": "softbank-metade-do-valor",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "SoftBank termina 2026 com ações 52% abaixo do pico e dívida mais cara de proteger",
+      "resumo": "A ação do SoftBank fechou a 4.333 ienes em 28/12, cerca de 52% abaixo da máxima de 9.074 ienes, de 2 de junho. O grupo japonês investiu cerca de US$ 64,6 bilhões na OpenAI, por aproximadamente 13% da empresa, e a Arm responde por cerca de 60% das suas participações. O prêmio dos CDS de cinco anos, espécie de seguro contra calote, passou de 600 pontos-base em 8/12, o maior nível desde 2009, contra cerca de 270 no início do ano. Parte dos aportes foi bancada com empréstimos-ponte e títulos com juros de até 9,75%.",
+      "porQueImporta": "O SoftBank virou um termômetro da confiança na OpenAI. O preço da dívida mostra quanto custa financiar a corrida da IA quando a receita atrasa.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Startups",
+          "url": "https://startups.com.br/negocios/venture-capital/softbank-fecha-2026-com-acoes-pela-metade-e-sua-aposta-em-ia-em-xeque/",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "O SoftBank apostou alto na OpenAI e perdeu metade do valor na bolsa."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "SoftBank. Em junho, era a empresa mais valiosa do Japão, na frente da Toyota. Na segunda-feira, a ação valia menos da metade daquele pico."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E é um grupo de investimentos. Então a pergunta é: investiu em quê?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Principalmente em duas empresas. A Arm, que projeta chips, e a OpenAI, dona do ChatGPT. Só na OpenAI foram quase sessenta e cinco bilhões de dólares, por uns treze por cento."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí o SoftBank vira um jeito de apostar na OpenAI, que ainda não está na bolsa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E de apostar contra. No começo do mês, o Wall Street Journal publicou que a receita da OpenAI estava abaixo da meta. No mesmo dia, a ação do SoftBank subia quinze por cento e terminou caindo sete."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu olharia menos para a ação e mais para a dívida."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Por quê?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Porque parte dessa aposta foi feita com dinheiro emprestado. E existe uma espécie de seguro contra calote. No começo do ano, proteger cem dólares de dívida do SoftBank custava menos de três por ano. Em dezembro, passou de seis."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O maior nível desde dois mil e nove."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso não quer dizer que vai quebrar. Quer dizer que o mercado está cobrando mais caro pela dúvida."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a saída seria a OpenAI abrir o capital."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Que deve ficar para dois mil e vinte e sete."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o SoftBank vai passar a virada torcendo pela festa dos outros."
+        }
+      ]
+    },
+    {
+      "id": "playstation-dados-treino-ia",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "Sony avisa só agora que dados do PlayStation podem treinar IA desde setembro",
+      "resumo": "A Sony notificou usuários do PlayStation, em e-mails vistos a partir de 26/12, sobre a política de privacidade em vigor desde 29/09/2026. O texto permite usar informações pessoais para desenvolver e treinar modelos de inteligência artificial e aprendizado de máquina. A versão em português traz o mesmo trecho. Segundo o The Verge, não há uma forma clara de recusar esse uso; o veículo perguntou à empresa se haverá opção e aguarda resposta. A política oferece recusa para o compartilhamento de dados com anunciantes. Não se sabe quais dados foram de fato usados em treinamento.",
+      "porQueImporta": "O aviso chegou quase três meses depois de a regra valer. Para quem cria produtos, é um exemplo de como mudar o uso de dados sem dar escolha clara corrói a confiança.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Verge",
+          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Seus dados do PlayStation podem treinar inteligência artificial."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "PlayStation. A Sony mandou um e-mail aos jogadores avisando que a política de privacidade vai mudar a partir de vinte e nove de setembro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Setembro do ano que vem?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Setembro que passou."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "incrédula",
+          "texto": "Ah, então não é aviso. É ata."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "<laugh> Quase isso. O e-mail começou a chegar na semana passada. E a mudança que chamou a atenção é que a empresa pode usar informações pessoais para desenvolver e treinar modelos de inteligência artificial."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso vale para o Brasil? Porque às vezes é só lá fora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A política em português traz o mesmo trecho."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E que informações são essas?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A política cobre bastante coisa: nome, e-mail, o que você joga, por quanto tempo, até gravações da tela do jogo. Mas ela não diz quais desses dados vão para o treinamento."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então não dá para afirmar que a minha partida de ontem virou aula para robô."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não dá. A permissão existe. O uso concreto, a Sony não detalhou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E se eu não quiser?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O The Verge procurou essa opção e não achou nada claro. Perguntou à Sony e ainda espera a resposta. Dá para recusar o envio de dados a anunciantes, mas isso é outra coisa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O e-mail diz alguma coisa sobre o que o jogador deve fazer?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Diz que nenhuma ação é necessária."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Necessária, não. Possível, também não parece."
+        }
+      ]
+    },
+    {
+      "id": "pgbadger-14",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "pgBadger 14 analisa logs do PostgreSQL de 2 a 8 vezes mais rápido",
+      "resumo": "O pgBadger 14.0, ferramenta gratuita que transforma os logs do PostgreSQL em relatórios, foi anunciado com ganho de 2 a 8 vezes em velocidade e uso bem menor de memória, principalmente no modo incremental, segundo o projeto. A opção --query-history mostra, nos relatórios incrementais, em quantos dos dias anteriores cada consulta da lista apareceu, ou se ela é nova. Há suporte ao pgAudit. Antes de atualizar no modo incremental: números e pastas de alguns relatórios semanais mudam (use --rebuild), e a primeira execução junta os arquivos de todos os dias concluídos, o que pode demorar (--no-merge evita).",
+      "porQueImporta": "Saber se uma consulta pesada é nova encurta a investigação de lentidão, porque aponta para o que mudou no sistema.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "PostgreSQL",
+          "url": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506/",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "Uma ferramenta gratuita aponta qual consulta é nova no seu banco."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "pgBadger. É uma ferramenta gratuita que lê os registros do banco de dados PostgreSQL e monta um relatório do que está pesando. Saiu a versão catorze."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o que mudou para quem abre esse relatório de manhã, com o sistema lento?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma coisa simples. No modo incremental, que gera o relatório aos poucos, dia a dia, ele pode mostrar em quantos dos dias anteriores cada consulta já tinha aparecido. Ou avisar que ela é nova."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso muda a conversa. Se a consulta está ali há semanas, é a velha conhecida. Se apareceu hoje, eu já pergunto o que foi publicado ontem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pode não ser a culpada, claro. Às vezes a antiga piorou porque a tabela cresceu."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas já é por onde começar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Também ficou mais rápido. O projeto fala em duas a oito vezes, com bem menos memória."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "De duas a oito é uma faixa larga."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É, e o anúncio não detalha o teste. Eu mediria com os meus próprios registros."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem alguma pegadinha para atualizar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem, nesse mesmo modo incremental. Na primeira vez, ele junta os arquivos de todos os dias anteriores, e isso pode demorar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então não é para estrear cinco minutos antes da reunião."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nem para se assustar se algum relatório semanal mudar de número. O próprio projeto avisa que isso acontece e oferece um comando para refazer."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Banco de dados mudando número sozinho assusta qualquer um."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso é bom avisar a equipe antes. Senão, a primeira consulta nova do dia vai ser \"quem mexeu no relatório?\"."
+        }
+      ]
+    },
+    {
+      "id": "confusedtcp-linux",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "ConfusedTCP: falha permite derrubar servidores Linux pela rede, e parte das versões segue sem correção",
+      "resumo": "A CVE-2026-157840, apelidada de ConfusedTCP, foi divulgada em 29/12. Um pacote ICMP forjado faz o kernel Linux tratar uma conexão IPv6 como IPv4 e corromper a memória. Afeta servidores que aceitam IPv4 e IPv6 e têm uma porta TCP aberta. No teste do pesquisador Juan Agustin Niccolini, um servidor nginx com Ubuntu 24.04 e 4 vCPUs caiu em 48 minutos; o autor estima cerca de 40 GB de tráfego nesse caminho. A execução de código foi obtida só em laboratório, com a proteção KASLR desligada. Há correção nas versões 7.4, 7.3.11 e 6.18.71; em 29/12 não havia para as linhas 6.12, 6.6 e 6.1. A página da falha traz um bloqueio temporário de firewall, que não sobrevive à reinicialização e precisa ser aplicado também em contêineres com endereço próprio.",
+      "porQueImporta": "É um risco de disponibilidade para servidores expostos. Enquanto a correção não chega à sua distribuição, a regra de firewall reduz a exposição.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "oss-security",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "Página da ConfusedTCP",
+          "url": "https://agus.red/ConfusedTCP",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Um servidor Linux cai pela rede em quarenta e oito minutos."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "ConfusedTCP. Esse é o apelido de uma falha que derruba um servidor Linux à distância, sem senha. No teste de quem descobriu, levou quarenta e oito minutos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O nome é bem honesto. O sistema se confunde mesmo. Existem dois tipos de endereço na internet, o antigo, IPv4, e o novo, IPv6. O atacante manda um aviso de erro falso, e o Linux trata uma conexão do tipo novo como se fosse do antigo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E por que demora quarenta e oito minutos?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Porque ele precisa adivinhar um número. São uns quarenta gigabytes de tentativas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quarenta gigas batendo na porta. Isso alguém percebe."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Deveria aparecer no monitoramento. Mas eu não contaria só com isso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dá para invadir ou só derrubar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Derrubar, em condição real. Invadir, só em laboratório, com uma das proteções desligada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E é só atualizar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Depende da versão. As mais novas já têm correção. Mas três linhas antigas, ainda muito usadas, estavam sem ela até ontem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que situação. A falha é pública, e o conserto ainda não."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tem um remendo: uma regra de firewall que bloqueia aquele aviso falso. Está na página do pesquisador, com o link na página do episódio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Remendo dura quanto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Até reiniciar a máquina. Depois, precisa aplicar de novo. E contêiner com endereço próprio precisa da regra também."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, quem reiniciar para resolver um problema pode trazer o outro de volta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Se não deixar a regra gravada, traz."
+        }
+      ]
+    },
+    {
+      "id": "ovo-esponja-hidrogel",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Esponja com hidrogel protege ovo em queda de 13 metros",
+      "resumo": "Pesquisadores da Universidade Tsinghua, na China, embeberam uma esponja comum em um hidrogel barato que endurece com o impacto. Forraram uma caixa de papelão com ela, puseram um ovo enrolado em filme plástico e soltaram a caixa de um drone, a cerca de 13 metros. Em cinco de seis quedas, o ovo saiu inteiro. Com esponja comum e com dois tipos de espuma, todos quebraram. O material é feito misturando duas soluções à base de água, à temperatura ambiente. Limitações: seca, pode mofar, pesa por causa da água e só serve entre 0 e 100 graus. O artigo saiu na revista Advanced Functional Materials; dele, lemos o resumo.",
+      "porQueImporta": "Materiais que protegem bem de impacto costumam ser caros ou difíceis de fabricar. Este usa ingredientes baratos e processo simples.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "Advanced Functional Materials",
+          "url": "https://doi.org/10.1002/adfm.80485",
+          "publicadoEm": "2026-12-24"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "E um ovo que caiu do quarto andar e saiu inteiro."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "Hora da curiosidade! Pesquisadores chineses colocaram um ovo numa caixa, subiram com ela num drone e soltaram. De treze metros, a altura de um prédio de quatro andares."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E fizeram uma omelete."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Não! Em cinco de seis tentativas, o ovo saiu inteiro. Até a gema."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O que tinha na caixa?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma esponja comum, embebida num gel feito quase todo de água."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Água não parece uma boa almofada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Esse gel tem um truque. Se você encosta uma bolinha de aço nele, com calma, ela afunda. Se você deixa a bolinha cair, ela quica."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então ele é mole até levar uma pancada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso. O impacto muda a forma das moléculas, elas se ligam umas às outras, e o gel endurece na hora. A ideia veio de ligações que existem em moléculas de seres vivos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E a esponja sozinha, sem o gel? Porque pode ser mérito dela."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "satisfeita",
+          "texto": "Testaram. Com esponja pura e com dois tipos de espuma de embalagem, quebrou tudo. Todas as vezes."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Está bem, o mérito é do gel. É caro?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Essa é a graça. São duas soluções à base de água, misturadas num pote aberto, em temperatura ambiente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Já vi que vem um porém."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Alguns. Ele é pesado, porque é água. Seca, se não ficar embrulhado em plástico. E, embrulhado por seis meses, costuma mofar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então protege o ovo, mas tem prazo de validade."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "Igualzinho ao ovo."
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até amanhã."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa",
+      "texto": "Até amanhã. E confira o que os seus agentes fizeram durante a noite."
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "TechCrunch",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Crunchbase News",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "BleepingComputer",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Tecnoblog",
+      "motivo": "O feed abriu, mas a matéria sobre o golpe da Nio e da Vivo respondeu com erro 403; usamos outros veículos."
+    },
+    {
+      "nome": "Advanced Functional Materials",
+      "motivo": "A página do artigo respondeu com erro 403; lemos o resumo oficial no registro do Crossref."
+    }
+  ]
+}
