@@ -1,0 +1,12 @@
+{
+  "publicavel": true,
+  "conteudo": "3a948cbfc6d64259660cde3cb54f1faec6f2506af895d5879ded92a4cff8aa47",
+  "relatorio": {
+    "removidas": [],
+    "avisos": [
+      "Notícia grok-treinado-com-claude: não deu para confirmar o link https://tecnoblog.net/noticias/grok-teria-sido-treinado-indevidamente-com-ia-da-anthropic/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida.",
+      "Notícia maldicao-do-baterista: não deu para confirmar o link https://doi.org/10.1136/bmj-2026-101536 (bloqueio, limite de acessos, erro do servidor ou demora). Mantida."
+    ],
+    "palavras": 2881
+  }
+}

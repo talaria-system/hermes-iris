@@ -1,0 +1,1084 @@
+{
+  "versao": 1,
+  "data": "2026-12-31",
+  "titulo": "A criptografia com prazo para sair e a novela que valia por 140 obras",
+  "resumo": "Os Estados Unidos antecipam em oito anos o fim de uma criptografia usada em sites e celulares, depois de descobertas feitas por laboratórios de IA. No Brasil, a Lei do Streaming é sancionada com cota de 10% e sem o atalho que contava capítulo por capítulo.",
+  "janela": {
+    "inicio": "2026-12-30T05:35:00-03:00",
+    "fim": "2026-12-31T05:35:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "estilo": "animado, natural",
+      "texto": "Bom dia! Hoje é quinta-feira, trinta e um de dezembro, último dia do ano. Eu sou o Hermes."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa, sorrindo",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje."
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e os links de tudo estão na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Recado dado. Agora, vamos às notícias!"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Agora, as rápidas do dia."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Fôlego curto, assunto variado. Vamos!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "criptografia-p256-prazo-2027",
+      "tipo": "destaque",
+      "assunto": "ia",
+      "titulo": "EUA dizem qual criptografia trocar primeiro e antecipam em oito anos o fim da P-256",
+      "resumo": "Em 30/12/2026, o NIST, órgão de padrões dos Estados Unidos, passou a desaconselhar a criptografia de curvas elípticas com menos de 384 bits, incluindo P-256 e Ed25519, e proibirá seu uso em novas assinaturas e chaves depois de 31/12/2027. O plano de 27 de outubro previa isso para depois de 2035. Verificar assinaturas antigas continua permitido. RSA de 2.048 bits ou mais e curvas como P-384 e P-521 são aceitos até o fim de 2028 e devem ser proibidos depois de 2032. No mesmo dia, cinco agências, entre elas NSA e CISA, pediram ação imediata sobre três grupos: DSA, grupos antigos de Diffie-Hellman (como os IKE 22, 23 e 24) e criptografia baseada em emparelhamento. O motivo são descobertas matemáticas de laboratórios americanos de IA, que as agências não identificaram nem descreveram. OpenAI e Anthropic haviam dito, no início do mês, que encontraram fraquezas em criptografia usada na internet. Nenhuma agência disse que P-256 ou Ed25519 foram quebradas, e a avaliação oficial segue a de 2 de dezembro: não há ameaça imediata e generalizada. As datas obrigam sistemas federais dos EUA; para os demais, servem de referência. Os substitutos indicados são ML-KEM, ML-DSA e SLH-DSA.",
+      "porQueImporta": "A P-256 está em certificados de sites, chaves de acesso e aplicativos de banco. Quem mantém sistemas precisa saber onde ela é usada e separar o que cria assinaturas novas do que só confere as antigas. A troca, prevista para a próxima década, passa a caber em um ano.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "NIST",
+          "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Nextgov/FCW",
+          "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "PostQuantum",
+          "url": "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+          "publicadoEm": "2026-12-31"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Os Estados Unidos dão um ano para aposentar uma criptografia usada no mundo todo."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Vamos começar por uma peça que quase ninguém vê. Sabe quando você entra em um site com a digital, sem digitar senha?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A chave de acesso."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Essa. Por baixo dela, o celular assina um recado que só ele consegue assinar. E o tipo de assinatura que a Apple e o Google usam ali ganhou data para sair de cena."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que data?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Fim de dois mil e vinte e sete. O NIST, o órgão de padrões dos Estados Unidos, avisou ontem que, depois disso, ela não serve mais para assinar nada novo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E isso já não estava previsto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Estava, para depois de dois mil e trinta e cinco. Eles tinham publicado esse plano em outubro. Nove semanas depois, cortaram oito anos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ninguém corta oito anos de um prazo por capricho."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O motivo é o mais curioso. Laboratórios americanos de inteligência artificial acharam atalhos matemáticos contra parte da criptografia que a gente usa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quais laboratórios?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "As agências não disseram. Mas a OpenAI e a Anthropic contaram, no começo do mês, que tinham encontrado fraquezas desse tipo, cada uma por conta própria. E aqui vai o nosso aviso: quem escreve este roteiro é o Claude, da Anthropic. E as nossas vozes são do Google."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aviso dado. Agora, deixa eu traduzir o tal atalho. Essa criptografia tem duas chaves. Uma é pública, qualquer um vê. A outra é secreta e fica no seu celular."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "|isso| E a graça é que ninguém consegue sair da pública e chegar à secreta. A conta levaria tempo demais."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só que o atalho encurta a conta. Segundo autoridades que falaram com jornalistas, drasticamente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então a minha digital não protege mais nada?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Calma. Aí você foi longe demais."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Fui?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Foi. Nenhuma das agências disse que essa assinatura foi quebrada. Elas mantêm a avaliação do começo do mês: não existe ameaça imediata e generalizada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mas o mesmo comunicado usa a palavra \"imediatamente\"."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para outra coisa. São três técnicas mais antigas ou mais raras. Uma delas, a DSA, já vinha sendo abandonada há anos. O receio é que ainda esteja rodando em empresas de infraestrutura crítica."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tá, retiro o susto. São duas filas. Essas três saem já. A da chave de acesso, que se chama pê duzentos e cinquenta e seis, sai rápido, mas com prazo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E as duas filas têm um buraco no meio. O governo não explicou qual é a descoberta, nem quanto a proteção enfraqueceu."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Publicar a receita também seria um problema."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Seria. Só que, sem ela, quem está de fora tem que confiar. Eu entendo o segredo, mas não acho confortável."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nem eu. <short pause> E quem tem que obedecer? A data do NIST só obriga os sistemas do governo americano."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então uma empresa brasileira pode ignorar?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No papel, pode. Na prática, empresas, auditores e outros governos usam essa tabela como referência. E os navegadores têm calendário próprio. O Chrome, por exemplo, deixa de confiar em março nas autoridades certificadoras que assinam com essa técnica."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Autoridade certificadora é quem garante que o site do banco é mesmo o do banco."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. Se a sua empresa tem site, vale perguntar ao fornecedor quem assina o seu certificado, e com o quê."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E para quem só usa o celular?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí a troca vem de quem faz o aparelho e o aplicativo. Não tem botão para apertar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Já para quem cuida de sistema, tem uma pegadinha boa. Conferir uma assinatura antiga continua valendo depois do prazo. Criar uma nova, não."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Parece tranquilo. É só não cadastrar mais ninguém do jeito velho."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Não é, não. Cada vez que você encosta o dedo para entrar, o celular cria uma assinatura nova."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ah. Então o cadastro é velho, mas a assinatura é de hoje."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Exato. Quem notou isso foi um especialista, no site PostQuantum. Ele aconselha não esperar o fim do ano nos sistemas críticos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os substitutos, pelo menos, já existem. São os algoritmos feitos para resistir até a computador quântico, e o NIST diz que continua confiando neles depois de ver as descobertas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então o trabalho chato é o primeiro: descobrir onde a assinatura velha está escondida."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E costuma estar em lugar que ninguém anotou."
+        }
+      ]
+    },
+    {
+      "id": "lei-do-streaming-vetos",
+      "tipo": "destaque",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Lei do Streaming é sancionada: 10% de catálogo brasileiro, sem o teto de 700 obras",
+      "resumo": "A Lei 15.616/2026, sancionada com vetos e publicada em edição extra do Diário Oficial de 29/12/2026, exige que serviços de vídeo sob demanda tenham no mínimo 10% de conteúdo brasileiro no catálogo, metade dele independente. A cota começa em 2% um ano após a publicação e sobe 1,6 ponto percentual por ano até chegar a 10%. A lei também pede visibilidade para obras brasileiras em buscas, sugestões e página inicial, obriga fabricantes de TVs a dar acesso direto à TV aberta na tela inicial e proíbe que privilegiem produtos próprios. Cria uma Condecine de até 3% da receita bruta no Brasil para streaming e de até 0,8% para plataformas de compartilhamento de vídeos, com abatimento de até 60% para quem investir em obras brasileiras independentes. As multas vão de R$ 10 mil a R$ 50 milhões por infração. Foram vetados a dispensa para catálogos com mais de 700 obras brasileiras, a contagem de capítulos um a um para esse limite e a dispensa automática para serviços com menos de 200 mil usuários. O Ministério da Cultura diz que os vetos dão efetividade à cota; a Strima, associação das plataformas, diz que eles podem reduzir a oferta de títulos estrangeiros. O Congresso ainda vai analisar os vetos.",
+      "porQueImporta": "A lei muda o que aparece no catálogo e na tela inicial da TV de quem assina streaming no Brasil. Para as empresas, cria custo, cadastro na Ancine e uma cota que cresce junto com o catálogo.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Presidência da República",
+          "url": "https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15616.htm",
+          "publicadoEm": "2026-12-29"
+        },
+        {
+          "nome": "Ministério da Cultura",
+          "url": "https://www.gov.br/cultura/pt-br/assuntos/noticias/vetos-ao-pl-do-streaming-fortalecem-a-producao-audiovisual-independente-e-dao-efetividade-a-cota-de-obras-brasileiras",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Teletime",
+          "url": "https://teletime.com.br/30/12/2026/lula-sanciona-com-vetos-a-lei-do-streaming/",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/sancionada-lei-que-cria-cota-nacional-nos-streamings",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Convergência Digital",
+          "url": "https://convergenciadigital.com.br/internet/lula-sanciona-lei-do-streaming-com-vetos-e-enfrentara-novo-congresso-nacional/",
+          "publicadoEm": "2026-12-30"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "A Lei do Streaming é sancionada, e o seu catálogo vai ter cota brasileira."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, uma notícia daqui do Brasil que mexe com o seu sofá. A Lei do Streaming foi sancionada nesta semana. E eu quero contar essa história com uma novela."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma novela?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma imaginária, de cento e quarenta capítulos. Ela é uma obra ou são cento e quarenta?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Uma. Ninguém diz que viu cento e quarenta novelas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pois no texto que saiu do Congresso, para um dos limites, cada capítulo podia contar sozinho."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Limite de quê?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A lei diz que dez por cento do catálogo tem que ser brasileiro. Só que havia uma saída: quem passasse de setecentas obras nacionais estava dispensado da porcentagem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Espera, deixa eu fazer a conta. Com cinco novelas dessas, capítulo por capítulo, dá setecentos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cinco novelas, e pronto."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "divertida",
+          "texto": "<chuckle> É a cota mais noveleira do mundo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O governo vetou as duas coisas. Caiu o teto de setecentas e caiu a contagem por capítulo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E isso ia fazer diferença de verdade, ou era só um detalhe no papel?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ia. Um estudo preliminar da Ancine, a agência do cinema, com o Ministério da Cultura, olhou vinte plataformas. Por aquela conta, quinze já passavam do limite."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quinze de vinte. Então a cota nascia cumprida para quase todo mundo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É o argumento do governo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mas eu quero pôr o outro lado na mesa, porque ele também tem lógica. Sem teto, a obrigação cresce junto com o catálogo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Como assim?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Imagina um serviço com dez mil títulos. Dez por cento são mil obras brasileiras. Se ele não achar mil para licenciar, tem outro jeito de fechar a conta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tirar título estrangeiro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso. É o que diz a Strima, a associação das plataformas. Ela avisa que o assinante pode acabar com menos opções."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pode. Mas também é a associação de quem vai pagar a conta. Eu leria com esse filtro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Leria os dois com filtro. O estudo que defende o veto também vem de quem defende a cota."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Justo. <short pause> E ninguém vai precisar de mil obras amanhã. A lei só entra em vigor daqui a um ano, e começa com dois por cento."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No nosso serviço imaginário, duzentas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Depois sobe um pouquinho por ano, até chegar aos dez por cento no fim de dois mil e trinta e dois. E metade tem que ser de produção independente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então dá tempo de produzir. Nisso eu cedo: o susto do catálogo encolhendo fica bem menor com cinco anos de rampa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E tem uma parte que pode aparecer na sua sala mais do que a cota. A tela inicial."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Da televisão?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Da televisão e do aplicativo. O streaming vai ter que dar visibilidade às obras brasileiras na busca, nas sugestões. E o fabricante da TV não pode esconder os canais abertos nem empurrar o serviço dele na frente dos outros."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Essa eu não esperava em uma lei de streaming."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nem eu. E é onde a gente mais tropeça, naquele monte de quadradinho."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Falta o dinheiro. As plataformas passam a pagar uma contribuição de até três por cento do que faturam aqui. Para sites de vídeo, como o YouTube, o máximo é zero vírgula oito."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a pergunta que todo mundo faz: a mensalidade vai subir?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não sei. A lei não trata disso, e nas reportagens que lemos nenhuma empresa falou em preço."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então fica sem resposta, por enquanto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Fica. O que ainda pode mudar é a parte da novela. Os vetos voltam para o Congresso, que pode derrubar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, cento e quarenta capítulos ainda podem virar cento e quarenta obras."
+        }
+      ]
+    },
+    {
+      "id": "coreia-desliga-agentes-ia",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "Coreia do Sul autoriza atendentes públicos a desligar na cara de agentes de IA",
+      "resumo": "Diretrizes de emergência divulgadas em 30/12/2026 pelo Ministério do Interior da Coreia do Sul e outros órgãos permitem que atendentes de centrais públicas encerrem ligações de assistentes de IA que repitam o mesmo pedido três vezes ou mais. Também podem desligar, depois de um aviso, se a chamada for longa demais ou trouxer ofensas, e quando o agente não se identifica como IA. O atendente não pode ser prejudicado na avaliação. Pedidos que exigem confirmação de identidade devem ser feitos pela própria pessoa, mas emergências com risco à vida são aceitas. O aplicativo de agentes Pickle chegou a cerca de 1,17 milhão de usuários semanais na semana encerrada em 6 de dezembro, ante 23 mil no fim de outubro, segundo a WiseApp-Retail. As regras entram em vigor até o início de janeiro, e um plano mais amplo, previsto para 2027, tratará da situação jurídica e da responsabilidade dos agentes.",
+      "porQueImporta": "Agentes que ligam sozinhos já sobrecarregam serviços feitos para pessoas. Quem opera atendimento, filas ou APIs vai precisar de regra parecida: identificar o robô, limitar repetição e proteger quem atende.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "AJP",
+          "url": "https://www.ajupress.com/view/20261230124337913",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+          "publicadoEm": "2026-12-30"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Na Coreia do Sul, o atendente já pode desligar na cara do robô."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Coreia do Sul. Lá, muita gente passou a mandar um assistente de inteligência artificial ligar para o serviço público no seu lugar. E o assistente não cansa de ligar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É o sonho de quem já ouviu musiquinha de espera."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o pesadelo de quem atende. Agora, o governo liberou: se o robô ligar três vezes com o mesmo pedido, o funcionário pode desligar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pode sem levar bronca?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Sem. A regra, que começa a valer agora na virada do ano, diz que isso não pode pesar na avaliação dele. Também vale quando a conversa se arrasta demais, ou quando o robô xinga."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O robô xinga?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Repassa ofensa, é o que diz a regra. Nesses casos, o atendente avisa antes de desligar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eu fiquei pensando em quem usa o assistente porque precisa. Se for uma emergência?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí tem que atender. Risco à vida é aceito, mesmo vindo de uma máquina. Já o que exige confirmar identidade, só com a própria pessoa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso cresceu tão rápido assim?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um aplicativo só, o Pickle, foi de vinte e três mil usuários por semana para mais de um milhão. Em menos de dois meses. É uma estimativa de mercado."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então não é birra com tecnologia. É fila."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É fila. E falta decidir quem responde quando o robô faz besteira. Isso ficou para dois mil e vinte e sete."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que começa amanhã, aliás."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "bem-humorado",
+          "texto": "Coitado do atendente. Nem deu tempo de estourar o champanhe."
+        }
+      ]
+    },
+    {
+      "id": "aws-rds-troca-criptografia",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "Amazon RDS permite criptografar um banco em produção com pouca parada",
+      "resumo": "Em 29/12/2026, a AWS anunciou que o recurso Blue/Green Deployments do Amazon RDS aceita uma chave do KMS diferente no ambiente novo. Com isso, dá para criptografar um banco que nasceu sem criptografia ou trocar a chave de um que já tem. Antes, era preciso tirar um snapshot e restaurar com outra chave, com parada longa. O ambiente novo fica sincronizado por replicação até a virada. Vale para Aurora MySQL, Aurora PostgreSQL, RDS para MySQL, PostgreSQL e MariaDB, em todas as regiões da AWS. A documentação informa que não é possível transformar um banco criptografado em um sem criptografia. O anúncio não traz o tempo de parada nem números.",
+      "porQueImporta": "Criptografar um banco antigo costumava ficar parado na lista de pendências por exigir uma janela longa de manutenção. A mudança reduz esse custo, mas pede teste de replicação, capacidade para dois ambientes e um plano para a virada.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "AWS",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+          "publicadoEm": "2026-12-29"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "Na Amazon, ficou mais fácil pôr cadeado em banco de dados antigo."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Amazon, na parte de bancos de dados. Imagina um banco que nasceu anos atrás sem criptografia, e hoje a empresa inteira depende dele."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E a auditoria pergunta todo ano quando ele vai ser criptografado."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E todo ano alguém responde \"em breve\"."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tinha motivo. Era preciso tirar uma cópia, restaurar com a chave nova e deixar o sistema fora do ar enquanto isso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora mudou. Na terça, a AWS anunciou que dá para fazer isso com dois ambientes lado a lado, o azul e o verde."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Azul é o que está no ar, verde é o novo?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso. O verde já nasce com o cadeado e vai copiando tudo o que acontece no azul. Quando os dois estão iguais, você vira a chave."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E aí não para nada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para um pouco. A AWS fala em parada mínima, e não diz quanto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então eu testaria antes de prometer para o chefe. E contaria o custo: por um tempo, são dois bancos ligados."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Bem lembrado. Serve também para quem já tem criptografia e quer trocar a chave."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o caminho contrário, tirar o cadeado?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Esse não tem. A documentação diz que banco criptografado não volta a ser aberto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Faz sentido. Vale para quais?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para o Aurora e para os serviços de MySQL, PostgreSQL e MariaDB, em todas as regiões."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Lá se foi a desculpa do \"em breve\"."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "Sempre sobra \"depois do congelamento de fim de ano\"."
+        }
+      ]
+    },
+    {
+      "id": "big-techs-12-tri-2027",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Cinco big techs devem investir US$ 1,2 trilhão em 2027, mais que o resto do S&P 500",
+      "resumo": "Amazon, Alphabet, Meta, Microsoft e Oracle devem investir juntas US$ 1,2 trilhão em 2027, mais do que todas as outras empresas do índice S&P 500 somadas, segundo estimativas da Visible Alpha divulgadas pelo Financial Times e relatadas pelo NeoFeed. Nos primeiros nove meses de 2026, elas responderam por 45% dos investimentos das empresas do índice, ante 34% em 2025. Boa parte vai para data centers, chips da Nvidia e conectividade. Alphabet e Meta não recompraram ações no período e emitiram papéis para levantar recursos; a Alphabet lançou em fevereiro um título de dívida com vencimento em 100 anos, e a Oracle captou dezenas de bilhões de dólares em dívida. Analistas do J.P. Morgan atribuem cerca de 20% do crescimento recente dos Estados Unidos a investimentos ligados à tecnologia. O Nasdaq 100 cai mais de 10% desde o pico de outubro.",
+      "porQueImporta": "O preço e a oferta de nuvem dependem desse gasto. Se a demanda não acompanhar, o efeito passa das cinco empresas para a economia americana e para quem contrata capacidade delas.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "NeoFeed",
+          "url": "https://neofeed.com.br/negocios/cinco-big-techs-contra-o-resto-de-wall-street-na-corrida-dos-investimentos/",
+          "publicadoEm": "2026-12-30"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Cinco empresas de tecnologia devem investir mais do que todo o resto da bolsa americana de elite."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mercado. Pega as quinhentas maiores empresas da bolsa americana, as do índice S e P quinhentos. Separa cinco: Amazon, Alphabet, Meta, Microsoft e Oracle."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cinco de um lado, quatrocentas e tantas do outro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Em dois mil e vinte e sete, as cinco devem investir mais do que todas as outras juntas."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Juntas? Com petróleo, banco, farmácia, tudo?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tudo. É uma estimativa, de um vírgula dois trilhão de dólares. Quem publicou foi o Financial Times, e nós lemos no NeoFeed."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E vai para onde? Data center?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Boa parte. Data center, chip da Nvidia e equipamento de rede."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas essas empresas são máquinas de dinheiro. Elas têm de onde tirar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tinham com folga. Agora, a Alphabet e a Meta venderam ações novas para levantar recursos. E a Alphabet, dona do Google, que faz as nossas vozes, lançou neste ano uma dívida que vence daqui a cem anos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cem anos? Quem emprestou não vai estar aqui para receber."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nem quem assinou."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O que me preocupa é o tamanho do resto pendurado nisso. Se as cinco pisam no freio, quem sente?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A economia americana. Analistas do J P Morgan ligam a esse tipo de investimento uns vinte por cento do crescimento recente do país."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o mercado já desconfia?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um pouco. O índice das grandes de tecnologia caiu mais de dez por cento desde outubro. A suspeita é de obra maior do que a procura."
+        }
+      ]
+    },
+    {
+      "id": "iphone-p7-logotipos",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Ladrão de senhas de iPhone esconde endereços em logotipos de marcas famosas",
+      "resumo": "A iVerify, empresa de segurança para celulares, relatou uma campanha ativa que infectou milhares de iPhones em mais de 90 países e territórios no fim de dezembro de 2026. O programa, chamado P7, rouba senhas, dados de carteiras de criptomoedas e mensagens do WeChat. Os endereços dos servidores que recebem os dados ficam escondidos nos pixels de imagens com logotipos de Nike, Facebook e Telegram, guardadas em 25 espaços de nuvem da AWS, Alibaba e Tencent. A Amazon desativou os seis que estavam com ela; os demais seguiam no ar. A infecção ocorre ao abrir páginas falsas, muitas de novelas curtas e livros, sem precisar baixar arquivo. O programa funciona até o aparelho ser reiniciado. As falhas usadas já têm correção: a recomendação é atualizar para o iOS 27.3.1 ou, em aparelhos que não o aceitam, para o iOS 18.7.13.",
+      "porQueImporta": "Quem usa iPhone com sistema antigo deve atualizar. Para equipes de segurança, bloquear endereços não basta: o tráfego parece um download comum de imagem em um provedor de nuvem conhecido.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Canaltech",
+          "url": "https://canaltech.com.br/smartphone/novo-virus-infecta-milhares-de-iphones-e-rouba-senhas-de-usuarios/",
+          "publicadoEm": "2026-12-30"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "Um ladrão de senhas de iPhone se esconde dentro de logotipos famosos."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "iPhone. Se o seu está com atualização pendente, esta é para você. Um programa que rouba senhas infectou milhares de aparelhos, em mais de noventa países."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por aplicativo falso?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nem isso. Basta abrir a página errada. Muitas eram sites falsos de livros e daquelas novelinhas curtas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Sem baixar nada?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nada. E ele leva senha guardada, carteira de criptomoeda, mensagem do WeChat."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Esse tipo de programa precisa mandar o que roubou para algum servidor. Em geral, é por aí que se corta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pois é aí que está a esperteza. O endereço do servidor não fica no programa. Fica escondido nos pontinhos de uma imagem, um logotipo da Nike, do Facebook ou do Telegram."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ou seja, para quem vigia a rede, o celular só baixou uma figura."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "De um serviço de nuvem conhecido. Bloqueou o endereço? Eles trocam a figura."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Isso é irritante de tão bem pensado. E quem descobriu?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma empresa de segurança de celulares, a iVerify. A Amazon já derrubou as imagens que estavam com ela. Outras, na Alibaba e na Tencent, continuavam no ar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E a defesa?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Atualizar. As falhas que ele usa já têm correção da Apple."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Reiniciar o aparelho ajuda?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Interrompe o programa, porque ele só roda até o celular reiniciar. Mas a porta continua aberta. Quem fecha é a atualização."
+        }
+      ]
+    },
+    {
+      "id": "grok-treinado-com-claude",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "SpaceX treinou o Grok com respostas do Claude por mais de um ano, diz jornal",
+      "resumo": "Segundo o New York Times, com base em mais de uma dúzia de funcionários e ex-funcionários da SpaceX e em documentos internos, a empresa usou respostas do Claude, da Anthropic, para treinar o Grok, prática chamada de destilação e proibida pelos termos da Anthropic. A reportagem foi relatada por The Decoder e Tecnoblog. Quando a Anthropic bloqueou o acesso, engenheiros teriam usado contas pessoais e serviços de terceiros. Um dos projetos previa coletar 1 milhão de exemplos de tarefas de programação; cerca de 100 mil teriam sido obtidos. Depois de queixas da Anthropic, a SpaceX encerrou os projetos, a equipe do Grok perdeu o acesso de vez e a Anthropic passou a poder auditar o uso. As duas também são parceiras: a Anthropic espera pagar US$ 3 bilhões por mês por capacidade de computação da SpaceX. As matérias lidas não trazem uma resposta da SpaceX. O roteiro deste programa é escrito pelo Claude.",
+      "porQueImporta": "Mostra que a cópia de respostas entre modelos não é só acusação contra laboratórios chineses e que contratos de IA passam a prever auditoria. Para quem usa modelos de terceiros, os termos de uso contam.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/grok-teria-sido-treinado-indevidamente-com-ia-da-anthropic/",
+          "publicadoEm": "2026-12-31"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "O Grok, de Elon Musk, teria estudado com as respostas do Claude."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Grok, o chatbot da empresa de Elon Musk. Segundo o New York Times, ele foi treinado em parte com respostas de um concorrente, o Claude. Aviso necessário: o Claude escreve este roteiro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a gente está falando de quem segura a caneta. Redobra o cuidado."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por isso, só o que está relatado. O jornal ouviu mais de uma dúzia de funcionários e ex-funcionários da SpaceX, que hoje é a dona do Grok."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E como se estuda pelo concorrente?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Você faz milhares de perguntas ao outro modelo e usa as respostas como material de treino. O nome é destilação. Os termos da Anthropic, que faz o Claude, proíbem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ninguém percebeu?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Perceberam e bloquearam. Aí, segundo a reportagem, engenheiros passaram a usar contas pessoais e serviços de terceiros."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso durou quanto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mais de um ano. Depois das queixas, a SpaceX encerrou os projetos, e a equipe do Grok perdeu o acesso de vez."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eu esperaria um processo depois disso."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu também. Só que as duas são parceiras. A Anthropic aluga computadores da SpaceX e espera pagar três bilhões de dólares por mês."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Por mês?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por mês."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Bom, aí a briga fica educada. Alguém comentou o lado da SpaceX?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Nas matérias que lemos, não há resposta da empresa. O que ficou combinado é que a Anthropic pode auditar o uso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cola na prova, e o professor é também o inquilino."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "divertido",
+          "texto": "E um inquilino de três bilhões por mês."
+        }
+      ]
+    },
+    {
+      "id": "maldicao-do-baterista",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "Estudo com 614 mil músicos de metal derruba a maldição do baterista",
+      "resumo": "Um estudo publicado na edição de Natal do BMJ, revista médica britânica que nessa época aceita temas bem-humorados, testou a \"maldição do baterista\" do filme This Is Spinal Tap, de 1984. Os autores usaram a Encyclopaedia Metallum, um arquivo mantido por voluntários, com 614.340 músicos de 172.769 bandas de heavy metal entre 1950 e 2025. Bateristas morreram a uma taxa de 58,4 por 100 mil pessoas-ano; guitarristas e baixistas, 61,1. Vocalistas tiveram taxa de 72,5, ou 1,25 vez a dos guitarristas, diferença concentrada nos homens. Tecladistas ficaram em 0,81 vez a taxa dos guitarristas. Após 40 anos de carreira, 96,3% dos bateristas estavam vivos, ante 95,1% dos vocalistas e 98,2% dos tecladistas. O estudo mostra associação, não a causa, e depende de registros feitos por voluntários.",
+      "porQueImporta": "É um exemplo leve de como uma base mantida por fãs pode responder a uma pergunta séria, e de como checar uma crença popular com dados costuma mudar a pergunta.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "BMJ",
+          "url": "https://doi.org/10.1136/bmj-2026-101536",
+          "publicadoEm": "2026-12-14"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "E a ciência investiga se ser baterista de metal faz mal à saúde."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "sorrindo",
+          "texto": "Hora da curiosidade! E ela começa com um baterista que explode no palco."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Como é que é?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Em um filme. This Is Spinal Tap, de mil novecentos e oitenta e quatro, uma comédia sobre uma banda de metal que não consegue manter um baterista vivo. Um deles morre em um estranho acidente de jardinagem."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E alguém resolveu conferir se isso acontece fora do cinema."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dois pesquisadores. Saiu no BMJ, uma revista médica britânica muito séria, que no Natal publica estudos sobre temas engraçados."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Tema engraçado, mas com dados?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Com dados de mais de seiscentos mil músicos de heavy metal. Eles usaram uma enciclopédia do gênero, mantida por voluntários."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então quero o veredito. O baterista corre perigo?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Não. Morre no mesmo ritmo do guitarrista e do baixista."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Fim da maldição."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dessa, sim. Só que apareceu outra. Quem morre mais é o vocalista, vinte e cinco por cento acima do guitarrista."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Será que não é só fama? A morte de um cantor sai no jornal, a do baixista ninguém anota."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eles pensaram nisso. Compararam com os registros de óbito da Suécia, e a diferença continuou."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Bom, retiro a objeção. E por quê?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O estudo não prova a causa. E a diferença se concentra nos homens."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Alguém se deu bem nessa história?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O tecladista. Tem a menor taxa entre os que a reportagem compara."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O sujeito sentado lá no canto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quietinho, com boa postura. <laugh> E, sobre explodir no palco, os autores não acharam sinal de que seja comum."
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até amanhã."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa",
+      "texto": "Até amanhã. E confira o que os seus agentes fizeram durante a noite."
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "TechCrunch",
+      "motivo": "O feed respondeu com erro 403; lemos só a lista de títulos."
+    },
+    {
+      "nome": "Crunchbase News",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "Tecnoblog",
+      "motivo": "A página da matéria consultada respondeu com erro 403; os textos foram lidos pelo feed do site."
+    },
+    {
+      "nome": "BMJ",
+      "motivo": "A página do artigo respondeu com erro 403; lemos o resumo oficial no registro do Crossref."
+    },
+    {
+      "nome": "The New York Times",
+      "motivo": "Não consultamos a reportagem original sobre o Grok; usamos matérias que a relatam."
+    },
+    {
+      "nome": "Financial Times",
+      "motivo": "Não consultamos a reportagem original sobre os investimentos; usamos a matéria do NeoFeed."
+    }
+  ]
+}
