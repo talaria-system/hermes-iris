@@ -1,0 +1,12 @@
+{
+  "publicavel": true,
+  "conteudo": "8df539ce782b3fd55966bfd6295fd923da98358377cd3937388a311ab214be63",
+  "relatorio": {
+    "removidas": [],
+    "avisos": [
+      "Notícia alerta-pri-desaparecidos-celular: não deu para confirmar o link https://tecnoblog.net/noticias/operadoras-terao-de-enviar-alerta-de-pessoas-desaparecidas/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida.",
+      "Notícia alerta-pri-desaparecidos-celular: não deu para confirmar o link https://revistacenarium.com.br/nova-lei-obriga-alerta-gratuito-no-celular-sobre-desaparecidos-veja-como-agir/ (bloqueio, limite de acessos, erro do servidor ou demora). Mantida."
+    ],
+    "palavras": 2959
+  }
+}

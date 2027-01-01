@@ -1,0 +1,1091 @@
+{
+  "versao": 1,
+  "data": "2027-01-01",
+  "titulo": "O alerta que ainda não toca e o relógio que não tinha dono",
+  "resumo": "Uma lei nova obriga as operadoras a avisar pelo celular quando uma pessoa vulnerável desaparece, mas falta definir como. E um estudo mostra que muitos computadores com Windows recebem a hora de uma fonte só, sem como perceber um erro.",
+  "janela": {
+    "inicio": "2026-12-31T05:35:00-03:00",
+    "fim": "2027-01-01T05:37:00-03:00"
+  },
+  "abertura": [
+    {
+      "vinheta": "abertura"
+    },
+    {
+      "trilha": "cama"
+    },
+    {
+      "apresentador": "hermes",
+      "estilo": "animado, natural",
+      "texto": "Bom dia, e feliz ano novo! Hoje é sexta-feira, primeiro de janeiro de dois mil e vinte e sete. Eu sou o Hermes."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa, sorrindo",
+      "texto": "E eu sou a Íris. Oi, gente! Olha só o que tem hoje."
+    }
+  ],
+  "chamadaParaNoticias": [
+    {
+      "apresentador": "hermes",
+      "texto": "Antes, um recado: nós dois somos vozes de inteligência artificial, e os links de tudo estão na página do episódio."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Recado dado. Agora, vamos às notícias!"
+    }
+  ],
+  "passagemRapidas": [
+    {
+      "vinheta": "destaque"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Chegou a hora das rápidas."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Uma atrás da outra, sem perder o fôlego. Vamos!"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "alerta-pri-desaparecidos-celular",
+      "tipo": "destaque",
+      "assunto": "brasil-tecnologia",
+      "titulo": "Operadoras terão de avisar pelo celular quando uma pessoa vulnerável desaparecer",
+      "resumo": "A Lei 15.619, de 29/12/2026, publicada no Diário Oficial de 30/12, cria o Alerta Pri. A notificação do desaparecimento de crianças, adolescentes, idosos e pessoas com deficiência passa a ir também para as empresas de telefonia móvel, que devem enviar alerta imediato e gratuito aos usuários da região. A lei já vale, mas depende de regulamento, sem prazo, e de uma autoridade, ainda não definida, que vai coordenar as emissões. O texto não diz qual tecnologia será usada nem o tamanho da região. Redes sociais e aplicativos de mensagem dependem de convênio. Dados de localização do aparelho da pessoa desaparecida, obtidos com autorização judicial, podem ser usados no alerta com o aval das autoridades que os pediram. A investigação imediata, que já valia para crianças e adolescentes, passa a valer para idosos e pessoas com deficiência. O nome homenageia Priscila Belfort, desaparecida no Rio em 2004. Segundo o Ministério da Justiça, o país teve mais de 82 mil desaparecimentos entre janeiro e novembro de 2026.",
+      "porQueImporta": "A obrigação alcança todas as operadoras móveis, mas o primeiro alerta nacional ainda não tem data. A escolha da tecnologia e dos controles de segurança importa: o sistema de avisos da Defesa Civil foi invadido em junho de 2026.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Lei 15.619/2026 (Planalto)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15619.htm",
+          "publicadoEm": "2026-12-30"
+        },
+        {
+          "nome": "Tecnoblog",
+          "url": "https://tecnoblog.net/noticias/operadoras-terao-de-enviar-alerta-de-pessoas-desaparecidas/",
+          "publicadoEm": "2026-12-31"
+        },
+        {
+          "nome": "Revista Cenarium",
+          "url": "https://revistacenarium.com.br/nova-lei-obriga-alerta-gratuito-no-celular-sobre-desaparecidos-veja-como-agir/",
+          "publicadoEm": "2026-12-31"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "Uma lei nova manda o celular avisar quando alguém desaparece por perto."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Vamos abrir o ano com uma lei nova aqui do Brasil, sobre pessoas desaparecidas. Imagina que uma criança some em uma praia lotada, hoje à tarde."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Feriado, calor, todo mundo de boné. Dá para ver a cena."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pela lei, a notificação do sumiço passa a ir também para as operadoras de celular. E elas têm que mandar um alerta, de graça, para quem está naquela região."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Para todo mundo, ou só para quem se cadastrou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O texto fala em usuários da região do desaparecimento. Não menciona cadastro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então, hoje à tarde, nessa praia imaginária, o meu celular toca."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não toca."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Como, não? A lei ainda não está valendo?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Está, desde quarta-feira. Só que ela manda o governo escolher uma autoridade para coordenar os avisos. Essa escolha ainda não saiu, e a lei não deu prazo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ou seja, existe a obrigação e falta quem aperte o botão."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Falta até o botão. Não está escrito se o aviso vem por SMS, por notificação ou por aquele alerta que toca alto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O da Defesa Civil. Esse eu defendo. Ele chega a todo aparelho compatível ligado às antenas da área, sem cadastro nenhum. Está pronto, é só usar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pronto, está. Seguro, eu já tenho dúvida."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Por causa de junho?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por causa de junho. Invadiram o sistema, e celulares receberam um alerta com a palavra misantropia, escrita com um número quatro no fim."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "E o Brasil foi ao Google perguntar o que é misantropia."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É ódio à humanidade, para quem ficou com vergonha de perguntar. <short pause> O sistema passou umas trinta e seis horas fora do ar e voltou com acesso restrito."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tá, eu cedo um pouco. Continuo achando o melhor caminho, mas com tranca na porta. Porque, nesse caso, um alerta falso é pior do que um susto. Se chega a foto da pessoa errada, alguém pode sair atrás de um inocente."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A lei dá essa tarefa à tal autoridade: garantir quem é a pessoa desaparecida e validar o que vai ser enviado. E uma regra de dois mil e dezenove, que continua lá, diz que o alerta não deve sair se espalhar a mensagem aumentar o risco para a criança."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Faz sentido. Quem levou também tem celular."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Pois na nossa praia, o telefone da própria criança pode ajudar. A localização dele pode entrar no aviso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Opa. Aí eu quero saber quem autoriza."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um juiz, quando há indício de risco à vida. Isso já existia. A novidade é poder usar o dado no alerta, se a polícia que pediu concordar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Com juiz no meio, fico mais tranquila. E o WhatsApp? O grupo da família costuma ser mais rápido do que qualquer operadora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Esse não é obrigado. Aplicativo de mensagem e rede social só entram por convênio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então a parte mais rápida ficou opcional."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ficou. A Meta já participa de um acordo assim, no Facebook e no Instagram, mas só para crianças e adolescentes."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E aí a lei nova vai além. Agora troca a criança da praia por um avô que se perdeu do grupo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ele também conta. Idosos e pessoas com deficiência entram no alerta. E a investigação tem que começar na hora, com aviso a aeroporto, porto e empresa de ônibus. Para criança, isso já valia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Eu acho essa a parte mais importante, e é a que não depende de botão nenhum. Porque muita gente ainda acredita que precisa esperar vinte e quatro horas."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não precisa. A orientação é ligar para o um nove zero e registrar o boletim logo, com uma foto recente."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E não é situação rara. Foram mais de oitenta e dois mil desaparecimentos no país, de janeiro a novembro."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A lei se chama Alerta Pri por causa de uma dessas pessoas. Priscila Belfort saiu do trabalho para almoçar, no Rio, em dois mil e quatro. Nunca foi encontrada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o projeto, é de quando?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "De dois mil e dezessete. Levou nove anos para virar lei."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tomara que o regulamento não tenha a mesma paciência."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Até ele sair, na praia ou em qualquer lugar, o caminho ainda é o telefone. Um nove zero."
+        }
+      ]
+    },
+    {
+      "id": "relogio-windows-servidor-unico",
+      "tipo": "destaque",
+      "assunto": "ferramentas",
+      "titulo": "Estudo mostra que metade dos testes com o Windows recebe a hora de um único servidor",
+      "resumo": "O artigo BigTime, de oito pesquisadores europeus, publicado nos Proceedings of the ACM on Networking, avaliou os serviços de hora de sete provedores: Microsoft, Apple, Google, Ubuntu, AWS, Cloudflare e Meta. Os três primeiros atendem pelo menos 6,6 bilhões de dispositivos. Metade dos cerca de 9 mil pontos de medição recebeu só um endereço de time.windows.com; a RFC 8633 recomenda ao menos quatro fontes. Em uma medição, três servidores da Microsoft ficaram fora de sincronia por horas, em até 50 ms. Os demais provedores ficaram, em 90% das medições, abaixo de 21 ms. A Microsoft usa 12 endereços, nenhum no hemisfério sul, só IPv4 e a versão 3 do NTP, de 1992. Os autores dizem que avisaram a empresa em 02/05/2025 e não tiveram resposta. O estudo cita a pane da Telstra, de julho de 2026: um servidor voltou 1.024 semanas no tempo, para 2006, e as máquinas passaram a recusar certificados, com cerca de 12 horas de interrupção.",
+      "porQueImporta": "Hora errada derruba autenticação, certificados e a ordem dos registros de um sistema. Vale conferir quantas fontes de hora os seus servidores consultam e quem é o responsável por elas.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/offbeat/2026/12/31/microsoft-windows-woefully-behind-the-times-at-keeping-time/5313847",
+          "publicadoEm": "2026-12-31"
+        },
+        {
+          "nome": "BigTime, artigo original (SIDN Labs)",
+          "url": "https://www.sidnlabs.nl/downloads/400vgcNAZqVHWRRNGS02xL/79c0d3c436e6f850dd6b9e7e3336f621/ntp-big-time-conext26.pdf",
+          "publicadoEm": "2026-10-20"
+        },
+        {
+          "nome": "Telstra",
+          "url": "https://www.telstra.com.au/exchange/what-we-ve-learned-from-the-external-investigation-of-our-july-o",
+          "publicadoEm": "2026-09-02"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "O relógio do seu computador pode estar confiando em uma fonte só."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "destaque"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Outro assunto, e este fica no canto da sua tela: o relógio. Quem conta as horas para o computador?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um servidor na internet. O computador pergunta, ele responde, e pronto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E se ele responder errado? Em julho, na Austrália, um servidor desses voltou para dois mil e seis."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Vinte anos para trás?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quase vinte. Era da Telstra, a maior operadora do país. Ele passou a data errada para outras máquinas, e elas começaram a recusar os certificados de segurança."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Certificado é o documento que uma máquina mostra para provar quem é. Ele tem data para começar a valer. Para quem acha que está em dois mil e seis, todo documento de hoje veio do futuro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E ninguém aceita documento do futuro. Foram umas doze horas de pane no celular, com ligação de emergência falhando no meio."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por causa de um relógio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "De um. E é aí que entra um estudo que chamou a atenção nesta semana. Oito pesquisadores europeus foram conferir quem dá a hora para os aparelhos do mundo. Microsoft, Apple e Google, sozinhas, cuidam de pelo menos seis bilhões e meio deles."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O Google, que também faz as nossas vozes. Fica o aviso. E alguém levou bronca?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A Microsoft, principalmente. A recomendação técnica é que cada computador consulte pelo menos quatro fontes de hora. Em metade dos pontos de teste, ela entregou uma."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quatro me parece exagero. Se o servidor é bom, um resolve."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então me diz: você está com um relógio no pulso, marcando dez horas. Como sabe que ele está certo?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Olho outro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E se o outro marcar dez e cinco?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Aí eu preciso de um terceiro. <short pause> Tá bom, entendi o quatro. Com vários, dá para descobrir quem está mentindo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Com um, você só obedece."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mas isso aconteceu de verdade, ou é risco no papel?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aconteceu durante o teste. Três servidores da Microsoft passaram horas com a hora errada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Errada quanto?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Até cinquenta milésimos de segundo."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "divertido",
+          "texto": "Ah, não. Agora eu defendo a Microsoft. Isso é menos do que um piscar de olhos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E os autores concordam com você. Para navegar, para entrar em um site, até para aquele código que muda a cada trinta segundos, não faz diferença."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então, qual é o drama?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É que o Windows que recebeu aquela hora não tinha como perceber. Foram cinquenta milésimos. Podiam ser vinte anos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Entendi. O erro foi pequeno, mas a porta é a mesma da Austrália."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A mesma. Uma fonte só, e ninguém para desconfiar dela."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E tem trabalho em que o pequeno já incomoda. Imagina investigar uma lentidão que passa por cinco servidores. Se cada um tem um relógio, a resposta aparece no registro antes da pergunta."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí você culpa a máquina errada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com toda a convicção."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, um detalhe que pega a gente. A Microsoft tem doze endereços para dar a hora no mundo inteiro. Nenhum no hemisfério sul."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então o Windows daqui, na configuração de fábrica, pergunta as horas para o outro lado do Equador."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Pergunta. E os pesquisadores dizem que avisaram a empresa em maio de dois mil e vinte e cinco, e não tiveram resposta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ela se manifestou agora?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Nas páginas que lemos, não há posição dela."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E quem administra servidor, faz o quê? Coloca mais endereços na lista?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ajuda, mas menos do que parece. Segundo o The Register, no Windows isso serve para quando um servidor cai. Ele não compara um com o outro para ver quem erra."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu teria parado na lista, achando que estava resolvido."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E para quem precisa de precisão fina, como robô de bolsa de valores, o estudo diz que a hora da internet não basta. Tem que ter uma referência própria, por perto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Um receptor de GPS, por exemplo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Por exemplo. Mas o que eu achei mais útil veio da Austrália. A Telstra contratou uma investigação externa, e a conclusão foi bem pouco técnica."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Qual foi?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que a empresa não tratava o relógio como coisa crítica. Não estava claro nem quem cuidava dele."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O relógio não tinha dono."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E a rede inteira acertava a hora por ele."
+        }
+      ]
+    },
+    {
+      "id": "claude-titulos-enviados-sift",
+      "tipo": "rapida",
+      "assunto": "ia",
+      "titulo": "Anthropic enviou por engano títulos de conversas do Claude a fornecedor antifraude",
+      "resumo": "A Anthropic informou que enviou sem intenção à Sift, fornecedora de detecção de contas falsas e fraude, títulos de conversas, projetos e artefatos do Claude. Os títulos costumam ser resumos automáticos, mas podem repetir trechos do que o usuário escreveu. No site e no Claude Desktop, em todos os planos, o envio ocorreu de junho de 2024 a dezembro de 2026. Endereços de página também foram enviados e podem ter incluído prompts preenchidos por link. Em casos limitados, a Sift pode ter coletado a localização de celulares que deram essa permissão ao aplicativo, em versões lançadas entre setembro de 2025 e julho de 2026. Segundo a empresa, conversas completas, a API, o Bedrock e o Vertex AI não foram afetados, e a Sift está apagando os dados e afirma não ter usado os títulos em treino. Recomendação: recarregar abas, reiniciar o Claude Desktop e usar a versão 1.260709 ou mais nova no celular. Aviso: este roteiro é escrito pelo Claude, da Anthropic.",
+      "porQueImporta": "Títulos de conversa podem revelar saúde, trabalho e planos de uma empresa. O caso também lembra que dados saem por ferramentas auxiliares, como as de antifraude.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Anthropic, central de ajuda",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "publicadoEm": "2026-12-31"
+        },
+        {
+          "nome": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+          "publicadoEm": "2027-01-01"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "A dona do Claude mandou títulos de conversas para outra empresa, por engano."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Claude, da Anthropic. O aviso vem primeiro: é ele quem escreve este roteiro. A empresa admitiu que mandou, sem querer, títulos de conversas dos usuários para um fornecedor."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Que fornecedor?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Sift, que ela usa para detectar conta falsa e fraude. A própria Anthropic diz que a Sift não precisava disso."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Título parece pouca coisa. Mas imagina a lista de conversas de alguém: o nome de uma doença, um pedido de demissão, um divórcio."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O título já conta a história. E às vezes ele repete, palavra por palavra, o que a pessoa escreveu. As conversas completas não foram, segundo a empresa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Desde quando isso acontecia?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Junho de dois mil e vinte e quatro."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dois anos e meio?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "No site e no programa de computador, em todos os planos. Quem usa pela API ficou de fora. E, em alguns casos, pode ter ido também a localização do celular, de quem tinha dado essa permissão ao aplicativo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Isso não tem como desver."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Dá para apagar. A Anthropic diz que a Sift está fazendo isso, e que não treinou modelos com os títulos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É a palavra das duas empresas. Por enquanto, é o que existe."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E ela promete revisar o que manda para os outros fornecedores."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Essa lista eu queria ver. E o usuário, faz alguma coisa?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Três coisas: recarregar as abas abertas, reiniciar o programa no computador e atualizar o aplicativo do celular."
+        }
+      ]
+    },
+    {
+      "id": "airbus-scaleway-aws",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Airbus vai levar 70 aplicações sensíveis da AWS para a europeia Scaleway até 2028",
+      "resumo": "A Airbus começou a preparar a migração de 70 aplicações com dados sensíveis da AWS para a Scaleway, provedora europeia de nuvem escolhida em julho de 2026. A base do novo ambiente deve ficar pronta no começo de 2027, e a conclusão está prevista para o fim de 2028. Catherine Jestin, vice-presidente executiva de digital, disse ao The Register que outras 600 aplicações continuam nos Estados Unidos, que a maioria não exige soberania e que a empresa está ampliando a parceria com a AWS. Ela também relatou prazos mais longos para receber servidores. Segundo a reportagem, o preço da memória quadruplicou, e a validade das cotações de hardware chegou a cair para 15 dias antes de voltar a 30.",
+      "porQueImporta": "É um exemplo de soberania digital aplicada por partes: a empresa separa o que precisa sair da nuvem americana do que pode ficar, e planeja dois anos para mover 70 sistemas.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/paas-and-iaas/2026/12/31/airbus-wings-it-to-french-cloud-but-leaves-plenty-of-baggage-at-aws/5316442",
+          "publicadoEm": "2026-12-31"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "A Airbus começa a tirar sistemas sensíveis da nuvem da Amazon."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Airbus. A fabricante de aviões vai tirar setenta sistemas da nuvem da Amazon e levar para uma empresa francesa, a Scaleway."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Setenta de quantos?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uns seiscentos ficam onde estão."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então não é divórcio."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "É separação de gavetas. Saem os que guardam dado sensível, para ficar com um fornecedor europeu. O nome disso é soberania digital."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o resto não precisa?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "A chefe da área digital diz que não. Segundo ela, a maioria dos sistemas dispensa essa proteção, e a parceria com a Amazon até vai crescer."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Gostei da franqueza. Esse debate costuma ser tudo ou nada."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Só que nem as setenta saem rápido. O prazo é o fim de dois mil e vinte e oito."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Dois anos? Achei muito."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Faz a conta. Dá uns três sistemas por mês."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Por mês, sem parar a empresa... É, retiro o \"muito\"."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o momento não ajuda. A Airbus também tem data centers próprios e reclama que servidor está demorando mais para chegar."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Memória cara?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Quatro vezes o preço de antes, segundo a reportagem. Neste ano que acabou, teve fabricante dando orçamento com validade de quinze dias."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Quinze dias mal dão para uma aprovação interna."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora voltou para trinta. Quase a validade de um iogurte."
+        }
+      ]
+    },
+    {
+      "id": "ons-freio-excesso-energia",
+      "tipo": "rapida",
+      "assunto": "brasil-tecnologia",
+      "titulo": "ONS terá corte automático para quando sobrar energia demais na rede",
+      "resumo": "O Operador Nacional do Sistema Elétrico pretende implantar em 2027 o Esquema Regional de Alívio de Geração (Erag), que reduz automaticamente a geração em situações excepcionais de excesso, quando a frequência da rede sobe de forma sustentada. Serão 3 mil MW de capacidade instalada de minigeração distribuída, em três estágios, com 15 distribuidoras. Elas entregam os planos até 15 de janeiro, e a conclusão está prevista para até 31 de março. O ONS descreve o mecanismo como último recurso. A micro e a minigeração distribuída passam de 56 GW e podem chegar a 73 GW até 2031. Entre janeiro de 2025 e outubro de 2026, o operador recebeu 159 pedidos de acesso à rede para data centers, que somam 18 GW; 14 GW já têm parecer de viabilidade.",
+      "porQueImporta": "A sobra de energia solar virou risco de operação, e os data centers aparecem como possível consumo para parte dela. Quem investe em geração ou em data center no país precisa acompanhar as regras.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ons-prepara-novas-medidas-para-controlar-excedente-de-energia",
+          "publicadoEm": "2026-12-31"
+        },
+        {
+          "nome": "Paranoá Energia, com nota do ONS",
+          "url": "https://www.paranoaenergia.com.br/noticias/2026/12/17/para-evitar-apagoes-ons-aumenta-o-arsenal-a-sua-disposicao-e-agora-parte-para-cima-da-gd/",
+          "publicadoEm": "2026-12-17"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "O Brasil prepara um freio automático para quando sobrar energia."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Energia, aqui no Brasil. A rede elétrica tem um problema que parece notícia boa: em certas horas, sobra eletricidade."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Sobra? Então guarda."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Guardar tudo isso ainda não dá. E a rede precisa de equilíbrio o tempo todo. Se entra muito mais do que sai, ela pode se desestabilizar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E quando é que sobra tanto?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com muito sol e pouco consumo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tipo hoje. Feriado, fábrica fechada."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "É esse tipo de dia. Por isso, o ONS, que opera a rede, prepara um freio. Se a sobra ficar perigosa, parte da geração desliga sozinha."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "As placas do telhado da vizinha?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não é esse o alvo. O plano mira a minigeração, que é maior do que um telhado de casa."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mesmo assim, quem investiu em painel solar não vai adorar ouvir \"desliga\"."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não vai. O ONS diz que é o último recurso, só para situação excepcional. Quinze distribuidoras têm até o dia quinze para entregar os planos, e tudo deve ficar pronto até o fim de março."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Agora, tem uma fila do outro lado do balcão. Data center. Foram cento e cinquenta e nove pedidos de ligação à rede em menos de dois anos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E o operador acha que eles podem aproveitar parte dessa sobra."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "De dia, pode ser. Mas data center não desliga quando o sol vai embora."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Não desliga."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então ele ajuda no almoço e pesa no jantar."
+        }
+      ]
+    },
+    {
+      "id": "faa-opcao-air-space-intelligence",
+      "tipo": "rapida",
+      "assunto": "mercado",
+      "titulo": "Agência de aviação dos EUA ganha direito a até 10% de startup de IA que já contrata",
+      "resumo": "A FAA, agência de aviação civil dos Estados Unidos, informou em 31/12/2026 que obteve um bônus de subscrição (warrant) que dá direito a até 10% da Air Space Intelligence, startup de Boston cujo software de IA ajuda a gerenciar o tráfego aéreo. Não houve custo inicial, e a agência não é obrigada a exercer o direito. Em junho, a FAA deu à empresa um contrato de 12 anos, de cerca de US$ 875 milhões. Em outubro, a startup foi avaliada em US$ 3 bilhões. Um controlador veterano apresentou denúncia em dezembro, alegando implantação apressada do sistema SMART e risco à segurança; a FAA diz que ele não substitui controladores. Um levantamento independente conta cerca de 30 participações do governo em empresas de capital fechado, incluindo bônus e acordos não concluídos.",
+      "porQueImporta": "O governo passa a acumular os papéis de regulador do setor, cliente e possível sócio. Para startups, muda a conta de quem aceita contrato público nos Estados Unidos.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "publicadoEm": "2026-12-31"
+        },
+        {
+          "nome": "The Outpost",
+          "url": "https://theoutpost.ai/news-story/the-faa-can-now-buy-up-to-10-of-an-ai-startup-it-already-pays-875-million-39083/",
+          "publicadoEm": "2027-01-01"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "O governo americano pode virar sócio de uma startup que ele mesmo contrata."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Mercado. O governo americano garantiu o direito de comprar um pedaço de uma startup de inteligência artificial. E ele já é cliente dela."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Cliente pequeno ou grande?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Contrato de doze anos, perto de novecentos milhões de dólares. A empresa se chama Air Space Intelligence, e o programa dela ajuda a prever congestionamento no céu. Quem assinou foi a FAA, a agência de aviação."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Espera. A agência que fiscaliza a aviação?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Ela mesma."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então ela fiscaliza o setor, compra o produto e pode virar sócia. São muitos chapéus para uma cabeça."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "O direito é de até dez por cento. Não custou nada agora, e ela não é obrigada a usar. A ideia, segundo a agência, é o contribuinte ganhar junto."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Olha, nisso eu vejo lógica. Se o dinheiro público valoriza a empresa, por que só o investidor lucra?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Porque o governo escolhe mal, dizem investidores ouvidos pelo TechCrunch. Para eles, ajuda mais quem compra o produto do que quem compra ação."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o produto, está bem?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Está em disputa. Em dezembro, um controlador de voo veterano denunciou que o sistema foi implantado depressa demais, com risco para os passageiros. A FAA diz que ele não substitui os controladores."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Aí o sócio teria que investigar a própria aposta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E não é a única. Uma contagem independente fala em cerca de trinta empresas de capital fechado, somando acordos ainda não concluídos."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Daqui a pouco o governo precisa de um gestor de carteira."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E de alguém para fiscalizar o gestor."
+        }
+      ]
+    },
+    {
+      "id": "ruby-4-1-memoria",
+      "tipo": "rapida",
+      "assunto": "ferramentas",
+      "titulo": "Ruby 4.1 usa 16% menos memória em teste com Rails e libera novo compilador para produção",
+      "resumo": "O Ruby 4.1.0 foi lançado em 25/12/2026. No railsbench, teste com Rails, usa 96 MB, 16% menos do que o Ruby 4.0, segundo o projeto. A maior parte do ganho vem de guardar de forma mais compacta as instruções internas do programa; o coletor de lixo também passou de 5 para 12 tamanhos de espaço, e hashes pequenos ocupam a partir de 64 bytes, em vez de 160. O compilador ZJIT foi considerado pronto para produção: é mais rápido do que o YJIT em 30 de 49 testes, mas cerca de 3% mais lento, em média, nos 16 mais próximos de aplicações reais. O projeto recomenda testar os dois. O coletor de lixo agora roda por Ractor, e as bibliotecas ampliam o suporte a criptografia pós-quântica.",
+      "porQueImporta": "Com a memória mais cara, gastar menos por processo reduz custo de servidor. Os números são de testes do próprio projeto, e o compilador novo pode não ser o mais rápido para a sua aplicação.",
+      "anuncioDoFabricante": true,
+      "fontes": [
+        {
+          "nome": "Ruby",
+          "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+          "publicadoEm": "2026-12-25"
+        },
+        {
+          "nome": "The Register",
+          "url": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658",
+          "publicadoEm": "2026-12-31"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "hermes",
+          "estilo": "ritmo de manchete",
+          "texto": "A nova versão do Ruby faz regime de memória."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "rapida"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Ruby, a linguagem por trás de muito site que você usa. A versão quatro ponto um saiu no Natal, e o presente é gastar menos memória."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Com a memória no preço em que está, é presente bom. Quanto menos?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Dezesseis por cento, em um teste com Rails feito pelo próprio projeto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E como se economiza sem jogar nada fora?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Imagina uma mudança em que só existem cinco tamanhos de caixa. Você põe uma xícara em uma caixa de panela, e o resto é ar. Agora são doze tamanhos."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Menos ar no caminhão."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas a maior parte do ganho nem vem daí. Vem de guardar as instruções do programa de um jeito mais compacto."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Dobrar melhor a roupa, então. E a velocidade?"
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Tem um compilador novo, o Z JIT. Ele traduz o código para a língua da máquina enquanto o programa roda. Foi liberado para uso de verdade e ganhou do anterior em trinta de quarenta e nove testes."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Então é só trocar."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Calma. Nos dezesseis testes mais parecidos com aplicação real, ele ficou uns três por cento mais lento, na média."
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "divertido",
+          "texto": "Ganha no treino e perde no jogo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "O projeto não esconde. Manda testar os dois e ficar com o mais rápido para o seu caso."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Eu faria o mesmo com a memória. Dezesseis por cento é o número do teste deles, não do seu sistema."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Presente de Natal honesto é assim: vem com o recibo para troca."
+        }
+      ]
+    },
+    {
+      "id": "pao-de-indio-amazonia",
+      "tipo": "curiosidade",
+      "assunto": "curiosidades",
+      "titulo": "O 'fungo' enterrado na Amazônia era pão, como os moradores diziam",
+      "resumo": "Um estudo liderado por pesquisadoras da USP e publicado na Science em dezembro de 2026 analisou 44 pães-de-índio, massas enterradas encontradas na Amazônia e classificadas por décadas como fungo. A presença de amido, que fungos não têm, mostrou que são alimentos preparados, com ingredientes como mandioca, milho, pimenta, frutos de palmeira e batata-mairá. Seis foram datados: o mais antigo é de entre 1215 e 1435, e os demais vão do século 17 a meados do século 20. Muitos foram achados em castanhais. Laura Furquim, primeira autora, provou um pedaço de um pão recém-desenterrado e disse que lembrava castanha e massa fermentada.",
+      "porQueImporta": "A pesquisa dá valor de prova a um conhecimento que indígenas e ribeirinhos já tinham e descreve uma técnica de conservar comida, sem geladeira, em clima quente e úmido.",
+      "anuncioDoFabricante": false,
+      "fontes": [
+        {
+          "nome": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
+          "publicadoEm": "2026-12-31"
+        },
+        {
+          "nome": "Agência FAPESP",
+          "url": "https://agencia.fapesp.br/indigenas-da-amazonia-pre-colonial-preparavam-paes-e-usavam-padaria-subterranea-para-estoca-los/59803",
+          "publicadoEm": "2026-12-11"
+        },
+        {
+          "nome": "Jornal da USP",
+          "url": "https://jornal.usp.br/ciencias/pao-de-indio-preservado-por-quase-800-anos-na-amazonia-desafia-mitos-coloniais/",
+          "publicadoEm": "2026-12-11"
+        }
+      ],
+      "chamada": [
+        {
+          "apresentador": "iris",
+          "estilo": "ritmo de manchete",
+          "texto": "E o fungo misterioso da Amazônia que, na verdade, era pão."
+        }
+      ],
+      "roteiro": [
+        {
+          "vinheta": "curiosidade"
+        },
+        {
+          "apresentador": "hermes",
+          "estilo": "sorrindo",
+          "texto": "Hora da curiosidade! Hoje ela sai do chão da Amazônia. De vez em quando, alguém abre uma roça por lá e desenterra uma bola escura por fora, clara por dentro e macia."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Macia? Eu enterrava de volta."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Os moradores dizem que é pão. Chamam de pão de índio, e tem quem coma. Já a ciência passou décadas dizendo que era fungo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Com base em quê?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Puseram amostras em uma caixa com terra, no escuro, por alguns dias. Nasceu fungo."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Mas na Amazônia nasce fungo em tudo!"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Foi quase isso que disse a arqueóloga Laura Furquim, da USP. Aí a equipe dela pôs uma amostra no microscópio e achou amido. Fungo não tem amido. Mandioca tem."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Então era pão mesmo."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Era. Eles analisaram quarenta e quatro, e o resultado saiu na revista Science, em dezembro. O mais antigo foi feito entre os séculos treze e quinze."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Antes de Cabral. E por que alguém enterra um pão?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "Para guardar. Muitos estavam perto de castanheiras, e a memória das famílias é que os viajantes desenterravam no caminho."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Uma loja de conveniência na trilha. Alguém provou?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "A Laura. Um pedacinho. Disse que lembra castanha com massa fermentada. Não muito gostoso, mas com potencial."
+        },
+        {
+          "apresentador": "iris",
+          "estilo": "divertida",
+          "texto": "<laugh> Tem restaurante com crítica pior."
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "E tem mais. Um dos ingredientes, a batata mairá, andava sumido dos registros dos cientistas. Os indígenas continuavam comendo. A equipe perguntou por que ninguém tinha contado."
+        },
+        {
+          "apresentador": "iris",
+          "texto": "E o que responderam?"
+        },
+        {
+          "apresentador": "hermes",
+          "texto": "\"Vocês nunca perguntaram.\""
+        },
+        {
+          "apresentador": "iris",
+          "texto": "Justo. E olha que do pão eles até avisaram."
+        }
+      ]
+    }
+  ],
+  "encerramento": [
+    {
+      "trilha": "cama-final"
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Esse foi o Hermes e Íris de hoje. Na página do episódio estão o texto completo e o link de cada fonte."
+    },
+    {
+      "apresentador": "iris",
+      "texto": "Se algo chamou a sua atenção, vá até a matéria original. A gente resume, e resumo sempre deixa alguma coisa de fora."
+    },
+    {
+      "apresentador": "hermes",
+      "texto": "Até segunda."
+    },
+    {
+      "apresentador": "iris",
+      "estilo": "calorosa",
+      "texto": "Até segunda. E confira o que os seus agentes fizeram no fim de semana."
+    },
+    {
+      "vinheta": "encerramento"
+    }
+  ],
+  "fontesIndisponiveis": [
+    {
+      "nome": "TechCrunch",
+      "motivo": "O feed respondeu com erro 403; a lista de títulos e a matéria usada foram lidas pelas páginas."
+    },
+    {
+      "nome": "Crunchbase News",
+      "motivo": "O feed respondeu com erro 403."
+    },
+    {
+      "nome": "The Hill",
+      "motivo": "A matéria sobre a FAA respondeu com erro 403; usamos o TechCrunch e o The Outpost."
+    },
+    {
+      "nome": "Defensoria Pública do Rio de Janeiro",
+      "motivo": "A página sobre o Alerta Pri estadual não abriu; deixamos de fora os resultados do sistema do Rio."
+    },
+    {
+      "nome": "Science",
+      "motivo": "Não consultamos o artigo original sobre os pães; usamos a Agência FAPESP, o Jornal da USP e a Ars Technica."
+    }
+  ]
+}
